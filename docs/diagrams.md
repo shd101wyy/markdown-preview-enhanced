@@ -1,28 +1,34 @@
 # Diagrams
 
-**Markdown Preview Enhanced** supports rendering `flow charts`, `sequence diagrams`, `mermaid`, `PlantUML`, `WaveDrom`, `GraphViz`, `Vega & Vega-lite`, `Ditaa` diagrams.
-You can also render `TikZ`, `Python Matplotlib`, `Plotly` and all sorts of other graphs and diagrams by using [Code Chunk](code-chunk.md).
+**Markdown Preview Enhanced** supports rendering `flow charts`, `sequence diagrams`, `mermaid`, `pele`, `PlantUML`, `WaveDrom`, `Bitfield`, `GraphViz`, `Vega & Vega-lite`, `D2`, `TikZ`, `WebSequenceDiagrams` and `Kroki` diagrams.
+You can also render `Python Matplotlib`, `Plotly` and all sorts of other graphs and diagrams by using [Code Chunk](code-chunk.md).
 
-> Please note that some diagrams don't work well with file exports such as PDF, pandoc, etc.
+A diagram is written in a fenced code block whose language names it. [Attributes](#attributes) in braces after the language change how it is drawn. How a diagram comes out in an export is described at the end of this page.
 
 ## Mermaid
 
-Markdown Preview Enhanced uses [mermaid](https://github.com/knsv/mermaid) to render flow charts and sequence diagram.
+Markdown Preview Enhanced uses [mermaid](https://github.com/knsv/mermaid) to render flow charts, sequence diagrams, class diagrams, state diagrams, gantt charts, and more.
 
 - code block with `mermaid` notation will be rendered by [mermaid](https://github.com/knsv/mermaid).
-- check [mermaid doc](https://mermaid-js.github.io/mermaid) for more information about how to create flowchart and sequence diagram
+- check [mermaid doc](https://mermaid.js.org/intro/) for more information about the diagrams and how to create them
   ![screen shot 2017-06-05 at 8 04 58 pm](https://cloud.githubusercontent.com/assets/1908863/26809423/42afb410-4a2a-11e7-8a18-57e7c67caa9f.png)
 
-Three mermaid themes are provided, and you can choose theme from [package settings](usages.md?id=package-settings):
+The theme of the diagrams comes from the setting `mermaidTheme`: `default`, `dark`, `forest`, `neutral` or `null`.
 
-- `mermaid.css`
-- `mermaid.dark.css`
-- `mermaid.forest.css`
-  ![screen shot 2017-06-05 at 8 47 00 pm](https://cloud.githubusercontent.com/assets/1908863/26810274/555562d0-4a30-11e7-91ca-98742d6afbd5.png)
+To change more, add a `mermaidConfig` object to the [config.js](config.md) script. It is given to `mermaid.initialize`, and a `theme` in it comes before the setting `mermaidTheme`:
 
-You can also edit the mermaid init config by running `Markdown Preview Enhanced: Open Mermaid Config` command.
+```javascript
+({
+  mermaidConfig: {
+    theme: "base",
+    themeVariables: {
+      primaryColor: "#ffe8a3",
+    },
+  },
+});
+```
 
-Moreover, you can register icon logos in head.html (opened via `Markdown Preview Enhanced: Customize Preview Html Head` command) as follows:
+You can also register icon logos in head.html (opened via `Markdown Preview Enhanced: Customize Preview Html Head (Global)` or `(Workspace)` command). The script runs only when the setting `enablePreviewScripts` is on:
 
 ```html
 <script type="text/javascript">
@@ -31,14 +37,14 @@ Moreover, you can register icon logos in head.html (opened via `Markdown Preview
       {
         name: "logos",
         loader: () =>
-          fetch("https://unpkg.com/@iconify-json/logos/icons.json").then(
-            (res) => res.json()
-          ),
+          fetch(
+            "https://unpkg.com/@iconify-json/logos/icons.json",
+          ).then((res) => res.json()),
       },
     ]);
   };
 
-  if (document.readyState !== 'loading') {
+  if (document.readyState !== "loading") {
     configureMermaidIconPacks();
   } else {
     document.addEventListener("DOMContentLoaded", () => {
@@ -48,12 +54,40 @@ Moreover, you can register icon logos in head.html (opened via `Markdown Preview
 </script>
 ```
 
+## Pele
+
+A `pele` code block holds the same Mermaid syntax, but is drawn by [pele](https://pele.run) instead of mermaid.js. Pele is a small and fast renderer of Mermaid syntax that supports every diagram type of Mermaid.
+
+````markdown
+```pele
+flowchart LR
+  A[Write] --> B[Preview] --> C[Export]
+```
+````
+
+- A diagram is drawn at once, with the rest of the page, and takes its colors from the page, light or dark.
+- A colon fence (`:::pele`) and an import (`@import "diagram.pele"`, see [File Imports](file-imports.md)) work too.
+- `{code_block=true}` shows the source instead of the diagram.
+- A `--pele-*` variable set in the style of the preview restyles the diagrams, for example in [style.less](customize-css.md):
+
+```less
+:root {
+  --pele-accent: #e0820c;
+  --pele-border: #e0820c;
+}
+```
+
+- A diagram that cannot be drawn shows its error as text, naming the line.
+
+Pele works in the preview, the [crossnote server](serve-and-wiki.md), presentations, the HTML export and the Chrome PDF export. In the pandoc and the Markdown export it becomes an image.
+
 ## PlantUML
 
-Markdown Preview Enhanced uses [PlantUML](https://plantuml.com/) to create multiple kinds of graph. (**Java** is required to be installed)
+Markdown Preview Enhanced uses [PlantUML](https://plantuml.com/) to create multiple kinds of graph.
 
-- You can install [Graphviz](https://www.graphviz.org/) (not required) to generate all diagram types.
 - Code block with `puml` or `plantuml` notation will be rendered by [PlantUML](https://plantuml.com/).
+- You can install [Graphviz](https://www.graphviz.org/) (not required) to generate all diagram types.
+- No `plantuml.jar` comes with the extension. Either set `plantumlJarPath` to the path of `plantuml.jar` ([download](https://plantuml.com/download)); **Java** is required for it — or set `plantumlServer` to a PlantUML server, for example `https://kroki.io/plantuml/svg/`. VS Code for the Web can use the server only.
 
 ![screen shot 2017-06-05 at 8 05 55 pm](https://cloud.githubusercontent.com/assets/1908863/26809436/65414084-4a2a-11e7-91ee-7b03b0496513.png)
 
@@ -67,7 +101,7 @@ Markdown Preview Enhanced uses [WaveDrom](https://wavedrom.com/) to create digit
 
 ![screen shot 2017-06-05 at 8 07 30 pm](https://cloud.githubusercontent.com/assets/1908863/26809462/9dc3eb96-4a2a-11e7-90e7-ad6bcb8dbdb1.png)
 
-[Bitfield](https://github.com/wavedrom/bitfield) diagrams are also supported. Please use `bitfield` as language identifier.
+[Bitfield](https://github.com/wavedrom/bitfield) diagrams are also supported. Please use `bitfield` or `bit-field` as language identifier.
 
 ## GraphViz
 
@@ -104,7 +138,7 @@ Global defaults can be configured in [package settings](usages.md?id=package-set
 | `d2Theme`  | Default theme ID            | `0`     |
 | `d2Sketch` | Default sketch mode         | `false` |
 
-> **Note:** D2 rendering requires the `d2` CLI to be installed on your machine. If it is not found, the code block will be displayed as plain text. See the [D2 installation guide](https://d2lang.com/tour/install/) for instructions.
+> **Note:** D2 rendering requires the `d2` CLI to be installed on your machine. If it is not found, the code block will be displayed as plain text. See the [D2 installation guide](https://d2lang.com/tour/install/) for instructions. D2 is not available in VS Code for the Web.
 
 ## TikZ
 
@@ -118,14 +152,14 @@ Markdown Preview Enhanced supports rendering [TikZ](https://tikz.dev/) diagrams 
 
 Per-block options supported in the fence info string:
 
-| Option | Description | Accepted Values |
-| ------ | ----------- | --------------- |
-| `texPackages` / `tex_packages` | Additional TeX packages to load | Comma-separated list |
-| `tikzLibraries` / `tikz_libraries` | TikZ libraries to load | Comma-separated list |
-| `addToPreamble` / `add_to_preamble` | Custom LaTeX code to add to the preamble | LaTeX string |
-| `showConsole` / `show_console` | Show the console output | `true` / `false` |
-| `embedFontCss` / `embed_font_css` | Embed font CSS | `true` / `false` |
-| `fontCssUrl` / `font_css_url` | Custom font CSS URL | URL string |
+| Option                              | Description                              | Accepted Values      |
+| ----------------------------------- | ---------------------------------------- | -------------------- |
+| `texPackages` / `tex_packages`      | Additional TeX packages to load          | Comma-separated list |
+| `tikzLibraries` / `tikz_libraries`  | TikZ libraries to load                   | Comma-separated list |
+| `addToPreamble` / `add_to_preamble` | Custom LaTeX code to add to the preamble | LaTeX string         |
+| `showConsole` / `show_console`      | Show the console output                  | `true` / `false`     |
+| `embedFontCss` / `embed_font_css`   | Embed font CSS                           | `true` / `false`     |
+| `fontCssUrl` / `font_css_url`       | Custom font CSS URL                      | URL string           |
 
 > **Note:** TikZ rendering requires network access for client-side rendering (tikzjax.com). Server-side rendering with node-tikzjax works offline after initial setup.
 
@@ -134,7 +168,8 @@ Per-block options supported in the fence info string:
 Markdown Preview Enhanced supports rendering [WebSequenceDiagrams](https://www.websequencediagrams.com/) via `wsd` fenced code blocks.
 
 - Code block with `wsd` notation will be rendered by [WebSequenceDiagrams](https://www.websequencediagrams.com/).
-- An optional API key can be configured in [package settings](usages.md?id=package-settings).
+- The attribute `style` chooses the look of the diagram: `default`, `modern-blue` or `napkin`, for example `wsd {style="napkin"}`.
+- The settings `webSequenceDiagramsApiKey` and `webSequenceDiagramsServer` are found in [package settings](usages.md?id=package-settings). An API key is needed for wide diagrams.
 
 > **Note:** WebSequenceDiagrams rendering requires network access to websequencediagrams.com.
 
@@ -145,6 +180,7 @@ Markdown Preview Enhanced supports [vega](https://vega.github.io/vega/) and [veg
 - Code block with `vega` notation will be rendered by [vega](https://vega.github.io/vega/).
 - Code block with `vega-lite` notation will be rendered by [vega-lite](https://vega.github.io/vega-lite/).
 - Both `JSON` and `YAML` inputs are supported.
+- Add `{interactive=true}` to let the reader interact with the diagram in the preview and in presentations.
 
 ![screen shot 2017-07-28 at 7 59 58 am](https://user-images.githubusercontent.com/1908863/28718265-d023e1c2-736a-11e7-8678-a29704f3a23c.png)
 
@@ -183,7 +219,7 @@ blockdiag {
     { name: "Request", wave: "0.1..0|1.0" },
     {},
     { name: "Acknowledge", wave: "1.....|01." },
-  ]
+  ];
 }
 ```
 ````
@@ -207,7 +243,7 @@ Sara,Karachi,42
 
 To render a `.csv` file as a table, [@import](file-imports.md) it instead.
 
----
+## Attributes
 
 If you don't want to render graphs but only display code block, then you can add `{code_block=true}` like below:
 
@@ -215,9 +251,16 @@ If you don't want to render graphs but only display code block, then you can add
     // your mermaid code here
     ```
 
----
+Every diagram takes these attributes:
 
-You can set attributes for the container of the diagram.
+| Attribute        | Description                                                              |
+| ---------------- | ------------------------------------------------------------------------ |
+| `code_block`     | `true` shows the source instead of the diagram.                          |
+| `hide`           | `true` hides the source; the diagram alone is shown.                     |
+| `output_first`   | `true` puts the diagram before the source.                               |
+| `class`, `id`    | Are written to the element around the diagram.                           |
+| `align`, `width` | Are written to the element around the diagram, like any other attribute. |
+
 For example:
 
     ```puml {align="center"}
@@ -226,15 +269,22 @@ For example:
 
 will put the puml diagram at the center of preview.
 
----
+## Diagrams in exports
 
-When you export your markdown file to [GFM Markdown](markdown.md), the diagrams will be saved as png images to your `imageFolderPath` defined in package settings.
-You can control the exported image filename by declaring `{filename="your_file_name.png"}`.
+The HTML export, the [Chrome (Puppeteer) export](puppeteer.md) and the [standalone wiki](serve-and-wiki.md) draw every diagram.
+
+In the [pandoc](pandoc.md) export and in the [GFM Markdown](markdown.md) export, the diagrams that a script draws in the page are saved as PNG images: `mermaid`, `pele`, `wavedrom`, `puml` and `plantuml`, `viz` and `dot`, `vega`, `vega-lite`. `d2`, `tikz`, `bitfield`, `wsd`, `csv` and Kroki stay as code blocks there.
+
+The images are saved to the folder `image_dir` of the `markdown:` block of the front matter, or to the `imageFolderPath` defined in package settings. You can control the exported image filename by declaring `{filename="your_file_name.png"}`.
 
 For example:
 
     ```mermaid {filename="my_mermaid.png"}
     ...
     ```
+
+> `mermaid` and `wavedrom` are drawn by [`@mermaid-js/mermaid-cli`](https://github.com/mermaid-js/mermaid-cli) and [`wavedrom-cli`](https://github.com/wavedrom/wavedrom-cli), which are run through `npx` and downloaded at the first export.
+>
+> The [eBook](ebook.md) export has no scripts: `mermaid`, `pele`, `wavedrom` and `vega` are missing there, while PlantUML and GraphViz are drawn.
 
 [➔ TOC](toc.md)

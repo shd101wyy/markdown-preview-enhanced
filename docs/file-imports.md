@@ -10,7 +10,7 @@ just
 
 easy, right :)
 
-`<!-- @import "your_file" -->` is also valid.
+`<!-- @import "your_file" -->` is also valid. It has to be written on one line.
 
 Or
 
@@ -33,13 +33,13 @@ It could be useful if you want to clear image cache. [#144](https://github.com/s
 
 ## Supported file types
 
-- `.jpeg(.jpg), .gif, .png, .apng, .svg, .bmp` file will be treated as markdown image.
+- `.jpeg(.jpg), .gif, .png, .apng, .svg, .bmp, .webp, .avif` file will be treated as markdown image.
 - `.csv` file will be converted to markdown table.
-- `.mermaid` file will be rendered by mermaid.
+- `.mermaid` and `.pele` file will be rendered by mermaid and [pele](diagrams.md?id=pele).
 - `.dot` file will be rendered by viz.js (graphviz).
 - `.plantuml(.puml)` file will be rendered by PlantUML.
 - `.html` file will be embedded directly.
-- `.js` file will be included as `<script src="your_js"></script>`.
+- `.js` file will be included as `<script src="your_js"></script>`. This takes the setting `enableScriptExecution`; in the preview the setting `enablePreviewScripts` is needed too.
 - `.less` and `.css` file will be included as style. Only local `less` file is currently supported. `.css` file will be included as `<link rel="stylesheet" href="your_css">`.
 - `.pdf` file will be converted to `svg` files by `pdf2svg` and then be included.
 - `markdown` file will be parsed and embedded directly.
@@ -101,6 +101,17 @@ For example:
 @import "test.md" {line_begin=2 line_end=10}
 @import "test.md" {line_end=-4}
 ```
+
+## Import part of a Markdown file
+
+A heading or a block of a Markdown file can be imported on its own:
+
+```markdown
+@import "test.md#Heading"
+@import "test.md#^block-id"
+```
+
+The heading is imported with everything that belongs to it, until the next heading of the same or a higher level. The block is the paragraph that carries the `^block-id`; see [Block references](markdown-basics.md?id=block-references-block-id).
 
 ## Import file as Code Chunk
 

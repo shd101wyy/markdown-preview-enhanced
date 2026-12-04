@@ -17,12 +17,14 @@
     console.log(date.toString())
     ```
 
-> ⚠️ **Script execution is off by default and needs to be explicitly enabled in Atom package / VSCode extension preferences**
+> ⚠️ **Script execution is off by default and needs to be explicitly enabled in the settings of the VS Code extension**
 >
 > Please use this feature with caution because it may put your security at risk!
 > Your machine can get hacked if someone makes you open a markdown with malicious code while script execution is enabled.
 >
 > Option name: `enableScriptExecution`
+>
+> While the setting is off, the `run` button of a code chunk does nothing, and the chunk shows no output.
 
 ## Commands & Keyboard Shortcuts
 
@@ -98,6 +100,9 @@ eg:
     print('you can see this output message, but not this code')
     ```
 
+**output_first**
+If `output_first` is set to `true`, then the output will be shown before the code chunk. default: `false`
+
 **continue**
 If set `continue=true`, then this code chunk will continue from the last code chunk.
 If set `continue=id`, then this code chunk will continue from the code chunk of id.
@@ -118,7 +123,7 @@ eg:
 **class**
 If set `class="class1 class2"`, then `class1 class2` will be add to the code chunk.
 
-- `line-numbers` class will show line numbers to code chunk.
+- The classes `line-numbers` and `numberLines` will show line numbers to code chunk.
 
 **element**
 The element that you want to append after.
@@ -197,8 +202,7 @@ Markdown Preview Enhanced allows you to draw [Plotly](https://plot.ly/) easily.
 For example:
 ![screen shot 2017-10-20 at 10 41 25 am](https://user-images.githubusercontent.com/1908863/31829580-526a0c06-b583-11e7-82f2-09ea7a0b9672.png)
 
-- The first line `@import "https://cdn.plot.ly/plotly-latest.min.js"` uses the [file import](file-imports.md) functionality to import `plotly-latest.min.js` file.
-  However, it is recommended to download the js file to local disk for better performance.
+- The first line `@import "plotly.min.js"` uses the [file import](file-imports.md) functionality to import a JavaScript file. Download the file from [plotly.js](https://github.com/plotly/plotly.js) into the workspace for it. The import of a JavaScript file takes the settings `enableScriptExecution` and `enablePreviewScripts`; a script from the web is not loaded.
 - Then we created a `javascript` code chunk.
 
 ## Demo

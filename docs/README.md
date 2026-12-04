@@ -15,6 +15,8 @@ Post [here](https://github.com/shd101wyy/vscode-markdown-preview-enhanced/issues
 ## Features
 
 - **Automatic scroll sync**
+- **[Wikilinks, backlinks and graph view](backlinks-and-graph.md)**
+- **[AI translation](ai-translation.md)** of the preview
 - **[Import external files](file-imports.md)**
 - **[Code Chunk](code-chunk.md)**
 - **[Pandoc](pandoc.md)**
@@ -26,14 +28,15 @@ Post [here](https://github.com/shd101wyy/vscode-markdown-preview-enhanced/issues
 - Export **PDF**, **PNG**, and **JPEG** by [Puppeteer](puppeteer.md)
 - Export beautiful **HTML** (mobile device supported)
 - [Compile to GitHub Flavored Markdown](markdown.md)
+- **[Crossnote server and standalone wiki](serve-and-wiki.md)**
 - [Customize Preview CSS](customize-css.md)
 - [TOC](toc.md) generation
-- [Flowchart / Sequence diagram and many other kinds of graphs](diagrams.md)
+- [Diagrams](diagrams.md): Mermaid, Pele, PlantUML, WaveDrom, GraphViz, Vega, D2, TikZ, and more
 - [Embed LaTeX, render TikZ, Chemfig etc](code-chunk.md?id=latex)
 - Task List _(Github Flavored)_
-- Image Helper
-- Footnotes
-- Front Matter
+- [Image Helper](image-helper.md)
+- Runs in VS Code and in **VS Code for the Web**
+- Footnotes, [Front Matter](markdown-basics.md), and many [settings](settings.md)
 - And many more...
 
 ## Support this project

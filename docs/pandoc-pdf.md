@@ -109,7 +109,7 @@ More available variables can be found [here](https://pandoc.org/MANUAL.html#vari
 
 ### LaTeX Packages for Citations
 
-By default, citations are processed through `pandoc-citeproc`, which works for all output formats. For PDF output, sometimes it is better to use LaTeX packages to process citations, such as `natbib` or `biblatex`. To use one of these packages, just set the option `citation_package` to be `natbib` or `biblatex`, e.g.
+By default, citations are processed by pandoc itself (`--citeproc`), which works for all output formats. For PDF output, sometimes it is better to use LaTeX packages to process citations, such as `natbib` or `biblatex`. To use one of these packages, just set the option `citation_package` to be `natbib` or `biblatex`, e.g.
 
 ```yaml
 ---
