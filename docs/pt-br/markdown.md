@@ -1,10 +1,12 @@
 # Salvar como Markdown
 
-**Markdown Preview Enhanced** suporta compilação para **GitHub Flavored Markdown**, de modo que o arquivo Markdown exportado incluirá todos os gráficos (como imagens png), code chunks (oculto e incluindo apenas resultados), composições matemáticas (mostradas como imagem) etc. e pode ser publicado no GitHub.
+**Markdown Preview Enhanced** suporta compilação para **GitHub Flavored Markdown**, de modo que o arquivo Markdown exportado incluirá todos os gráficos (como imagens png), code chunks (ocultos e incluindo apenas os resultados), composições matemáticas (mostradas como imagem) etc. e pode ser publicado no GitHub.
 
 ## Uso
 
 Clique com o botão direito na visualização, depois escolha `Save as Markdown`.
+
+Os [code chunks](code-chunk.md) não são executados de novo pela exportação: execute-os na visualização antes, e a última saída deles é escrita no arquivo.
 
 ## Configurações
 
@@ -22,7 +24,7 @@ markdown:
 ```
 
 **image_dir** `opcional`  
-Especifica onde você quer salvar as imagens geradas. Por exemplo, `/assets` significa que todas as imagens serão salvas no diretório `assets` sob a pasta do projeto. Se **image_dir** não for fornecido, o `Image folder path` nas configurações do pacote será usado. O padrão é `/assets`.
+Especifica onde você quer salvar as imagens geradas. Por exemplo, `/assets` significa que todas as imagens serão salvas no diretório `assets` sob a pasta do projeto. Se **image_dir** não for fornecido, a configuração `imageFolderPath` será usada. O padrão é `/assets`.
 
 **path** `opcional`  
 Especifica onde você quer gerar seu arquivo Markdown. Se **path** não for especificado, `filename_.md` será usado como destino.
@@ -32,6 +34,12 @@ Se definido como `false`, o campo `markdown` será incluído no front-matter.
 
 **absolute_image_path** `opcional`  
 Determina se deve usar caminho de imagem absoluto ou relativo.
+
+As expressões matemáticas viram imagens do serviço da configuração `mathRenderingOnlineService`.
+
+## Diagramas
+
+Os diagramas que um script desenha na visualização são salvos como imagens PNG: `mermaid`, `pele`, `wavedrom`, `puml` e `plantuml`, `viz` e `dot`, `vega`, `vega-lite`. Diagramas `d2`, `tikz`, `bitfield`, `wsd` e Kroki permanecem como blocos de código. Veja [Diagramas](diagrams.md).
 
 ## Exportar ao salvar
 
@@ -45,10 +53,10 @@ export_on_save:
 
 ```
 
-Assim o arquivo Markdown será gerado toda vez que você salvar seu arquivo Markdown.
+Assim o arquivo Markdown será gerado toda vez que você salvar seu arquivo Markdown de origem.
 
 ## Problemas conhecidos
 
-- `WaveDrom` ainda não funciona.
 - A exibição de composições matemáticas pode estar incorreta.
-- Ainda não funciona com o code chunk `latex`.
+
+[➔ Servidor crossnote e wiki standalone](serve-and-wiki.md)

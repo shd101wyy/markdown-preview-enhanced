@@ -17,14 +17,16 @@
     console.log(date.toString())
     ```
 
-> ⚠️ **スクリプトの実行は既定で無効になっており、Atom package、または VSCode の拡張機能から明示的に有効にする必要があります。**
+> ⚠️ **スクリプトの実行は既定で無効になっており、VS Code 拡張機能の設定で明示的に有効にする必要があります。**
 >
 > セキュリティを危険にさらす可能性があるので、注意してこの機能を使用してください。
 > スクリプトの実行が有効になっている間に、誰かが悪意のあるコードでマークダウンを開かせた場合、マシンがハッキングされる可能性があります。
 >
 > 設定名: `enableScriptExecution`
+>
+> 設定が無効の間、コード チャンクの `run` ボタンは何もせず、チャンクは出力を表示しません。
 
-## コマンドとキーボードショットカット
+## コマンドとキーボードショートカット
 
 - `Markdown Preview Enhanced: Run Code Chunk` または <kbd>shift-enter</kbd>
   カーソルがあるコード チャンクを実行します。
@@ -36,7 +38,7 @@
 コード チャンクのオプションは、<code>\`\`\`lang {cmd=your_cmd opt1=value1 opt2=value2 ...}</code>の形式で設定することができます。
 属性の値が `true` の場合は、省略することができます (例: `{cmd hide}` は `{cmd=true hide=true}` と同じです)。
 
-**言語名**
+**lang**
 コード ブロックの言語名は一番最初に記載してください。
 
 ## 基本的なオプション
@@ -51,7 +53,7 @@
     print("This will run python3 program")
     ```
 
-**出力**
+**output**
 `html`, `markdown`, `text`, `png`, `none`
 
 どのような形式で出力結果を描画するかを設定します。
@@ -75,7 +77,7 @@
 
 ![screen shot 2017-07-28 at 7 14 24 am](https://user-images.githubusercontent.com/1908863/28716734-66142a5e-7364-11e7-83dc-a66df61971dc.png)
 
-**引数**
+**args**
 args が引数としてコマンドに渡されます。
 例:
 
@@ -87,7 +89,7 @@ args が引数としてコマンドに渡されます。
       # output svg format and append as html result.
     ```
 
-**標準入力**
+**stdin**
 `stdin` が true に設定されている場合、コードはファイルではなく標準入力として渡されます。
 
 **hide**
@@ -97,6 +99,9 @@ args が引数としてコマンドに渡されます。
     ```python {hide=true}
     print('you can see this output message, but not this code')
     ```
+
+**output_first**
+`output_first` が `true` に設定されている場合、出力はコード チャンクの前に表示されます。既定値: `false`
 
 **continue**
 `continue=true`に設定されているコード チャンクは前のコード チャンクの続きとして実行されます。
@@ -118,10 +123,10 @@ args が引数としてコマンドに渡されます。
 **class**
 `class="class1 class2"`が設定されている場合、`class1 class2` がコード チャンクに設定されます。
 
-- `line-numbers` クラスが設定されているコード チャンクには行番号が表示されます。
+- `line-numbers` と `numberLines` のクラスが設定されているコード チャンクには行番号が表示されます。
 
 **element**
-エレメントを追加したい場合は下記の **Plotly** の例を参照してください。
+後に追加する要素。下記の **Plotly** の例を参照してください。
 
 **run_on_save** `boolean`
 markdown ファイルが保存されるときにコード チャンクを実行します。既定値: `false`
@@ -137,7 +142,7 @@ markdown ファイルにコード チャンクの出力結果を直接挿入し�
 - **input_file**
   `input_file` は markdown ファイルと同じディレクトリに自動的に生成され、`input_file` にコピーされたコードの実行が完了すると自動的に削除されます。
   既定では、プログラムの引数の一番最後に追加されます。
-  しかし、 `input_file` マクロにより引数内で `input_file` の場所を設定することもできます。
+  ただし、`args` オプションの中で `$input_file` マクロを使えば、`input_file` の場所を設定することもできます。
   例:
 
       ```program {cmd=true args=["-i", "$input_file", "-o", "./output.png"]}
@@ -160,8 +165,8 @@ markdown ファイルにコード チャンクの出力結果を直接挿入し�
 ## LaTeX
 
 Markdown Preview Enhanced は `LaTeX` のコンパイルもサポートします。
-この機能を利用する前に、[pdf2svg](extra.md?id=install-svg2pdf) と [LaTeX engine](extra.md?id=install-latex-distribution) をインストールする必要があります。
-LaTex コード チャンクは以下のように書くことができます:
+この機能を利用する前に、[pdf2svg](ja-jp/extra.md?id=pdf2svg-のインストール) と [LaTeX engine](ja-jp/extra.md?id=latex-ディストリビューションのインストール) をインストールする必要があります。
+LaTeX コード チャンクは以下のように書くことができます:
 
     ```latex {cmd=true}
     \documentclass{standalone}
@@ -197,8 +202,7 @@ Markdown Preview Enhanced で [Plotly](https://plot.ly/) を容易に描画で�
 例:
 ![screen shot 2017-10-20 at 10 41 25 am](https://user-images.githubusercontent.com/1908863/31829580-526a0c06-b583-11e7-82f2-09ea7a0b9672.png)
 
-- 最初の行の `@import "https://cdn.plot.ly/plotly-latest.min.js"` は [file import](ja-jp/file-imports.md) 関数を `plotly-latest.min.js` ファイルを import するために使用しています。
-  しかし、パフォーマンスの点からローカルディスクに js ファイルをダウンロードすることを推奨します。。
+- 最初の行の `@import "plotly.min.js"` は、[file import](ja-jp/file-imports.md) 機能を使って JavaScript ファイルを import しています。そのために、[plotly.js](https://github.com/plotly/plotly.js) からファイルをダウンロードしてワークスペースに置いてください。JavaScript ファイルの import には設定 `enableScriptExecution` と `enablePreviewScripts` が必要です。Web 上のスクリプトは読み込まれません。
 - あとは `javascript` コード チャンクを書くだけです。
 
 ## ERD のデモ

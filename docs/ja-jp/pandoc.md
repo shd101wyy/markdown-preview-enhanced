@@ -9,10 +9,10 @@ pandoc のインストール手順は[こちら](https://pandoc.org/installing.h
 
 ## Pandoc パーサー
 
-既定では、**Markdown Preview Enhanced**は [markdown-it](https://github.com/markdown-it/markdown-it) を使用して markdown を解析します。
-パッケージ設定から `pandoc` パーサーに設定することもできます。
+既定では、**Markdown Preview Enhanced** は [markdown-it](https://github.com/markdown-it/markdown-it) を使用して markdown を解析します。
+設定 `markdownParser` から `pandoc` パーサーに設定することもできます。`pandoc` パーサーは、VS Code for the Web では利用できません。
 
-![Screen Shot 2017-03-07 at 10.05.25 PM](https://i.imgur.com/NdCJBgR.png)
+![Screen Shot 2017-03-07 at 10:05.25 PM](https://i.imgur.com/NdCJBgR.png)
 
 また、フロントマターに書いて、個々のファイルに pandoc 引数を設定することもできます。
 
@@ -22,7 +22,9 @@ pandoc_args: ["--toc", "--toc-depth=2"]
 ---
 ```
 
-フロントマターに `references` または `bibliography` がある場合、`-filter=pandoc-citeproc` が自動的に引数に追加されることに注意してください。
+ノートの `pandoc_args` は、ノートが pandoc の実行するプログラムを選べてしまうため、設定 `enableScriptExecution` が有効なときにだけ使われます。設定 `pandocArguments` は常に使われます。
+
+フロントマターに `references` または `bibliography` がある場合、`--citeproc` が自動的に追加されることに注意してください。
 
 **注意**: この機能はまだ実験段階です。バグや提案を投稿してください。
 **既知の問題と制限事項**：
@@ -64,7 +66,7 @@ export_on_save:
 
 ```
 
-このように設定すると、markdown ファイルを保存するたびに pandoc が実行されます。
+このように設定すると、markdown ファイルを保存するたびに pandoc が実行されます。このとき設定 `enableScriptExecution` が必要です。無効の場合、保存しても pandoc エクスポートは始まりません。
 
 ## 別の記事
 
@@ -72,5 +74,6 @@ export_on_save:
 
 ## 注意事項
 
-`mermaid, wavedrom` は `pandoc document export` では機能しません。
-[コード チャンク](ja-jp/code-chunk.md) は、`pandoc document export` で使用できない機能があります。
+プレビューでスクリプトが描画するダイアグラム（`mermaid`、`pele`、`wavedrom`、`Vega`、`Vega-lite`）は、`PlantUML`、`GraphViz` と同じように PNG 画像としてエクスポートされます。`d2`、`tikz` などはコードブロックのまま残ります。[ダイアグラム](ja-jp/diagrams.md) を参照してください。  
+[コード チャンク](ja-jp/code-chunk.md) は、`pandoc document export` と部分的に互換性があります。チャンクはエクスポートで再実行されず、プレビューでの最後の出力がファイルに書き込まれます。  
+[プレゼンテーション](ja-jp/presentation.md) の `<!-- slide -->` マーカーは取り除かれます。

@@ -9,6 +9,7 @@
 - Writing Markdown
 
   - [Markdown Basics](markdown-basics.md)
+  - [Backlinks and Graph View](backlinks-and-graph.md)
   - [Math Typesetting](math.md)
   - [Diagrams](diagrams.md)
   - [TOC](toc.md)
@@ -32,13 +33,16 @@
     - [Custom](pandoc-custom.md)
     - [Bibliographies and Citations](pandoc-bibliographies-and-citations.md)
   - [Markdown (GFM)](markdown.md)
+  - [Crossnote Server and Wiki](serve-and-wiki.md)
 
 - Customization & Extension
 
+  - [Settings](settings.md)
   - [Configuration](config.md)
   - [Customize CSS](customize-css.md)
   - [Extend Markdown Parser](extend-parser.md)
   - [Image Helper](image-helper.md)
+  - [AI Translation](ai-translation.md)
   - [For Developer](developer.md)
 
 - Credits

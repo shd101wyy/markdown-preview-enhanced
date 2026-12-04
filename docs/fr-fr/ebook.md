@@ -1,7 +1,7 @@
 # Génération d'eBook
 
 Inspiré par _GitBook_  
-**Markdown Preview Enhanced** peut exporter du contenu sous forme de livre électronique (ePub, Mobi, PDF).
+**Markdown Preview Enhanced** peut exporter du contenu sous forme de livre électronique (ePub, Mobi, PDF, HTML).
 
 ![Screen Shot 2016-09-08 at 9.42.43 PM](https://ooo.0o0.ooo/2016/09/09/57d221c0a618a.png)
 
@@ -71,12 +71,12 @@ Le titre du lien est utilisé comme titre du chapitre, et la cible du lien est u
 
 ---
 
-Pour exporter un livre électronique, ouvrez `SUMMARY.md` avec l'aperçu ouvert. Puis cliquez avec le bouton droit sur l'aperçu, choisissez `Export to Disk`, puis choisissez l'option `EBOOK`. Vous pouvez ensuite exporter votre livre électronique.
+Pour exporter un livre électronique, ouvrez `SUMMARY.md` avec l'aperçu ouvert. Puis cliquez avec le bouton droit sur l'aperçu, choisissez `Export`, puis `eBook`, puis le format. L'exportation n'est pas disponible dans VS Code pour le Web.
 
 ### Métadonnées
 
 - **theme**
-  le thème à utiliser pour l'eBook, par défaut il utilisera le thème d'aperçu. La liste des thèmes disponibles peut être trouvée dans la section `previewTheme` de [cette documentation](https://github.com/shd101wyy/crossnote/#notebook-configuration).
+  le thème à utiliser pour l'eBook, par défaut il utilisera le thème de l'aperçu. La liste des thèmes disponibles peut être trouvée dans la section `previewTheme` de [cette documentation](https://github.com/shd101wyy/crossnote/#notebook-configuration).
 - **title**  
   titre de votre livre
 - **authors**  
@@ -246,6 +246,8 @@ ebook:
 
 Vous pouvez trouver une liste d'arguments dans le [manuel ebook-convert](https://manual.calibre-ebook.com/generated/en/ebook-convert.html).
 
+Les `args` sont donnés à `ebook-convert` tels qu'ils sont écrits. Une exportation démarrée par une sauvegarde ne les utilise que lorsque le paramètre `enableScriptExecution` est activé.
+
 ## Exporter à la sauvegarde
 
 Ajoutez le front-matter comme ci-dessous :
@@ -253,14 +255,11 @@ Ajoutez le front-matter comme ci-dessous :
 ```yaml
 ---
 export_on_save:
-  ebook: true
-  // ou
-  ebook: "epub"
-  ebook: "pdf"
-  ebook: "mobi"
-  ebook: "html"
-  ebook: ["pdf", ...]
+  ebook: true # exporte un fichier ePub à la sauvegarde
+  # ebook: "pdf" # ou "epub", "mobi", "html"
+  # ebook: ["pdf", "html"] # exporte chacun d'eux
 ---
+
 ```
 
 Ainsi, les livres électroniques seront générés à chaque fois que vous sauvegardez votre fichier source Markdown.
@@ -268,7 +267,7 @@ Ainsi, les livres électroniques seront générés à chaque fois que vous sauve
 ## Problèmes connus et limitations
 
 - La génération d'eBook est encore en développement.
-- Tous les graphiques SVG générés par `mermaid`, `PlantUML`, etc. ne fonctionneront pas dans le livre électronique généré. Seul `viz` fonctionne.
+- Les diagrammes qu'un script de la page dessine — `mermaid`, `pele`, `wavedrom`, et `Vega` et `Vega-lite` avec `interactive=true` — manquent dans le livre électronique. Les diagrammes `PlantUML`, `GraphViz` et les `Vega` et `Vega-lite` statiques sont dessinés. Voir [Diagrammes](diagrams.md).
 - Seul **KaTeX** peut être utilisé pour la composition mathématique.  
   Et le fichier de livre électronique généré ne rend pas correctement les expressions mathématiques dans **iBook**.
 - La génération de **PDF** et **Mobi** est instable.

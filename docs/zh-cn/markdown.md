@@ -1,10 +1,12 @@
 # 保存为 Markdown
 
-**Markdown Preview Enhanced** 支持编译到 **GitHub Flavored Markdown**。这么做是为了使导出的 markdown 文件可以包含所有的绘制的图形（为 png 图片），code chunks，以及数学表达式（图片形式）等等以方便于发布到 GitHub。
+**Markdown Preview Enhanced** 支持编译成 **GitHub Flavored Markdown**，这样导出的 markdown 文件会包含所有的图表（以 png 图片形式）、code chunk（隐藏代码，只包含结果）、数学排版（以图片显示）等等，并且可以发布到 GitHub 上。
 
 ## 使用
 
-右键点击预览，然后选择 `Save as Markdown`.
+右键点击预览，然后选择 `Save as Markdown`。
+
+[Code Chunks](zh-cn/code-chunk.md) 不会被这个导出重新运行：请先在预览中运行它们，它们最后一次的输出会被写入文件。
 
 ## 设置
 
@@ -22,16 +24,22 @@ markdown:
 ```
 
 **image_dir** `可选`  
-定义了哪里将保存你的图片。例如，`/assets` 意味着所有的图片将会被保存到项目目录下的 `assets` 文件夹内。如果 `image_dir`。如果 **image_dir** 没有被定义，那么插件设置中的 `Image save folder path` 将会被使用。默认为 `/assets`。
+定义了你想把生成的图片保存在哪里。例如，`/assets` 意味着所有的图片将会被保存到项目目录下的 `assets` 文件夹内。如果 **image_dir** 没有被提供，就会使用设置 `imageFolderPath`。默认为 `/assets`。
 
 **path** `可选`  
-定义了哪里输出你的 markdown 文件。如果 **path** 没有被定义，`filename_.md` 将会被使用。
+定义了你想把 markdown 文件输出到哪里。如果 **path** 没有被指定，就会使用 `filename_.md` 作为目标文件。
 
 **ignore_from_front_matter** `可选`  
 如果设置为 `false`，那么 `markdown` 将会被包含于导出的文件中的 front-matter 中。
 
 **absolute_image_path** `可选`  
-是否使用绝对（相对于项目文件夹）图片路径。
+确定使用绝对还是相对的图片路径。
+
+数学表达式会变成来自设置 `mathRenderingOnlineService` 所指服务的图片。
+
+## 图表
+
+在预览中由脚本绘制的图表会被保存为 PNG 图片：`mermaid`、`pele`、`wavedrom`、`puml` 和 `plantuml`、`viz` 和 `dot`、`vega`、`vega-lite`。`d2`、`tikz`、`bitfield`、`wsd` 和 Kroki 图表则保持为代码块。参见[图表](zh-cn/diagrams.md)。
 
 ## 保存时自动导出
 
@@ -49,6 +57,6 @@ export_on_save:
 
 ## 已知问题
 
-- `WaveDrom` 无法工作。
 - 数学表达式可能显示有问题。
-- `latex` code chunk 目前无法工作。
+
+[➔ crossnote 服务器与独立 wiki](zh-cn/serve-and-wiki.md)

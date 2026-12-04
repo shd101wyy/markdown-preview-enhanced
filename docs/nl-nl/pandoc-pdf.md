@@ -6,9 +6,9 @@ Om een PDF-document te maken, moet u het uitvoerformaat `pdf_document` opgeven i
 
 ```yaml
 ---
-title: "Gewoonten"
-author: Jan Jansen
-date: 22 maart 2005
+title: "Habits"
+author: John Doe
+date: March 22, 2005
 output: pdf_document
 ---
 
@@ -20,10 +20,10 @@ U kunt het exportpad van het document definiëren door de optie `path` op te gev
 
 ```yaml
 ---
-title: "Gewoonten"
+title: "Habits"
 output:
   pdf_document:
-    path: /Exports/Gewoonten.pdf
+    path: /Exports/Habits.pdf
 ---
 
 ```
@@ -36,7 +36,7 @@ U kunt een inhoudsopgave toevoegen met de optie `toc` en de diepte van koppen op
 
 ```yaml
 ---
-title: "Gewoonten"
+title: "Habits"
 output:
   pdf_document:
     toc: true
@@ -53,7 +53,7 @@ U kunt sectienummering aan koppen toevoegen met de optie `number_sections`:
 
 ```yaml
 ---
-title: "Gewoonten"
+title: "Habits"
 output:
   pdf_document:
     toc: true
@@ -70,7 +70,7 @@ Bijvoorbeeld:
 
 ```yaml
 ---
-title: "Gewoonten"
+title: "Habits"
 output:
   pdf_document:
     highlight: tango
@@ -80,11 +80,11 @@ output:
 
 ## LaTeX-opties
 
-Veel aspecten van de LaTeX-sjabloon die wordt gebruikt om PDF-documenten te maken, kunnen worden aangepast met behulp van YAML-metadata op het hoogste niveau (houd er rekening mee dat deze opties niet onder de sectie `output` staan, maar op het hoogste niveau samen met titel, auteur, enz.). Bijvoorbeeld:
+Veel aspecten van het LaTeX-sjabloon dat wordt gebruikt om PDF-documenten te maken, kunnen worden aangepast met behulp van YAML-metadata op het hoogste niveau (houd er rekening mee dat deze opties niet onder de sectie `output` staan, maar op het hoogste niveau samen met titel, auteur, enz.). Bijvoorbeeld:
 
 ```yaml
 ---
-title: "Gewasanalyse Q3 2013"
+title: "Crop Analysis Q3 2013"
 output: pdf_document
 fontsize: 11pt
 geometry: margin=1in
@@ -94,22 +94,22 @@ geometry: margin=1in
 
 Beschikbare metadatavariabelen zijn:
 
-| Variabele                      | Beschrijving                                                                              |
-| ------------------------------ | ----------------------------------------------------------------------------------------- |
-| papersize                      | Papiergrootte, bijv. `letter`, `A4`                                                       |
-| lang                           | Documenttaalcode                                                                          |
-| fontsize                       | Lettergrootte (bijv. 10pt, 11pt, 12pt)                                                    |
-| documentclass                  | LaTeX-documentklasse (bijv. article)                                                      |
-| classoption                    | Optie voor documentclass (bijv. oneside); kan worden herhaald                             |
-| geometry                       | Opties voor geometrieklasse (bijv. margin=1in); kan worden herhaald                       |
-| linkcolor, urlcolor, citecolor | Kleur voor interne, externe en citatiekoppelingen (red, green, magenta, cyan, blue, black)|
-| thanks                         | Specificeert de inhoud van de voetnoot voor dankbetuigingen na de documenttitel.          |
+| Variabele                      | Beschrijving                                                                               |
+| ------------------------------ | ------------------------------------------------------------------------------------------ |
+| papersize                      | Papiergrootte, bijv. `letter`, `A4`                                                        |
+| lang                           | Documenttaalcode                                                                           |
+| fontsize                       | Lettergrootte (bijv. 10pt, 11pt, 12pt)                                                     |
+| documentclass                  | LaTeX-documentklasse (bijv. article)                                                       |
+| classoption                    | Optie voor documentclass (bijv. oneside); kan worden herhaald                              |
+| geometry                       | Opties voor geometrieklasse (bijv. margin=1in); kan worden herhaald                        |
+| linkcolor, urlcolor, citecolor | Kleur voor interne, externe en citatiekoppelingen (red, green, magenta, cyan, blue, black) |
+| thanks                         | Specificeert de inhoud van de voetnoot voor dankbetuigingen na de documenttitel.           |
 
 Meer beschikbare variabelen zijn [hier](https://pandoc.org/MANUAL.html#variables-for-latex) te vinden.
 
 ### LaTeX-pakketten voor citaten
 
-Standaard worden citaten verwerkt via `pandoc-citeproc`, wat voor alle uitvoerformaten werkt. Voor PDF-uitvoer is het soms beter om LaTeX-pakketten te gebruiken om citaten te verwerken, zoals `natbib` of `biblatex`. Om een van deze pakketten te gebruiken, stelt u eenvoudig de optie `citation_package` in op `natbib` of `biblatex`, bijv.
+Standaard worden citaten door pandoc zelf verwerkt (`--citeproc`), wat voor alle uitvoerformaten werkt. Voor PDF-uitvoer is het soms beter om LaTeX-pakketten te gebruiken om citaten te verwerken, zoals `natbib` of `biblatex`. Om een van deze pakketten te gebruiken, stelt u eenvoudig de optie `citation_package` in op `natbib` of `biblatex`, bijv.
 
 ```yaml
 ---
@@ -128,7 +128,7 @@ Standaard worden PDF-documenten gerenderd met `pdflatex`. U kunt een alternatiev
 
 ```yaml
 ---
-title: "Gewoonten"
+title: "Habits"
 output:
   pdf_document:
     latex_engine: xelatex
@@ -138,11 +138,11 @@ output:
 
 ### Insluiten
 
-U kunt meer geavanceerde aanpassing van PDF-uitvoer doen door aanvullende LaTeX-instructies en/of inhoud in te sluiten of door de kern pandoc-sjabloon volledig te vervangen. Om inhoud in de documentkoptekst of voor/na de documenttekst in te sluiten, gebruikt u de optie `includes` als volgt:
+U kunt meer geavanceerde aanpassing van PDF-uitvoer doen door aanvullende LaTeX-instructies en/of inhoud in te sluiten of door het kern-pandoc-sjabloon volledig te vervangen. Om inhoud in de documentkoptekst of voor/na de documenttekst in te sluiten, gebruikt u de optie `includes` als volgt:
 
 ```yaml
 ---
-title: "Gewoonten"
+title: "Habits"
 output:
   pdf_document:
     includes:
@@ -155,11 +155,11 @@ output:
 
 ### Aangepaste sjablonen
 
-U kunt ook de onderliggende pandoc-sjabloon vervangen met de optie `template`:
+U kunt ook het onderliggende pandoc-sjabloon vervangen met de optie `template`:
 
 ```yaml
 ---
-title: "Gewoonten"
+title: "Habits"
 output:
   pdf_document:
     template: quarterly_report.tex
@@ -167,7 +167,7 @@ output:
 
 ```
 
-Raadpleeg de documentatie over [pandoc-sjablonen](https://pandoc.org/README.html#templates) voor meer informatie over sjablonen. U kunt ook de [standaard LaTeX-sjabloon](https://github.com/jgm/pandoc-templates/blob/master/default.latex) als voorbeeld bestuderen.
+Raadpleeg de documentatie over [pandoc-sjablonen](https://pandoc.org/README.html#templates) voor meer informatie over sjablonen. U kunt ook het [standaard LaTeX-sjabloon](https://github.com/jgm/pandoc-templates/blob/master/default.latex) als voorbeeld bestuderen.
 
 ### Pandoc-argumenten
 
@@ -175,7 +175,7 @@ Als er pandoc-functies zijn die u wilt gebruiken die geen equivalenten hebben in
 
 ```yaml
 ---
-title: "Gewoonten"
+title: "Habits"
 output:
   pdf_document:
     pandoc_args: ["--no-tex-ligatures"]

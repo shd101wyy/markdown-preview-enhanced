@@ -30,7 +30,7 @@ output:
 
 如果 `path` 没有被定义，那么 RTF 将会在相同的文件夹下生成。
 
-## Table of Contents
+## 目录
 
 你可以通过 `toc` 选项来添加目录，以及 `toc_depth` 来控制目录的等级。例如：
 
@@ -45,13 +45,13 @@ output:
 
 ```
 
-如果 `toc_depth` 没有被定义，那么默认 3 将会被使用。（意味着等级 1，2，已经 3 的标题将会被列举在目录中）。
+如果目录深度没有被显式指定，那么默认为 3（意味着等级 1、2 和 3 的标题都会被包含在目录中）。
 
 _注意：_ 这个 TOC 和用 **Markdown Preview Enhanced** `<!-- toc -->` 生成的是不同的。
 
-## Pandoc Arguments
+## Pandoc 参数
 
-If there are pandoc features you want to use that lack equivalents in the YAML options described above you can still use them by passing custom `pandoc_args`. For example:
+如果你想要使用的 pandoc 特性在上面的 YAML 选项中没有对应的等价物，你仍然可以通过传递自定义的 `pandoc_args` 来使用它们。例如：
 
 ```yaml
 ---
@@ -63,9 +63,9 @@ output:
 
 ```
 
-## Shared Options
+## 共享选项
 
-If you want to specify a set of default options to be shared by multiple documents within a directory you can include a file named `_output.yaml` within the directory. Note that no YAML delimeters or enclosing output object are used in this file. For example:
+如果你想要定义一组默认选项，让同一个目录中的多个文档共享，你可以在该目录中包含一个名为 `_output.yaml` 的文件。注意这个文件中不使用 YAML 分隔符，也不使用包裹的 output 对象。例如：
 
 **\_output.yaml**
 
@@ -74,4 +74,4 @@ rtf_document:
   toc: true
 ```
 
-All documents located in the same directory as `_output.yaml` will inherit it’s options. Options defined explicitly within documents will override those specified in the shared options file.
+位于与 `_output.yaml` 相同目录中的所有文档都会继承它的选项。文档中显式定义的选项会覆盖共享选项文件中指定的选项。

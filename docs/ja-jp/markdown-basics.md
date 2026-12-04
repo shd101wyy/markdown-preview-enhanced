@@ -4,7 +4,7 @@
 
 ## Markdown とは何か
 
-`Markdown` は Web 上のテキストのスタイルを設定する方法です。ドキュメントの表示を制御します。単語を太字または斜体にフォーマットしたり、画像を追加したり、リストを作成したりすることは、Markdown で実行できることのほんの一部です。ほとんどの場合、Markdown は通常のテキストであり、 `＃` や `*` などのアルファベット以外の文字がいくつか含まれています。
+`Markdown` は Web 上のテキストのスタイルを設定する方法です。ドキュメントの表示を制御します。単語を太字または斜体にフォーマットしたり、画像を追加したり、リストを作成したりすることは、Markdown で実行できることのほんの一部です。ほとんどの場合、Markdown は通常のテキストであり、 `#` や `*` などのアルファベット以外の文字がいくつか含まれています。
 
 ## 構文ガイド
 
@@ -284,44 +284,49 @@ Critic Mark には 5 つのタイプがあります。
     This is the admonition body
 ```
 
-> 詳細については、[Admonitions](https://squidfunk.github.io/mkdocs-material/reference/admonitions/)をご覧ください。
+> 詳細については https://squidfunk.github.io/mkdocs-material/reference/admonitions/ をご覧ください。
 
 ### Wikilink
 
 > vscode-mpe 0.8.25 / crossnote 0.9.23 以降で利用可能。Obsidian 風のノートリンクです。
 
 ```markdown
-[[Note]]                       <!-- Note へのリンク（既定では Note.md に解決） -->
-[[Note|表示テキスト]]          <!-- 表示テキストを指定したリンク -->
-[[Note#Heading]]               <!-- Note 内の特定の見出しへのリンク -->
-[[Note^block-id]]              <!-- Note 内の特定の ^block-id へのリンク -->
-[[Note#Heading^block-id]]      <!-- 見出し + ブロック参照の組み合わせ -->
-[[#Heading]]                   <!-- 現在のノート内の見出しへのリンク -->
-[[^block-id]]                  <!-- 現在のノート内のブロックへのリンク -->
+[[Note]] <!-- Note へのリンク（既定では Note.md に解決） -->
+[[Note|表示テキスト]] <!-- 表示テキストを指定したリンク -->
+[[Note#Heading]] <!-- Note 内の特定の見出しへのリンク -->
+[[Note^block-id]] <!-- Note 内の特定の ^block-id へのリンク -->
+[[Note#Heading^block-id]] <!-- 見出し + ブロック参照の組み合わせ -->
+[[#Heading]] <!-- 現在のノート内の見出しへのリンク -->
+[[^block-id]] <!-- 現在のノート内のブロックへのリンク -->
 ```
 
 プレビュー上ではクリックでリンク先に移動できます。エディタでは Alt+クリック（macOS では Ctrl+クリック）でリンクを辿れます。Wikilink にホバーするとリンク先のプレビュー（ファイル冒頭、見出しセクション、またはブロック本体——リンクの指す先に応じて）が表示されます。
 
 `[[NewNote]]` をクリックしたときに `NewNote.md` がまだ存在しない場合、`# NewNote` のスタブ付きでファイルが自動的に作成されて開かれます——Obsidian の「クリックして作成」と同じ動作です。
 
-設定キー（notebook config）:
+設定:
 
+- `enableWikiLinkSyntax`（既定 `true`）—— `[[...]]` 構文を無効にします。ファイルの埋め込みは引き続き機能します。
+- `wikiLinkResolution`（既定 `relative`）—— フォルダー名を含まないリンクをどこで探すか：現在のノートの近く（`relative`）、ワークスペース内を最短パスで（`shortest`）、またはワークスペースのルートから（`absolute`）。`/` で始まるリンクは常にルートから始まります。
 - `wikiLinkTargetFileExtension`（既定 `.md`）—— リンクに拡張子が無い場合に付与される拡張子。`.md` 以外のノートブックでは `.markdown` / `.mdx` / `.qmd` などに設定します。
-- `useGitHubStylePipedLink`（既定 `false`）—— `true` のとき順序は `[[表示|リンク]]`（GitHub 風）、`false` のとき `[[リンク|表示]]`（Obsidian / Wikipedia 風）になります。
+- `useGitHubStylePipedLink`（既定 `false`）—— `true` のとき順序は `[[display|link]]`（GitHub 風）、`false` のとき `[[link|display]]`（Obsidian / Wikipedia 風）になります。
+- `wikiLinkTargetFileNameChangeCase`（既定 `none`）—— リンクが指すファイル名のケース（大文字/小文字の書式）を変換します。たとえば `kebabCase` など。
+
+すべて[設定（Settings）](ja-jp/settings.md) で説明しています。
 
 ### ノート埋め込み（`![[…]]`）
 
 `!` プレフィックスを付けると、対象の内容をその場に埋め込みます:
 
 ```markdown
-![[Note]]                      <!-- ノート全体を埋め込む -->
-![[Note#Heading]]              <!-- 該当見出しのセクションだけを埋め込む -->
-![[Note^block-id]]             <!-- 該当ブロックだけを埋め込む -->
-![[Note|表示する見出し]]       <!-- 見出しを指定して埋め込む -->
-![[image.png]]                 <!-- 通常の画像埋め込み（各種画像拡張子に対応） -->
+![[Note]] <!-- ノート全体を埋め込む -->
+![[Note#Heading]] <!-- 該当見出しのセクションだけを埋め込む -->
+![[Note^block-id]] <!-- 該当ブロックだけを埋め込む -->
+![[Note|表示する見出し]] <!-- ノートを埋め込む。画像の場合、タイトルはその alt テキスト -->
+![[image.png]] <!-- 通常の画像埋め込み（各種画像拡張子に対応） -->
 ```
 
-再帰の深さは 3 段までに制限されています—— 埋め込みのループでプレビューが膨れ上がることはありません。
+埋め込みは最大 3 段までネストできます。自分自身を埋め込むノートはそこで止まり、プレビューに警告が表示されます。`[[Note]]` リンクと `![[Note]]` 埋め込みは、`Note` の[バックリンク](ja-jp/backlinks-and-graph.md) でもあります。
 
 ### ブロック参照（`^block-id`）
 
@@ -350,7 +355,7 @@ Critic Mark には 5 つのタイプがあります。
 ```
 
 - `/` による**ネストタグ**: `#parent/child`、さらに深くも (`#a/b/c`)。
-- 行頭が `#` のみのときはタグとして扱われません（つまり `# 見出し`、`## 見出し` などは引き続き機能します）。
+- 行頭が `#` のみのときはタグとして扱われません（つまり `# Heading`、`## Heading` などは引き続き機能します）。
 - プレビュー上でタグをクリックすると、そのタグに言及している全ノートの Quick Pick が開きます。
 - `enableTagSyntax` 設定（既定 `true`）で機能をオン／オフできます。
 
@@ -359,4 +364,4 @@ Critic Mark には 5 つのタイプがあります。
 - [Mastering Markdown](https://guides.github.com/features/mastering-markdown/)
 - [Daring Fireball: Markdown Basics](https://daringfireball.net/projects/markdown/basics)
 
-[➔ 数式](ja-jp/math.md)
+[➔ バックリンクとグラフビュー](ja-jp/backlinks-and-graph.md)

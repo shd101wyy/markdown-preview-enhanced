@@ -4,9 +4,27 @@
 
 Markdown Preview Enhanced uses [reveal.js](https://github.com/hakimel/reveal.js) to render beautiful presentations.
 
-[Click here](https://rawgit.com/shd101wyy/markdown-preview-enhanced/master/docs/presentation-intro.html) to see the introduction (**Recommended**).
+[Click here](https://shd101wyy.github.io/markdown-preview-enhanced/presentation-intro.html) to see the introduction (**Recommended**). It is the presentation [`presentation-intro.md`](presentation-intro.md), exported to HTML.
 
 ![presentation](https://user-images.githubusercontent.com/1908863/28202176-caf103c4-6839-11e7-8776-942679f3698b.gif)
+
+## Slides
+
+Run `Markdown Preview Enhanced: Insert New Slide`, or write the marker yourself: everything that follows a `<!-- slide -->` comment is one slide. The preview turns into the presentation as soon as the file has a slide.
+
+```markdown
+<!-- slide -->
+
+Your slides go here...
+
+<!-- slide -->
+
+## The second slide
+```
+
+- What comes before the first `<!-- slide -->` is not shown.
+- `<!-- slide vertical=true -->` makes a slide that lies below the slide before it.
+- Press <kbd>esc</kbd> in the preview to see all the slides at once.
 
 ## Presentation Front-Matter
 
@@ -30,6 +48,8 @@ The presentation above will has size `800x600`
 
 ### Settings
 
+The whole `presentation` block is given to reveal.js, so every [option of reveal.js](https://revealjs.com/config/) works. For example:
+
 ```yaml
 ---
 presentation:
@@ -37,7 +57,9 @@ presentation:
   # === available themes ===
   # "beige.css"
   # "black.css"
+  # "black-contrast.css"
   # "blood.css"
+  # "dracula.css"
   # "league.css"
   # "moon.css"
   # "night.css"
@@ -45,7 +67,9 @@ presentation:
   # "simple.css"
   # "sky.css"
   # "solarized.css"
+  # "vscode.css"
   # "white.css"
+  # "white-contrast.css"
   # "none.css"
   theme: white.css
 
@@ -106,7 +130,8 @@ presentation:
   # key is pressed
   help: true
 
-  # Flags if speaker notes should be visible to all viewers
+  # Show the speaker notes to all viewers.
+  # In a PDF export, "separate-page" prints the notes on pages of their own.
   showNotes: false
 
   # Number of milliseconds between automatically proceeding to the
@@ -120,41 +145,26 @@ presentation:
   # Enable slide navigation via mouse wheel
   mouseWheel: false
 
-  # Hides the address bar on mobile devices
-  hideAddressBar: true
-
   # Opens links in an iframe preview overlay
   previewLinks: false
 
   # Transition style
-  transition: 'default' # none/fade/slide/convex/concave/zoom
+  transition: "slide" # none/fade/slide/convex/concave/zoom
 
   # Transition speed
-  transitionSpeed: 'default' # default/fast/slow
+  transitionSpeed: "default" # default/fast/slow
 
   # Transition style for full page slide backgrounds
-  backgroundTransition: 'default' # none/fade/slide/convex/concave/zoom
+  backgroundTransition: "fade" # none/fade/slide/convex/concave/zoom
 
   # Number of slides away from the current that are visible
   viewDistance: 3
 
   # Parallax background image
-  parallaxBackgroundImage: '' # e.g. "'https://s3.amazonaws.com/hakim-static/reveal-js/reveal-parallax-1.jpg'"
+  parallaxBackgroundImage: "" # e.g. "https://s3.amazonaws.com/hakim-static/reveal-js/reveal-parallax-1.jpg"
 
   # Parallax background size
-  parallaxBackgroundSize: '' # CSS syntax, e.g. "2100px 900px"
-
-  # Number of pixels to move the parallax background per slide
-  # - Calculated automatically unless specified
-  # - Set to 0 to disable movement along an axis
-  parallaxBackgroundHorizontal: null
-  parallaxBackgroundVertical: null
-
-  # Parallax background image
-  parallaxBackgroundImage: '' # e.g. "https://s3.amazonaws.com/hakim-static/reveal-js/reveal-parallax-1.jpg"
-
-  # Parallax background size
-  parallaxBackgroundSize: '' # CSS syntax, e.g. "2100px 900px" - currently only pixels are supported (don't use % or auto)
+  parallaxBackgroundSize: "" # CSS syntax, e.g. "2100px 900px" - currently only pixels are supported (don't use % or auto)
 
   # Number of pixels to move the parallax background per slide
   # - Calculated automatically unless specified
@@ -162,10 +172,14 @@ presentation:
   parallaxBackgroundHorizontal: 200
   parallaxBackgroundVertical: 50
 
-  # Enable Speaker Notes
+  # Load the plugin of the speaker notes into the HTML export,
+  # so that the "s" key opens the window of the speaker
   enableSpeakerNotes: false
 ---
+
 ```
+
+The theme can also be changed from the context menu of the preview (`Reveal.js Theme`); it changes the setting `revealjsTheme`.
 
 ## Customize Slide Style
 
@@ -173,6 +187,12 @@ You can add `id` and `class` to a specific slide like this:
 
 ```markdown
 <!-- slide id="my-id" class="my-class1 my-class2" -->
+```
+
+Every other attribute is written to the slide too. reveal.js reads the background, the transition and the speaker notes of a slide from such attributes:
+
+```markdown
+<!-- slide data-background-image="/assets/cover.jpg" data-transition="zoom" -->
 ```
 
 Or if you only want to customize `nth` slide, modify your `less` file like this:
@@ -189,5 +209,40 @@ Or if you only want to customize `nth` slide, modify your `less` file like this:
   }
 }
 ```
+
+## Fragments and Speaker Notes
+
+A list whose items appear one after the other is marked like this:
+
+```markdown
+- The first point <!-- .element: class="fragment" -->
+- The second point
+- The third point
+```
+
+The notes of the speaker are written as an attribute of the slide, or as Markdown in an `aside` of the slide:
+
+```markdown
+<!-- slide data-notes="Say hello first." -->
+
+<!-- slide -->
+
+<aside class="notes" data-markdown>
+
+These **notes** are for the speaker only.
+
+</aside>
+
+## The slide
+```
+
+The preview does not show the notes. They are used by the exports: an HTML export shows them in the window of the speaker when `enableSpeakerNotes` is on, and a PDF export prints them when `showNotes` is set.
+
+## Export
+
+- `Export` → `HTML (offline)` writes one file that holds the whole presentation. Open it in a browser to present.
+- `Export` → `Chrome (Puppeteer)` → `PDF` prints one page per slide.
+- `PDF (Prince)` cannot print a presentation. It gives a link instead: open it in Chrome and print the page from there.
+- The [pandoc](pandoc.md) export leaves the slide markers out, and the [eBook](ebook.md) export does not make a presentation of the file.
 
 [➔ Pandoc](pandoc.md)

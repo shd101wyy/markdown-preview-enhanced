@@ -292,37 +292,42 @@ There are five types of Critic marks:
 > Available since vscode-mpe 0.8.25 / crossnote 0.9.23. Obsidian-style note linking.
 
 ```markdown
-[[Note]]                       <!-- link to Note (resolves to Note.md by default) -->
-[[Note|Display text]]          <!-- link with custom display text -->
-[[Note#Heading]]               <!-- link to a specific heading inside Note -->
-[[Note^block-id]]              <!-- link to a specific ^block-id inside Note -->
-[[Note#Heading^block-id]]      <!-- combined heading + block reference -->
-[[#Heading]]                   <!-- link to a heading in the current note -->
-[[^block-id]]                  <!-- link to a block in the current note -->
+[[Note]] <!-- link to Note (resolves to Note.md by default) -->
+[[Note|Display text]] <!-- link with custom display text -->
+[[Note#Heading]] <!-- link to a specific heading inside Note -->
+[[Note^block-id]] <!-- link to a specific ^block-id inside Note -->
+[[Note#Heading^block-id]] <!-- combined heading + block reference -->
+[[#Heading]] <!-- link to a heading in the current note -->
+[[^block-id]] <!-- link to a block in the current note -->
 ```
 
 In the preview, click any wikilink to navigate. In the editor, alt+click (Ctrl+click on macOS) to follow. Hover over a wikilink for a preview of the target's content (full-file head, the heading section, or the block body — whatever the link points at).
 
 If you click `[[NewNote]]` and `NewNote.md` doesn't exist yet, the file is created with a `# NewNote` stub and opened — same behaviour as Obsidian's "click to create" flow.
 
-Configuration keys (notebook config):
+Settings:
 
+- `enableWikiLinkSyntax` (default `true`) — turn the `[[...]]` syntax off. Embeds of files keep working.
+- `wikiLinkResolution` (default `relative`) — where a link that names no folder is looked for: next to the current note (`relative`), anywhere in the workspace by the shortest path (`shortest`), or from the root of the workspace (`absolute`). A link that starts with `/` always starts from the root.
 - `wikiLinkTargetFileExtension` (default `.md`) — the extension appended when the link has none. Set to `.markdown` / `.mdx` / `.qmd` for non-`.md` notebooks.
 - `useGitHubStylePipedLink` (default `false`) — when `true`, the order is `[[display|link]]` (GitHub-style); when `false`, `[[link|display]]` (Obsidian / Wikipedia-style).
+- `wikiLinkTargetFileNameChangeCase` (default `none`) — changes the case of the file name that a link names, for example to `kebabCase`.
+
+All of them are described at [Settings](settings.md).
 
 ### Note embedding (`![[…]]`)
 
 The `!` prefix embeds the target's content inline:
 
 ```markdown
-![[Note]]                      <!-- embed the entire note -->
-![[Note#Heading]]              <!-- embed only that heading section -->
-![[Note^block-id]]             <!-- embed only that block -->
-![[Note|Title to show]]        <!-- embed with a custom heading -->
-![[image.png]]                 <!-- standard image embed (any image extension) -->
+![[Note]] <!-- embed the entire note -->
+![[Note#Heading]] <!-- embed only that heading section -->
+![[Note^block-id]] <!-- embed only that block -->
+![[Note|Title to show]] <!-- embed the note; for an image, the title is its alt text -->
+![[image.png]] <!-- standard image embed (any image extension) -->
 ```
 
-Recursion is capped at 3 levels — an embed cycle won't blow up the preview.
+An embed can be nested at most 3 levels deep — a note that embeds itself stops there, and the preview shows a warning. A `[[Note]]` link and a `![[Note]]` embed are also [backlinks](backlinks-and-graph.md) of `Note`.
 
 ### Block references (`^block-id`)
 
@@ -360,4 +365,4 @@ This thought is tagged #important and #project/q1.
 - [Mastering Markdown](https://guides.github.com/features/mastering-markdown/)
 - [Daring Fireball: Markdown Basics](https://daringfireball.net/projects/markdown/basics)
 
-[➔ Math](math.md)
+[➔ Backlinks and Graph View](backlinks-and-graph.md)

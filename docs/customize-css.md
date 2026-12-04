@@ -101,3 +101,5 @@ To change the font family of preview, you first need to download the font file `
 ```
 
 > However, it is recommended to use online fonts like google fonts.
+
+[➔ Extend Markdown Parser](extend-parser.md)

@@ -94,22 +94,22 @@ geometry: margin=1in
 
 Les variables de métadonnées disponibles comprennent :
 
-| Variable                       | Description                                                                                    |
-| ------------------------------ | ---------------------------------------------------------------------------------------------- |
-| papersize                      | taille du papier, ex. `letter`, `A4`                                                           |
-| lang                           | Code de langue du document                                                                     |
-| fontsize                       | Taille de police (ex. 10pt, 11pt, 12pt)                                                        |
-| documentclass                  | Classe de document LaTeX (ex. article)                                                         |
-| classoption                    | Option pour documentclass (ex. oneside) ; peut être répété                                     |
-| geometry                       | Options pour la classe geometry (ex. margin=1in) ; peut être répété                            |
+| Variable                       | Description                                                                                       |
+| ------------------------------ | ------------------------------------------------------------------------------------------------- |
+| papersize                      | taille du papier, ex. `letter`, `A4`                                                              |
+| lang                           | Code de langue du document                                                                        |
+| fontsize                       | Taille de police (ex. 10pt, 11pt, 12pt)                                                           |
+| documentclass                  | Classe de document LaTeX (ex. article)                                                            |
+| classoption                    | Option pour documentclass (ex. oneside) ; peut être répété                                        |
+| geometry                       | Options pour la classe geometry (ex. margin=1in) ; peut être répété                               |
 | linkcolor, urlcolor, citecolor | Couleur pour les liens internes, externes et de citation (red, green, magenta, cyan, blue, black) |
-| thanks                         | spécifie le contenu de la note de bas de page de remerciements après le titre du document.     |
+| thanks                         | spécifie le contenu de la note de bas de page de remerciements après le titre du document.        |
 
 Plus de variables disponibles peuvent être trouvées [ici](https://pandoc.org/MANUAL.html#variables-for-latex).
 
 ### Paquets LaTeX pour les citations
 
-Par défaut, les citations sont traitées via `pandoc-citeproc`, qui fonctionne pour tous les formats de sortie. Pour la sortie PDF, il est parfois préférable d'utiliser des paquets LaTeX pour traiter les citations, comme `natbib` ou `biblatex`. Pour utiliser l'un de ces paquets, définissez simplement l'option `citation_package` sur `natbib` ou `biblatex`, par exemple :
+Par défaut, les citations sont traitées par pandoc lui-même (`--citeproc`), ce qui fonctionne pour tous les formats de sortie. Pour la sortie PDF, il est parfois préférable d'utiliser des paquets LaTeX pour traiter les citations, comme `natbib` ou `biblatex`. Pour utiliser l'un de ces paquets, définissez simplement l'option `citation_package` sur `natbib` ou `biblatex`, par exemple :
 
 ```yaml
 ---

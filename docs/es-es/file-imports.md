@@ -10,7 +10,7 @@ Simplemente escribe
 
 Fácil, ¿verdad? :)
 
-`<!-- @import "your_file" -->` también es válido.
+`<!-- @import "your_file" -->` también es válido. Ha de escribirse en una sola línea.
 
 O también:
 
@@ -33,13 +33,13 @@ Puede ser útil si deseas limpiar la caché de imágenes. [#144](https://github.
 
 ## Tipos de archivos compatibles
 
-- Los archivos `.jpeg(.jpg), .gif, .png, .apng, .svg, .bmp` se tratarán como imágenes Markdown.
+- Los archivos `.jpeg(.jpg), .gif, .png, .apng, .svg, .bmp, .webp, .avif` se tratarán como imágenes Markdown.
 - Los archivos `.csv` se convertirán a tabla Markdown.
-- Los archivos `.mermaid` serán renderizados por mermaid.
+- Los archivos `.mermaid` y `.pele` serán renderizados por mermaid y [pele](diagrams.md?id=pele).
 - Los archivos `.dot` serán renderizados por viz.js (graphviz).
 - Los archivos `.plantuml(.puml)` serán renderizados por PlantUML.
 - Los archivos `.html` se incrustarán directamente.
-- Los archivos `.js` se incluirán como `<script src="your_js"></script>`.
+- Los archivos `.js` se incluirán como `<script src="your_js"></script>`. Esto requiere el ajuste `enableScriptExecution`; en la vista previa también se necesita el ajuste `enablePreviewScripts`.
 - Los archivos `.less` y `.css` se incluirán como estilos. Solo los archivos `less` locales están soportados actualmente. Los archivos `.css` se incluirán como `<link rel="stylesheet" href="your_css">`.
 - Los archivos `.pdf` se convertirán a archivos `svg` mediante `pdf2svg` y luego se incluirán.
 - Los archivos `markdown` se analizarán e incrustarán directamente.
@@ -77,7 +77,7 @@ Por ejemplo:
 ### Configuración de PDF
 
 - **page_no**
-  Muestra la página `n` del PDF. Indexación basada en 1. Por ejemplo, `{page_no=1}` mostrará la primera página del PDF.
+  Muestra la página `nth` del PDF. Indexación basada en 1. Por ejemplo, `{page_no=1}` mostrará la primera página del PDF.
 - **page_begin**, **page_end**
   Inclusivo. Por ejemplo, `{page_begin=2 page_end=4}` mostrará las páginas 2, 3 y 4.
 
@@ -101,6 +101,17 @@ Por ejemplo:
 @import "test.md" {line_begin=2 line_end=10}
 @import "test.md" {line_end=-4}
 ```
+
+## Importar parte de un archivo Markdown
+
+Un encabezado o un bloque de un archivo Markdown se puede importar por sí solo:
+
+```markdown
+@import "test.md#Heading"
+@import "test.md#^block-id"
+```
+
+El encabezado se importa con todo lo que le pertenece, hasta el siguiente encabezado del mismo nivel o de un nivel superior. El bloque es el párrafo que lleva el `^block-id`; consulta [Referencias de bloque](markdown-basics.md?id=referencias-de-bloque-block-id).
 
 ## Importar archivo como Code Chunk
 

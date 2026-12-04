@@ -2,32 +2,32 @@
 
 ## style.less
 
-要自訂 Markdown 文件的 CSS，請按<kbd>cmd-shift-p</kbd>，然後運行`Markdown Preview Enhanced: Customize CSS (Global)`或`Markdown Preview Enhanced: Customize CSS (Workspace)`命令。
+要自訂 Markdown 檔案的 CSS，請按 <kbd>cmd-shift-p</kbd>，然後運行 `Markdown Preview Enhanced: Customize CSS (Global)` 或 `Markdown Preview Enhanced: Customize CSS (Workspace)` 命令。
 
-`style.less` 文件將會被打開，然後你就可以開始編寫樣式了：
+`style.less` 檔案將會被打開，然後你就可以像這樣覆寫現有的樣式：
 
 ```less
 .markdown-preview.markdown-preview {
-  // 在這裡編寫你的樣式
+  // 在這裡編寫你的自訂樣式
   // 例如：
   //  color: blue;          // 改變字體顏色
   //  font-size: 14px;      // 改變字體大小
-  // 自定義 pdf 導出樣式
+  // 自訂 pdf 導出樣式
   @media print {
   }
 
-  // 自定義 prince pdf 導出樣式
+  // 自訂 prince pdf 導出樣式
   &.prince {
   }
 
-  // 自定義 presentation 樣式
+  // 自訂簡報樣式
   .reveal .slides {
     // 修改所有幻燈片
   }
 
-  // 自定義 presentation 樣式
+  // 自訂簡報樣式
   .slides > section:nth-child(1) {
-    // 修改 `第 1 個幻燈片`
+    // 這會修改「第一張幻燈片」
   }
 }
 
@@ -38,9 +38,9 @@
 
 ## 本地樣式
 
-Markdown Preview Enhanced 允許你對於不同的 markdown 文件定義不同的樣式。
-你可以在 front-matter 設置 markdown 文檔的 `id` 和 `class`。
-你可以在你的 markdown 文件中非常簡單地 [引用](zh-tw/file-imports.md) `less` 或者 `css` 文件。
+Markdown Preview Enhanced 也允許你對不同的 markdown 檔案定義不同的樣式。  
+你可以在 front-matter 中配置 `id` 和 `class`。
+你可以在你的 markdown 檔案中非常簡單地 [引入](zh-tw/file-imports.md) `less` 或 `css` 檔案。
 
 ```markdown
 ---
@@ -53,7 +53,7 @@ class: "my-class1 my-class2"
 # Heading1
 ```
 
-`my-style.less` 如下：
+`my-style.less` 可以像這樣：
 
 ```less
 #my-id {
@@ -71,13 +71,13 @@ class: "my-class1 my-class2"
 }
 ```
 
-每一次你更新了你的 `less` 文件，你都需要點擊 刷新按鈕 來重新編譯 less 到 css。
+每次你更改了 `less` 檔案，你都可以點擊預覽右上角的重新整理按鈕來把 less 重新編譯為 css。
 
 ![](https://cloud.githubusercontent.com/assets/1908863/22716917/c7088ae0-ed5d-11e6-8db9-e1ab035a3a2b.png)
 
 ## 改編字體
 
-要改變你的預覽的字體，你需要首先下載字體文件 `(.ttf)`，然後編輯 `style.less` 如下：
+要更改預覽的字體家族，你需要先下載字體檔案 `(.ttf)`，然後像下面這樣編輯 `style.less`：
 
 ```less
 @font-face {
@@ -86,7 +86,7 @@ class: "my-class1 my-class2"
 }
 
 .markdown-preview.markdown-preview {
-  font-family: "your-font-family" sans-serif;
+  font-family: "your-font-family", sans-serif;
 
   h1,
   h2,
@@ -96,9 +96,11 @@ class: "my-class1 my-class2"
   h6,
   pre,
   code {
-    font-family: "your-font-family" sans-serif;
+    font-family: "your-font-family", sans-serif;
   }
 }
 ```
 
-> 推薦使用在線的字體，例如從 google fonts 獲得。
+> 不過，建議使用 Google Fonts 之類的線上字體。
+
+[➔ 擴展 Markdown Parser](zh-tw/extend-parser.md)

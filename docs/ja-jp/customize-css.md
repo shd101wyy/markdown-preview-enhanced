@@ -38,7 +38,7 @@ Markdown ファイルの CSS をカスタマイズするには、<kbd>cmd-shift-
 ## Local style
 
 Markdown Preview Enhanced では markdown ファイル毎に style を定義することができます。
-`id` と `class` をファイルのフロント マターに設定することができます。
+`id` と `class` をファイルのフロントマターに設定することができます。
 あとは単に markdown ファイルに `less` か `css` ファイルを [import](ja-jp/file-imports.md) することができます:
 
 ```markdown
@@ -85,7 +85,7 @@ class: "my-class1 my-class2"
 }
 
 .markdown-preview.markdown-preview {
-  font-family: "your-font-family" sans-serif;
+  font-family: "your-font-family", sans-serif;
 
   h1,
   h2,
@@ -95,9 +95,11 @@ class: "my-class1 my-class2"
   h6,
   pre,
   code {
-    font-family: "your-font-family" sans-serif;
+    font-family: "your-font-family", sans-serif;
   }
 }
 ```
 
 > google フォントのようなオンラインフォントの使用を推奨します
+
+[➔ Markdown Parser の拡張](ja-jp/extend-parser.md)

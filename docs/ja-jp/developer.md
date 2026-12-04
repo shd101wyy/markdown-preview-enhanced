@@ -1,20 +1,16 @@
 # 開発者の方へ
 
-## Atom 向けパッケージの開発
-
-pull request、issues の報告、新機能の追加要望はどうぞお気軽に!
-
-**markdown-preview-enhanced** の修正、開発には [local installation](installation.md?id=install-from-github) が必要です。
-
-パッケージのインストールが完了したら、順番に実行して下さい:
-
-- **markdown-preview-enhanced** フォルダーを **Atom Editor** で **View->Developer->Open in Dev Mode...** から開く。
-- コードを修正する。
-  修正したコードの更新内容を確認するには <kbd>cmd-shift-p</kbd> から `Window: Reload` を実行する必要があります。
-
-> Atom 版は TypeScript で書かれているので、パッケージ開発のために `atom-typescript` をインストールすることをお勧めします。
-> 実をいうと... VS Code を使って Atom 版を開発しました。
+pull request の投稿、issue の報告、新機能のリクエストをぜひお願いします！
 
 ## VS Code 向けパッケージの開発
 
-[vscode-markdown-preview-enhanced](https://github.com/shd101wyy/vscode-markdown-preview-enhanced)をクローンし、`yarn`し、**VS Code** で開いたらデバッグを開始できます。
+- 拡張機能は [vscode-markdown-preview-enhanced](https://github.com/shd101wyy/vscode-markdown-preview-enhanced) です。クローンし、`pnpm install` を実行し、そのフォルダーを **VS Code** で開くと、デバッグを始められます。
+- Markdown のレンダリング（プレビューそのもの、ダイアグラム、数式、エクスポート）は、そのエンジンである [crossnote](https://github.com/shd101wyy/crossnote) が行います。プレビューの表示内容の変更は crossnote での変更であり、拡張機能はそれを依存関係として読み込みます。
+
+どちらのリポジトリも、`AGENTS.md` にビルドとテストの方法が説明されています。
+
+## ドキュメント
+
+これらのページは [markdown-preview-enhanced](https://github.com/shd101wyy/markdown-preview-enhanced) にあり、[docsify](https://docsify.js.org/) によって表示されます。英語のページは `docs/<name>.md` で、翻訳は `docs/<language>/<name>.md` です。まだ翻訳がないページは英語で開きます。
+
+[➔ Extra](ja-jp/extra.md)

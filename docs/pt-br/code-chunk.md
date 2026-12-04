@@ -17,17 +17,19 @@
     console.log(date.toString())
     ```
 
-> ⚠️ **A execução de scripts está desativada por padrão e precisa ser explicitamente habilitada nas preferências do pacote Atom / extensão VSCode**
+> ⚠️ **A execução de scripts está desativada por padrão e precisa ser explicitamente habilitada nas configurações da extensão do VS Code**
 >
 > Por favor, use esse recurso com cuidado, pois ele pode colocar sua segurança em risco!
 > Sua máquina pode ser comprometida se alguém fizer você abrir um markdown com código malicioso enquanto a execução de scripts estiver habilitada.
 >
 > Nome da opção: `enableScriptExecution`
+>
+> Enquanto a configuração estiver desativada, o botão `run` de um code chunk não faz nada, e o chunk não mostra saída.
 
 ## Comandos & Atalhos de Teclado
 
 - `Markdown Preview Enhanced: Run Code Chunk` ou <kbd>shift-enter</kbd>
-  Executa o code chunk único onde seu cursor está posicionado.
+  Executa o code chunk em que seu cursor está.
 - `Markdown Preview Enhanced: Run All Code Chunks` ou <kbd>ctrl-shift-enter</kbd>
   Executa todos os code chunks.
 
@@ -98,6 +100,9 @@ por exemplo:
     print('você pode ver esta mensagem de saída, mas não este código')
     ```
 
+**output_first**
+Se `output_first` for definido como `true`, então a saída será mostrada antes do code chunk. padrão: `false`
+
 **continue**
 Se definir `continue=true`, então este code chunk continuará a partir do último code chunk.
 Se definir `continue=id`, então este code chunk continuará a partir do code chunk com o id fornecido.
@@ -118,7 +123,7 @@ por exemplo:
 **class**
 Se definir `class="class1 class2"`, então `class1 class2` será adicionado ao code chunk.
 
-- A classe `line-numbers` exibirá números de linha no code chunk.
+- As classes `line-numbers` e `numberLines` exibirão números de linha no code chunk.
 
 **element**
 O elemento que você quer acrescentar depois.
@@ -160,7 +165,7 @@ por exemplo:
 ## LaTeX
 
 Markdown Preview Enhanced também suporta compilação `LaTeX`.
-Antes de usar esse recurso, você precisa ter o [pdf2svg](extra.md?id=install-svg2pdf) e o [mecanismo LaTeX](extra.md?id=install-latex-distribution) instalados.
+Antes de usar esse recurso, você precisa ter o [pdf2svg](extra.md?id=instalar-pdf2svg) e o [mecanismo LaTeX](extra.md?id=instalar-distribuição-latex) instalados.
 Então você pode simplesmente escrever LaTeX no code chunk assim:
 
     ```latex {cmd=true}
@@ -184,7 +189,7 @@ A largura do resultado.
 A altura do resultado.
 
 **latex_engine**
-O mecanismo latex usado para compilar o arquivo `tex`. Por padrão, `pdflatex` é utilizado.
+O mecanismo LaTeX usado para compilar o arquivo `tex`. Por padrão, `pdflatex` é utilizado.
 
 ### Exemplo TikZ
 
@@ -197,8 +202,7 @@ Markdown Preview Enhanced permite que você desenhe [Plotly](https://plot.ly/) f
 Por exemplo:
 ![screen shot 2017-10-20 at 10 41 25 am](https://user-images.githubusercontent.com/1908863/31829580-526a0c06-b583-11e7-82f2-09ea7a0b9672.png)
 
-- A primeira linha `@import "https://cdn.plot.ly/plotly-latest.min.js"` usa a funcionalidade de [importação de arquivo](file-imports.md) para importar o arquivo `plotly-latest.min.js`.
-  No entanto, recomenda-se baixar o arquivo js para o disco local para melhor desempenho.
+- A primeira linha `@import "plotly.min.js"` usa a funcionalidade de [importação de arquivo](file-imports.md) para importar um arquivo JavaScript. Para isso, baixe o arquivo do [plotly.js](https://github.com/plotly/plotly.js) para o workspace. A importação de um arquivo JavaScript depende das configurações `enableScriptExecution` e `enablePreviewScripts`; um script da web não é carregado.
 - Em seguida, criamos um code chunk `javascript`.
 
 ## Demonstração
@@ -232,7 +236,7 @@ Então podemos clicar no botão `run` na visualização para executar nosso cód
 
 ![erd](https://user-images.githubusercontent.com/1908863/28221395-bcd0bd76-6888-11e7-8c6e-925e228d02cc.gif)
 
-## Demonstrações (desatualizado)
+## Demonstrações (desatualizadas)
 
 **bash**
 ![Screen Shot 2016-09-24 at 1.41.06 AM](https://i.imgur.com/v5Y7juh.png)

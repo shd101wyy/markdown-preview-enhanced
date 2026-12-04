@@ -2,7 +2,7 @@
 
 ## 개요
 
-Word 문서를 생성하기 위해서는 문서의 front-matter 에서 `word_document`을 `output`으로 지정한다.
+Word 문서를 생성하기 위해서는 문서의 front-matter 에서 word_document을 output으로 지정한다.
 예시:
 
 ```yaml
@@ -33,7 +33,7 @@ output:
 
 ## 구문 하이라이트
 
-You can use the `highlight` option to control the syntax highlighting theme. For example:
+`highlight` 옵션을 사용해 구문 하이라이트 테마를 제어할 수 있다. 예시:
 
 ```yaml
 ---

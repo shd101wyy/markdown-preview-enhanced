@@ -10,7 +10,7 @@ Sadece
 
 kolay, değil mi :)
 
-`<!-- @import "your_file" -->` da geçerlidir.
+`<!-- @import "your_file" -->` da geçerlidir. Tek bir satırda yazılmalıdır.
 
 Ya da
 
@@ -33,13 +33,13 @@ Görsel önbelleğini temizlemek istediğinizde kullanışlı olabilir. [#144](h
 
 ## Desteklenen Dosya Türleri
 
-- `.jpeg(.jpg), .gif, .png, .apng, .svg, .bmp` dosyaları markdown görseli olarak işlenecektir.
+- `.jpeg(.jpg), .gif, .png, .apng, .svg, .bmp, .webp, .avif` dosyaları markdown görseli olarak işlenecektir.
 - `.csv` dosyaları markdown tablosuna dönüştürülecektir.
-- `.mermaid` dosyaları mermaid tarafından işlenecektir.
+- `.mermaid` ve `.pele` dosyaları mermaid ve [pele](diagrams.md?id=pele) tarafından işlenecektir.
 - `.dot` dosyaları viz.js (graphviz) tarafından işlenecektir.
 - `.plantuml(.puml)` dosyaları PlantUML tarafından işlenecektir.
 - `.html` dosyaları doğrudan gömülecektir.
-- `.js` dosyaları `<script src="your_js"></script>` olarak eklenecektir.
+- `.js` dosyaları `<script src="your_js"></script>` olarak eklenecektir. Bu, `enableScriptExecution` ayarına tabidir; önizlemede ayrıca `enablePreviewScripts` ayarı gerekir.
 - `.less` ve `.css` dosyaları stil olarak eklenecektir. Şu anda yalnızca yerel `less` dosyası desteklenmektedir. `.css` dosyası `<link rel="stylesheet" href="your_css">` olarak eklenecektir.
 - `.pdf` dosyaları `pdf2svg` tarafından `svg` dosyalarına dönüştürülecek ve ardından eklenecektir.
 - `markdown` dosyaları ayrıştırılarak doğrudan gömülecektir.
@@ -77,7 +77,7 @@ Ancak büyük PDF dosyalarını içe aktarmanız önerilmez.
 ### PDF yapılandırması
 
 - **page_no**
-  PDF'nin `n.` sayfasını görüntüler. 1 tabanlı dizinleme. Örneğin `{page_no=1}` pdf'nin 1. sayfasını görüntüler.
+  PDF'nin `nth` sayfasını görüntüler. 1 tabanlı dizinleme. Örneğin `{page_no=1}` pdf'nin 1. sayfasını görüntüler.
 - **page_begin**, **page_end**
   Dahil. Örneğin `{page_begin=2 page_end=4}`, 2, 3, 4 numaralı sayfaları görüntüler.
 
@@ -101,6 +101,17 @@ Ancak büyük PDF dosyalarını içe aktarmanız önerilmez.
 @import "test.md" {line_begin=2 line_end=10}
 @import "test.md" {line_end=-4}
 ```
+
+## Bir Markdown Dosyasının Bir Bölümünü İçe Aktarma
+
+Bir Markdown dosyasının bir başlığı ya da bir bloğu kendi başına içe aktarılabilir:
+
+```markdown
+@import "test.md#Heading"
+@import "test.md#^block-id"
+```
+
+Başlık, kendisine ait olan her şeyle birlikte içe aktarılır; aynı ya da daha yüksek düzeydeki bir sonraki başlığa kadar. Blok, `^block-id`'yi taşıyan paragraftır; [Blok Referansları](markdown-basics.md?id=blok-referansları-block-id) sayfasına bakın.
 
 ## Dosyayı Code Chunk Olarak İçe Aktarma
 

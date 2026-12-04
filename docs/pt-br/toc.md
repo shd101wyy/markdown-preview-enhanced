@@ -1,7 +1,7 @@
 # Índice (TOC)
 
 **Markdown Preview Enhanced** pode criar `TOC` para seu arquivo Markdown.
-Você pode pressionar <kbd>cmd-shift-p</kbd> e escolher `Markdown Preview Enhanced: Create Toc` para criar o `TOC`.
+Você pode pressionar <kbd>cmd-shift-p</kbd> e escolher `Markdown Preview Enhanced: Create TOC` para criar o `TOC`.
 Múltiplos TOCs podem ser criados.
 Para excluir um cabeçalho do `TOC`, acrescente `{ignore=true}` **após** seu cabeçalho.
 
@@ -9,6 +9,12 @@ Para excluir um cabeçalho do `TOC`, acrescente `{ignore=true}` **após** seu ca
 
 > O TOC será atualizado quando você salvar o arquivo Markdown.
 > Você precisa manter a visualização aberta para que o TOC seja atualizado.
+
+O comando insere uma linha como esta no cursor; as opções dela são as da próxima seção:
+
+```markdown
+<!-- @import "[TOC]" {cmd="toc" depthFrom=1 depthTo=6 orderedList=false} -->
+```
 
 ## Configuração
 
@@ -18,6 +24,8 @@ Para excluir um cabeçalho do `TOC`, acrescente `{ignore=true}` **após** seu ca
   `[1~6]` inclusivo.
 - **ignoreLink**
   Se definido como `true`, as entradas do TOC não serão hiperlinks.
+- **tab**
+  O recuo de um nível do `TOC`.
 
 ## [TOC]
 

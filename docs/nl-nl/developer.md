@@ -1,20 +1,16 @@
 # Ontwikkelaar
 
-## Dit pakket ontwikkelen voor Atom
-
 Stel gerust pull requests in, meld problemen of vraag nieuwe functies aan!
-
-Om het pakket **markdown-preview-enhanced** te wijzigen en te ontwikkelen, moet u een [lokale installatie](installation.md?id=install-from-github) uitvoeren.
-
-Nadat u het pakket heeft geïnstalleerd, volgt u deze stappen:
-
-- Open de map **markdown-preview-enhanced** in **Atom Editor** via **View->Developer->Open in Dev Mode...**
-- Vervolgens kunt u de code aanpassen.
-  Elke keer nadat u de code heeft bijgewerkt, moet u op <kbd>cmd-shift-p</kbd> drukken en vervolgens `Window: Reload` kiezen om het pakket opnieuw te laden zodat de wijzigingen zichtbaar worden.
-
-> Omdat de Atom-versie in TypeScript is geschreven, wordt aanbevolen om `atom-typescript` te installeren om te helpen bij de ontwikkeling van het pakket.  
-> Overigens heb ik de atom-versie ontwikkeld met vscode.
 
 ## Dit pakket ontwikkelen voor VS Code
 
-Kloon [vscode-markdown-preview-enhanced](https://github.com/shd101wyy/vscode-markdown-preview-enhanced), voer vervolgens `yarn install` uit, open in **vscode** en begin met debuggen.
+- De extensie is [vscode-markdown-preview-enhanced](https://github.com/shd101wyy/vscode-markdown-preview-enhanced). Kloon die, voer `pnpm install` uit, open de map in **vscode** en begin met debuggen.
+- Het renderen van de Markdown — de voorbeeldweergave zelf, de diagrammen, de wiskunde, de exports — wordt gedaan door zijn engine [crossnote](https://github.com/shd101wyy/crossnote). Een wijziging van wat de voorbeeldweergave toont is een wijziging daar; de extensie laadt het als dependency.
+
+Beide repositories beschrijven in hun `AGENTS.md` hoe ze worden gebouwd en getest.
+
+## De documentatie
+
+Deze pagina's staan in [markdown-preview-enhanced](https://github.com/shd101wyy/markdown-preview-enhanced) en worden getoond door [docsify](https://docsify.js.org/). De Engelse pagina is `docs/<name>.md`; een vertaling is `docs/<language>/<name>.md`. Een pagina die nog geen vertaling heeft, opent in het Engels.
+
+[➔ Extra](extra.md)

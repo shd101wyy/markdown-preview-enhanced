@@ -1,7 +1,7 @@
 # eBook-generatie
 
 Geïnspireerd door _GitBook_  
-**Markdown Preview Enhanced** kan inhoud uitvoeren als eBook (ePub, Mobi, PDF).
+**Markdown Preview Enhanced** kan inhoud uitvoeren als eBook (ePub, Mobi, PDF, HTML).
 
 ![Screen Shot 2016-09-08 at 9.42.43 PM](https://ooo.0o0.ooo/2016/09/09/57d221c0a618a.png)
 
@@ -32,7 +32,7 @@ U kunt een eBook-configuratie instellen door eenvoudig `ebook front-matter` aan 
 ---
 ebook:
   theme: github-light.css
-  title: Mijn eBook
+  title: My eBook
   authors: shd101wyy
 ---
 
@@ -71,18 +71,18 @@ De titel van de koppeling wordt gebruikt als de hoofdstuktitel, en het doel van 
 
 ---
 
-Om het eBook te exporteren, opent u `SUMMARY.md` met de geopende voorbeeldweergave. Klik vervolgens met de rechtermuisknop op de voorbeeldweergave, kies `Export to Disk` en kies vervolgens de optie `EBOOK`. U kunt dan uw eBook exporteren.
+Om het eBook te exporteren, opent u `SUMMARY.md` met de geopende voorbeeldweergave. Klik vervolgens met de rechtermuisknop op de voorbeeldweergave, kies `Export`, dan `eBook`, dan het formaat. De export is niet beschikbaar in VS Code for the Web.
 
 ### Metadata
 
 - **theme**
-  Het te gebruiken thema voor het eBook, standaard wordt het voorbeeldthema gebruikt. De lijst met beschikbare thema's is te vinden in de sectie `previewTheme` in [deze documentatie](https://github.com/shd101wyy/crossnote/#notebook-configuration).
+  Het te gebruiken thema voor het eBook, standaard wordt het thema van de voorbeeldweergave gebruikt. De lijst met beschikbare thema's is te vinden in de sectie `previewTheme` in [deze documentatie](https://github.com/shd101wyy/crossnote/#notebook-configuration).
 - **title**  
   Titel van uw boek
 - **authors**  
   auteur1 & auteur2 & ...
 - **cover**  
-  https://pad-naar-afbeelding.png
+  https://path-to-image.png
 - **comments**  
   Stel de eBook-beschrijving in
 - **publisher**  
@@ -108,7 +108,7 @@ Bijvoorbeeld:
 
 ```yaml
 ebook:
-  title: Mijn eBook
+  title: My eBook
   author: shd101wyy
   rating: 5
 ```
@@ -156,7 +156,7 @@ Bijvoorbeeld:
 
 ```yaml
 ebook:
-  title: Mijn eBook
+  title: My eBook
   base-font-size: 8
   margin: 72
 ```
@@ -197,7 +197,7 @@ ebook:
   pdf:
     paper-size: letter
     default-font-size: 12
-    header-template: "<span> Geschreven door shd101wyy _PAGENUM_ </span>"
+    header-template: "<span> Written by shd101wyy _PAGENUM_ </span>"
 ```
 
 De volgende opties zijn beschikbaar:
@@ -238,13 +238,15 @@ Als er `ebook-convert`-functies zijn die u wilt gebruiken die geen equivalenten 
 ```yaml
 ---
 ebook:
-  title: Mijn eBook
+  title: My eBook
   args: ["--embed-all-fonts", "--embed-font-family"]
 ---
 
 ```
 
 U kunt een lijst met argumenten vinden in de [ebook-convert handleiding](https://manual.calibre-ebook.com/generated/en/ebook-convert.html).
+
+De `args` worden aan `ebook-convert` doorgegeven zoals ze zijn geschreven. Een export die het opslaan start, gebruikt ze alleen wanneer de instelling `enableScriptExecution` aan staat.
 
 ## Exporteren bij opslaan
 
@@ -253,14 +255,11 @@ Voeg de front-matter toe zoals hieronder:
 ```yaml
 ---
 export_on_save:
-  ebook: true
-  // of
-  ebook: "epub"
-  ebook: "pdf"
-  ebook: "mobi"
-  ebook: "html"
-  ebook: ["pdf", ...]
+  ebook: true # exporteert een ePub-bestand bij opslaan
+  # ebook: "pdf" # of "epub", "mobi", "html"
+  # ebook: ["pdf", "html"] # exporteert elk van deze formaten
 ---
+
 ```
 
 Zodat de eBooks worden gegenereerd elke keer dat u uw markdown-bronbestand opslaat.
@@ -268,7 +267,7 @@ Zodat de eBooks worden gegenereerd elke keer dat u uw markdown-bronbestand opsla
 ## Bekende problemen & beperkingen
 
 - eBook-generatie is nog in ontwikkeling.
-- Alle SVG-grafieken gegenereerd door `mermaid`, `PlantUML`, enz. werken niet in het gegenereerde eBook. Alleen `viz` werkt.
+- De diagrammen die een script van de pagina tekent — `mermaid`, `pele`, `wavedrom`, en `Vega` en `Vega-lite` met `interactive=true` — ontbreken in het eBook. `PlantUML`, `GraphViz` en de statische `Vega`- en `Vega-lite`-diagrammen worden getekend. Zie [Diagrammen](diagrams.md).
 - Alleen **KaTeX** kan worden gebruikt voor wiskundige opmaak.  
   En het gegenereerde eBook-bestand rendert wiskundige expressies niet correct in **iBook**.
 - **PDF**- en **Mobi**-generatie is foutgevoelig.

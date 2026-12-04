@@ -6,13 +6,17 @@
 
 > `chromePath` adlı bir uzantı ayarı, chrome çalıştırılabilir dosyasının yolunu belirtmenize olanak tanır. Varsayılan olarak değiştirmeniz gerekmez. MPE uzantısı yolu otomatik olarak bulacaktır.
 
+Dışa aktarma, VS Code for the Web'de kullanılamaz.
+
 ## Kullanım
 
-Önizlemede sağ tıklayın, ardından `Chrome (Puppeteer)` seçeneğini seçin.
+Önizlemede sağ tıklayın, ardından `Chrome (Puppeteer)` seçeneğini seçin. Sonra `PDF`, `PNG` veya `JPEG` seçin. `<name>.pdf`, `<name>.png` veya `<name>.jpeg` dosyası, Markdown dosyasının yanına yazılır.
+
+Bir sunum, slayt başına bir sayfa olacak şekilde yazdırılır. [Sunum](presentation.md) sayfasına bakın.
 
 ## Puppeteer'ı yapılandırma
 
-[PDF](https://github.com/GoogleChrome/puppeteer/blob/v1.9.0/docs/api.md#pagepdfoptions) ve [Ekran Görüntüsü](https://github.com/GoogleChrome/puppeteer/blob/v1.9.0/docs/api.md#pagescreenshotoptions) dışa aktarma yapılandırmasını front-matter içinde yazabilirsiniz. Örneğin:
+[PDF](https://pptr.dev/api/puppeteer.pdfoptions) ve [Ekran Görüntüsü](https://pptr.dev/api/puppeteer.screenshotoptions) dışa aktarma yapılandırmasını front-matter içinde yazabilirsiniz. Örneğin:
 
 ```yaml
 ---
@@ -24,20 +28,25 @@ puppeteer:
 
 ```
 
+Varsayılan olarak bir PDF'in her tarafında `1cm` kenar boşluğu vardır ve sayfanın tamamı bir PNG veya JPEG dosyasına yazılır.
+
+`chromePath`, `puppeteerArgs` ve `puppeteerWaitForTimeout` ayarları [Ayarlar](settings.md) sayfasında açıklanmıştır. Bir PDF, arka planını yalnızca `printBackground` açıkken yazdırır.
+
 ## Kayıtta dışa aktar
 
 ```yaml
 ---
 export_on_save:
-    puppeteer: true # kayıtta PDF dışa aktar
-    puppeteer: ["pdf", "png"] # kayıtta PDF ve PNG dosyalarını dışa aktar
-    puppeteer: ["png"] # kayıtta PNG dosyasını dışa aktar
+  puppeteer: true # kayıtta bir PDF dışa aktarır
+  # puppeteer: "png" # kayıtta bir PNG dosyası dışa aktarır
+  # puppeteer: ["pdf", "png"] # ikisini de kayıtta dışa aktarır
 ---
+
 ```
 
 ## CSS Özelleştirme
 
-<kbd>cmd-shift-p</kbd> tuşlarına basın ve `Markdown Preview Enhanced: Customize Css` komutunu çalıştırarak `style.less` dosyasını açın, ardından aşağıdaki satırları ekleyin ve değiştirin:
+<kbd>cmd-shift-p</kbd> tuşlarına basın ve `Markdown Preview Enhanced: Customize CSS (Global)` komutunu çalıştırarak `style.less` dosyasını açın, ardından aşağıdaki satırları ekleyin ve değiştirin:
 
 ```less
 .markdown-preview.markdown-preview {

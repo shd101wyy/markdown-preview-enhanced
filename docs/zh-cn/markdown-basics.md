@@ -1,10 +1,10 @@
 # Markdown 基本要素
 
-这篇文件意在简要介绍 [GitHub Flavored Markdown 写作](https://guides.github.com/features/mastering-markdown/)。
+这篇文章简要介绍 [GitHub Flavored Markdown 写作](https://guides.github.com/features/mastering-markdown/)。
 
 ## 什么是 Markdown?
 
-`Markdown` 是一种文本格式。你可以用它来控制文档的显示。使用 markdown，你可以创建粗体的文字，斜体的文字，添加图片，并且创建列表 等等。基本上来讲，Markdown 就是普通的文字加上 `#` 或者 `*` 等符号。
+`Markdown` 是一种在网页上为文本设置样式的方式。你可以控制文档的显示：把文字设为粗体或斜体、添加图片、创建列表，这些只是 Markdown 能做的一小部分。大体上，Markdown 就是普通文本加上 `#`、`*` 之类的一些非字母字符。
 
 ## 语法说明
 
@@ -32,7 +32,7 @@
 # 这个标题有 2 个 classes {.class1 .class2}
 ```
 
-> 这是一个 MPE 扩展的特性。
+> 这是 MPE 扩展的特性。
 
 ### 强调
 
@@ -126,11 +126,11 @@ https://github.com - 自动生成！
 
 ### 代码块
 
-你可以在你的代码上面和下面添加 <code>\`\`\`</code> 来表示代码块。
+你可以在代码块的前后各放置三个反引号 <code>\`\`\`</code> 来创建围栏代码块。
 
 #### 语法高亮
 
-你可以给你的代码块添加任何一种语言的语法高亮
+你可以在围栏代码块中添加一个可选的语言标识符来启用语法高亮。
 
 例如，给 ruby 代码添加语法高亮：
 
@@ -139,8 +139,6 @@ https://github.com - 自动生成！
     markdown = Redcarpet.new("Hello World!")
     puts markdown.to_html
     ```
-
-会得到下面的效果：
 
 ```ruby
 require 'redcarpet'
@@ -152,7 +150,7 @@ puts markdown.to_html
 
 你可以给你的代码块设置 `class`。
 
-例如，添加 `class1 class2` 到一个 代码块：
+例如，给一个代码块添加 `class1 class2`：
 
     ```javascript {.class1 .class}
     function add(x, y) {
@@ -162,23 +160,23 @@ puts markdown.to_html
 
 ##### 代码行数
 
-如果你想要你的代码块显示代码行数，只要添加 `line-numbers` class 就可以了。
+给代码块添加 `line-numbers` class 即可为它启用行号。
 
 例如：
 
-    ```javascript {.line-numbers}
-    function add(x, y) {
-      return x + y
-    }
-    ```
-
-将会得到下面的显示效果：
+````markdown
+```javascript {.line-numbers}
+function add(x, y) {
+  return x + y;
+}
+```
+````
 
 ![screen shot 2017-07-14 at 1 20 27 am](https://user-images.githubusercontent.com/1908863/28200587-a8582b0a-6832-11e7-83a7-6c3bb011322f.png)
 
 ##### 高亮代码行数
 
-你可以通过添加 `highlight` 属性的方式来高亮代码行数：
+你可以通过添加 `highlight` 属性来高亮某些行：
 
 ````markdown
 ```javascript {highlight=10}
@@ -202,6 +200,8 @@ puts markdown.to_html
 
 ### 表格
 
+你可以把一组词组合起来、用连字符 `-` 分隔（作为第一行），再用竖线 `|` 分隔每一列，从而创建表格：
+
 <!-- prettier-ignore -->
 ```markdown
 First Header | Second Header
@@ -214,14 +214,14 @@ Content in the first column | Content in the second column
 
 ### 表格
 
-> 需要在插件设置中打开 `enableExtendedTableSyntax` 选项来使其工作。
+> 需要在扩展设置中开启 `enableExtendedTableSyntax` 选项才能使用它。
 
 ![screen shot 2017-07-15 at 8 16 45 pm](https://user-images.githubusercontent.com/1908863/28243710-945e3004-699a-11e7-9a5f-d74f6c944c3b.png)
 
 ### Emoji & Font-Awesome
 
-> 只适用于 `markdown-it parser` 而不适用于 `pandoc parser`。  
-> 缺省下是启用的。你可以在插件设置里禁用此功能。
+> 这只对 `markdown-it parser` 有效，对 `pandoc parser` 无效。  
+> 默认启用。你可以在扩展设置中禁用它。
 
 ```
 :smile:
@@ -265,10 +265,10 @@ is maintained by the W3C.
 
 ### CriticMarkup
 
-CriticMarkup 缺省是禁用的，你可以通过插件设置来启动它。  
-有关 CriticMarkup 的更多信息，请查看 [CriticMarkup 用户指南](https://criticmarkup.com/users-guide.php).
+CriticMarkup 默认是禁用的，你可以在扩展设置中启用它。  
+有关 CriticMarkup 的更多信息，请查看 [CriticMarkup 用户指南](https://criticmarkup.com/users-guide.php)。
 
-这里有 5 种基本语法：
+Critic 标记共有五种：
 
 - 添加 `{++ ++}`
 - 删除 `{-- --}`
@@ -285,44 +285,49 @@ CriticMarkup 缺省是禁用的，你可以通过插件设置来启动它。
     This is the admonition body
 ```
 
-> 请在 https://squidfunk.github.io/mkdocs-material/reference/admonitions/ 查看更多信息
+> 更多信息请参见 https://squidfunk.github.io/mkdocs-material/reference/admonitions/
 
 ### Wiki 链接（Wikilinks）
 
 > 自 vscode-mpe 0.8.25 / crossnote 0.9.23 起支持。Obsidian 风格的笔记链接。
 
 ```markdown
-[[Note]]                       <!-- 链接到 Note（默认解析为 Note.md） -->
-[[Note|显示文本]]              <!-- 自定义显示文本的链接 -->
-[[Note#Heading]]               <!-- 链接到 Note 中的某个标题 -->
-[[Note^block-id]]              <!-- 链接到 Note 中的某个 ^block-id -->
-[[Note#Heading^block-id]]      <!-- 同时指定标题 + 块引用 -->
-[[#Heading]]                   <!-- 链接到当前笔记中的标题 -->
-[[^block-id]]                  <!-- 链接到当前笔记中的块 -->
+[[Note]] <!-- 链接到 Note（默认解析为 Note.md） -->
+[[Note|显示文本]] <!-- 自定义显示文本的链接 -->
+[[Note#Heading]] <!-- 链接到 Note 中的某个标题 -->
+[[Note^block-id]] <!-- 链接到 Note 中的某个 ^block-id -->
+[[Note#Heading^block-id]] <!-- 同时指定标题 + 块引用 -->
+[[#Heading]] <!-- 链接到当前笔记中的标题 -->
+[[^block-id]] <!-- 链接到当前笔记中的块 -->
 ```
 
 在预览中点击任意 wiki 链接即可跳转。在编辑器中按住 alt 点击（macOS 上为 Ctrl+点击）以跟随链接。将鼠标悬停在 wiki 链接上可预览目标内容（整篇文件开头、标题所在小节，或被引用的块本身——取决于链接所指）。
 
 如果点击 `[[NewNote]]` 而 `NewNote.md` 尚不存在，则会自动创建一个带有 `# NewNote` 占位标题的新文件并打开它——与 Obsidian 的「点击创建」一致。
 
-配置项（位于 notebook config 中）：
+设置：
 
+- `enableWikiLinkSyntax`（默认 `true`）——关闭 `[[...]]` 语法。文件的嵌入仍然有效。
+- `wikiLinkResolution`（默认 `relative`）——没有指明文件夹的链接在哪里查找：在当前笔记旁边（`relative`），按最短路径在工作区的任意位置（`shortest`），或者从工作区根目录开始（`absolute`）。以 `/` 开头的链接始终从根目录开始。
 - `wikiLinkTargetFileExtension`（默认 `.md`）——当链接未指定扩展名时附加的扩展名。对于非 `.md` 的笔记本，可设为 `.markdown` / `.mdx` / `.qmd` 等。
-- `useGitHubStylePipedLink`（默认 `false`）——为 `true` 时，顺序为 `[[显示文本|链接]]`（GitHub 风格）；为 `false` 时为 `[[链接|显示文本]]`（Obsidian / 维基百科风格）。
+- `useGitHubStylePipedLink`（默认 `false`）——为 `true` 时，顺序为 `[[display|link]]`（GitHub 风格）；为 `false` 时为 `[[link|display]]`（Obsidian / 维基百科风格）。
+- `wikiLinkTargetFileNameChangeCase`（默认 `none`）——改变链接所指文件名的大小写，例如改为 `kebabCase`。
+
+它们全部都记录在[设置](zh-cn/settings.md)中。
 
 ### 笔记嵌入（`![[…]]`）
 
 带 `!` 前缀的写法会将目标内容直接嵌入到当前位置：
 
 ```markdown
-![[Note]]                      <!-- 嵌入整篇笔记 -->
-![[Note#Heading]]              <!-- 仅嵌入对应的标题小节 -->
-![[Note^block-id]]             <!-- 仅嵌入对应的块 -->
-![[Note|要显示的标题]]         <!-- 嵌入并自定义显示标题 -->
-![[image.png]]                 <!-- 普通图片嵌入（支持各种图片扩展名） -->
+![[Note]] <!-- 嵌入整篇笔记 -->
+![[Note#Heading]] <!-- 仅嵌入对应的标题小节 -->
+![[Note^block-id]] <!-- 仅嵌入对应的块 -->
+![[Note|要显示的标题]] <!-- 嵌入笔记；对于图片，标题就是它的替代文字 -->
+![[image.png]] <!-- 普通图片嵌入（支持各种图片扩展名） -->
 ```
 
-递归层级上限为 3 层——即使形成嵌入循环也不会撑爆预览。
+嵌入最多可以嵌套 3 层——嵌入自己的笔记会在这里停下，预览会显示一个警告。`[[Note]]` 链接和 `![[Note]]` 嵌入同时也是 `Note` 的[反向链接](zh-cn/backlinks-and-graph.md)。
 
 ### 块引用（`^block-id`）
 
@@ -351,13 +356,13 @@ CriticMarkup 缺省是禁用的，你可以通过插件设置来启动它。
 ```
 
 - 通过 `/` 实现**嵌套标签**：`#parent/child`，可以更深（`#a/b/c`）。
-- 行首仅有 `#` 时不会触发标签（所以 `# 标题`、`## 标题` 等正常工作）。
-- 在预览中点击某个标签，会打开 Quick Pick 列出所有提及该标签的笔记。
-- 通过 `enableTagSyntax` 设置（默认 `true`）开关此功能。
+- 行首仅有 `#` 时不会触发标签（所以 `# Heading`、`## Heading` 等正常工作）。
+- 在预览中点击某个标签，会打开快速选择（Quick Pick），列出所有提及该标签的笔记。
+- 设置 `enableTagSyntax`（默认 `true`）可开启或关闭这一功能。
 
 ## 参考
 
 - [Mastering Markdown](https://guides.github.com/features/mastering-markdown/)
 - [Daring Fireball: Markdown Basics](https://daringfireball.net/projects/markdown/basics)
 
-[➔ 数学](zh-cn/math.md)
+[➔ 反向链接与图谱视图](zh-cn/backlinks-and-graph.md)

@@ -195,8 +195,8 @@ function add(x, y) {
 ```markdown
 - [x] @mentions, #refs, [links](), **formatting**, 및 <del>tags</del> 지원
 - [x] 목록 구문 필요 (정렬되거나 정렬되지 않은 목록 둘 다 지원됨)
-- [x] 완료된 품목
-- [ ] 완료되지 않은 품목
+- [x] 완료된 항목
+- [ ] 완료되지 않은 항목
 ```
 
 ### 테이블(Tables)
@@ -282,8 +282,8 @@ Critic 표시의 5가지 유형:
 ### 훈계(Admonition)
 
 ```
-!!! 참고. Admonition 제목
-    Admonition 내용
+!!! note 이것은 훈계의 제목이다
+    이것은 훈계의 본문이다
 ```
 
 > 자세한 내용은 [Admonition](https://squidfunk.github.io/mkdocs-material/reference/admonitions/) 에서 확인할 수 있다.
@@ -293,37 +293,42 @@ Critic 표시의 5가지 유형:
 > vscode-mpe 0.8.25 / crossnote 0.9.23 부터 사용 가능. Obsidian 스타일의 노트 링크.
 
 ```markdown
-[[Note]]                       <!-- Note 로 링크 (기본적으로 Note.md 로 해석) -->
-[[Note|표시 텍스트]]           <!-- 표시 텍스트를 지정한 링크 -->
-[[Note#Heading]]               <!-- Note 안의 특정 제목으로 링크 -->
-[[Note^block-id]]              <!-- Note 안의 특정 ^block-id 로 링크 -->
-[[Note#Heading^block-id]]      <!-- 제목 + 블록 참조 결합 -->
-[[#Heading]]                   <!-- 현재 노트의 제목으로 링크 -->
-[[^block-id]]                  <!-- 현재 노트의 블록으로 링크 -->
+[[Note]] <!-- Note 로 링크 (기본적으로 Note.md 로 해석) -->
+[[Note|표시 텍스트]] <!-- 표시 텍스트를 지정한 링크 -->
+[[Note#Heading]] <!-- Note 안의 특정 제목으로 링크 -->
+[[Note^block-id]] <!-- Note 안의 특정 ^block-id 로 링크 -->
+[[Note#Heading^block-id]] <!-- 제목 + 블록 참조 결합 -->
+[[#Heading]] <!-- 현재 노트의 제목으로 링크 -->
+[[^block-id]] <!-- 현재 노트의 블록으로 링크 -->
 ```
 
 미리보기에서 위키링크를 클릭하여 이동할 수 있다. 편집기에서는 alt+클릭(macOS 에서는 Ctrl+클릭)으로 링크를 따라간다. 위키링크 위에 마우스를 올리면 대상 내용(파일 시작 부분, 제목 섹션, 또는 블록 본문 — 링크가 가리키는 위치에 따라)의 미리보기가 표시된다.
 
 `[[NewNote]]` 를 클릭했을 때 `NewNote.md` 가 아직 존재하지 않으면, `# NewNote` 골격으로 파일이 자동 생성되어 열린다 — Obsidian 의 "클릭하여 생성" 흐름과 동일하다.
 
-설정 키(notebook config):
+설정:
 
+- `enableWikiLinkSyntax` (기본값 `true`) — `[[...]]` 구문을 끈다. 파일의 임베드는 계속 동작한다.
+- `wikiLinkResolution` (기본값 `relative`) — 폴더 이름을 쓰지 않은 링크를 어디에서 찾는가: 현재 노트 옆(`relative`), 워크스페이스 어디에서든 가장 짧은 경로로(`shortest`), 또는 워크스페이스 루트를 기준으로(`absolute`). `/` 로 시작하는 링크는 항상 루트에서 시작한다.
 - `wikiLinkTargetFileExtension` (기본값 `.md`) — 링크에 확장자가 없을 때 추가되는 확장자. `.md` 가 아닌 노트북에서는 `.markdown` / `.mdx` / `.qmd` 등으로 설정한다.
-- `useGitHubStylePipedLink` (기본값 `false`) — `true` 일 때 순서는 `[[표시|링크]]` (GitHub 스타일); `false` 일 때 `[[링크|표시]]` (Obsidian / Wikipedia 스타일).
+- `useGitHubStylePipedLink` (기본값 `false`) — `true` 일 때 순서는 `[[display|link]]` (GitHub 스타일); `false` 일 때 `[[link|display]]` (Obsidian / Wikipedia 스타일).
+- `wikiLinkTargetFileNameChangeCase` (기본값 `none`) — 링크가 이름 짓는 파일 이름의 대소문자를 바꾼다. 예를 들어 `kebabCase`.
+
+모두 [설정](ko-kr/settings.md)에 설명되어 있다.
 
 ### 노트 임베드(`![[…]]`)
 
 `!` 접두사를 붙이면 대상 내용을 그 자리에 임베드한다:
 
 ```markdown
-![[Note]]                      <!-- 노트 전체 임베드 -->
-![[Note#Heading]]              <!-- 해당 제목 섹션만 임베드 -->
-![[Note^block-id]]             <!-- 해당 블록만 임베드 -->
-![[Note|표시할 제목]]          <!-- 사용자 지정 제목으로 임베드 -->
-![[image.png]]                 <!-- 일반 이미지 임베드 (모든 이미지 확장자) -->
+![[Note]] <!-- 노트 전체 임베드 -->
+![[Note#Heading]] <!-- 해당 제목 섹션만 임베드 -->
+![[Note^block-id]] <!-- 해당 블록만 임베드 -->
+![[Note|표시할 제목]] <!-- 노트를 임베드한다. 이미지라면 제목은 alt 텍스트가 된다 -->
+![[image.png]] <!-- 일반 이미지 임베드 (모든 이미지 확장자) -->
 ```
 
-재귀는 3 단계로 제한된다 — 임베드 순환이 미리보기를 폭발시키지 않는다.
+임베드는 최대 3 단계까지 중첩될 수 있다 — 자기 자신을 임베드하는 노트는 거기서 멈추고, 미리보기는 경고를 표시한다. `[[Note]]` 링크와 `![[Note]]` 임베드는 `Note` 의 [백링크](ko-kr/backlinks-and-graph.md)이기도 하다.
 
 ### 블록 참조(`^block-id`)
 
@@ -352,7 +357,7 @@ Critic 표시의 5가지 유형:
 ```
 
 - `/` 를 통한 **중첩 태그**: `#parent/child`, 더 깊은 단계도 (`#a/b/c`).
-- 줄이 `#` 만으로 시작할 때는 태그가 작동하지 않는다 (그래서 `# 제목`, `## 제목` 등은 그대로 동작한다).
+- 줄이 `#` 만으로 시작할 때는 태그가 작동하지 않는다 (그래서 `# Heading`, `## Heading` 등은 그대로 동작한다).
 - 미리보기에서 태그를 클릭하면 해당 태그를 언급하는 모든 노트를 나열하는 Quick Pick 이 열린다.
 - 설정 `enableTagSyntax` (기본값 `true`) 로 기능을 켜고 끌 수 있다.
 
@@ -361,4 +366,4 @@ Critic 표시의 5가지 유형:
 - [Mastering Markdown](https://guides.github.com/features/mastering-markdown/)
 - [Daring Fireball: Markdown Basics](https://daringfireball.net/projects/markdown/basics)
 
-[➔ Math](ko-kr/math.md)
+[➔ 백링크와 그래프 뷰](ko-kr/backlinks-and-graph.md)

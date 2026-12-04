@@ -1,7 +1,7 @@
 # Table of Contents
 
 **Markdown Preview Enhanced** can create `TOC` for your markdown file.
-You can press <kbd>cmd-shift-p</kbd> then choose `Markdown Preview Enhanced: Create Toc` to create `TOC`.
+You can press <kbd>cmd-shift-p</kbd> then choose `Markdown Preview Enhanced: Create TOC` to create `TOC`.
 Multiple TOCs can be created.
 To exclude a heading from the `TOC`, append `{ignore=true}` **after** your heading.
 
@@ -9,6 +9,12 @@ To exclude a heading from the `TOC`, append `{ignore=true}` **after** your headi
 
 > The TOC will be updated when you save the markdown file.
 > You need to keep the preview open to get TOC updated.
+
+The command inserts a line like this one at the cursor; its options are the ones of the next section:
+
+```markdown
+<!-- @import "[TOC]" {cmd="toc" depthFrom=1 depthTo=6 orderedList=false} -->
+```
 
 ## Configuration
 
@@ -18,6 +24,8 @@ To exclude a heading from the `TOC`, append `{ignore=true}` **after** your headi
   `[1~6]` inclusive.
 - **ignoreLink**
   If set to `true`, then TOC entry will not be hyperlinks.
+- **tab**
+  The indentation of a level of the `TOC`.
 
 ## [TOC]
 
@@ -38,7 +46,7 @@ However, **this way will only display TOC in preview**, while leaving editor con
 
 ## [TOC] and Sidebar TOC Configuration
 
-You can configure `[TOC]` and sidebar TOC by writting front-matter:
+You can configure `[TOC]` and sidebar TOC by writing front-matter:
 
 ```markdown
 ---

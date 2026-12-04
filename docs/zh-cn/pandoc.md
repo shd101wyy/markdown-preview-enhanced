@@ -1,20 +1,20 @@
 # Pandoc
 
-**Markdown Preview Enhanced** 支持类似于 `RStudio Markdown` 的 `pandoc 文档导出`特性。  
+**Markdown Preview Enhanced** 支持类似于 `RStudio Markdown` 的 `pandoc document export` 特性。  
 要使用这一特性，你需要安装好 [pandoc](https://pandoc.org/)。  
 Pandoc 的安装说明可以参考 [这里](https://pandoc.org/installing.html)。  
-你可以通过右键点击预览，然后在菜单中点击 `Pandoc` 使用 `pandoc document export`。
+你可以通过右键点击预览来使用 `pandoc document export`，你会在右键菜单中看到它。
 
 ---
 
 ## Pandoc Parser
 
-默认情况下， **Markdown Preview Enhanced** 使用 [markdown-it](https://github.com/markdown-it/markdown-it) 来转换 markdown。  
-你也可以在插件设置中设置使用 `Pandoc Parser` 来转换 markdown。
+默认情况下，**Markdown Preview Enhanced** 使用 [markdown-it](https://github.com/markdown-it/markdown-it) 来转换 markdown。  
+你也可以通过设置 `markdownParser` 改用 `pandoc` 解析器。`pandoc` 解析器在 VS Code for the Web 中不可用。
 
-![Screen Shot 2017-03-07 at 10.05.25 PM](https://i.imgur.com/NdCJBgR.png)
+![Screen Shot 2017-03-07 at 10:05.25 PM](https://i.imgur.com/NdCJBgR.png)
 
-你还可以为单独的文件设置 pandoc 的参数通过编写 front-matter：
+你还可以通过编写 front-matter 为单独的文件设置 pandoc 的参数：
 
 ```markdown
 ---
@@ -22,13 +22,15 @@ pandoc_args: ["--toc", "--toc-depth=2"]
 ---
 ```
 
-请注意，如果在你的 front-matter 中写有 `references` 或者 `bibliography`，那么 `--filter=pandoc-citeproc` 将会被自动添加 。
+只有设置 `enableScriptExecution` 开启时，笔记的 `pandoc_args` 才会被使用，因为它们让笔记可以选择 pandoc 运行哪些程序。设置 `pandocArguments` 则总是会被使用。
 
-**请注意**：这一特性依旧是实验性质的。请随意发表你的看法以及建议。  
-**已知的问题 & 局限**:
+请注意，如果在你的 front-matter 中写有 `references` 或者 `bibliography`，那么 `--citeproc` 会被自动添加。
+
+**注意**：这一特性仍处于实验阶段。欢迎提出问题和建议。  
+**已知问题与局限**：
 
 1. `ebook` 导出有问题。
-2. `Code Chunk` 有时候有问题。
+2. `Code Chunk` 有时会出问题。
 
 ## Front-Matter
 
@@ -64,7 +66,7 @@ export_on_save:
 
 ```
 
-这样每次当你保存你的 markdown 文件时，pandoc 将会自动运行。
+这样每次当你保存你的 markdown 文件时，pandoc 将会自动运行。这需要设置 `enableScriptExecution`：没有它，保存文件不会开始 pandoc 导出。
 
 ## 文章
 
@@ -72,5 +74,6 @@ export_on_save:
 
 ## 注意
 
-`mermaid，wavedrom` 将无法在 `pandoc document export` 中工作。  
-[code chunk](code-chunk.md) 部分工作于 `pandoc document export`。
+在预览中由脚本绘制的图表——`mermaid`、`pele`、`wavedrom`、`Vega` 和 `Vega-lite`——会像 `PlantUML` 和 `GraphViz` 一样被导出为 PNG 图片。`d2`、`tikz` 和其余的图表则保持为代码块。参见[图表](zh-cn/diagrams.md)。  
+[code chunk](zh-cn/code-chunk.md) 与 `pandoc document export` 部分兼容：导出不会重新运行这些 chunk，它们在预览中的最后一次输出会被写入文件。  
+[幻灯片](zh-cn/presentation.md)的 `<!-- slide -->` 标记会被略去。

@@ -15,6 +15,8 @@ Plaats [hier](https://github.com/shd101wyy/vscode-markdown-preview-enhanced/issu
 ## Functies
 
 - **Automatische scroll-synchronisatie**
+- **[Wikilinks, backlinks en graafweergave](backlinks-and-graph.md)**
+- **[AI-vertaling](ai-translation.md)** van de voorbeeldweergave
 - **[Externe bestanden importeren](file-imports.md)**
 - **[Code Chunk](code-chunk.md)**
 - **[Pandoc](pandoc.md)**
@@ -26,14 +28,15 @@ Plaats [hier](https://github.com/shd101wyy/vscode-markdown-preview-enhanced/issu
 - Exporteer **PDF**, **PNG** en **JPEG** via [Puppeteer](puppeteer.md)
 - Exporteer mooie **HTML** (mobiele apparaten ondersteund)
 - [Compileer naar GitHub Flavored Markdown](markdown.md)
+- **[Crossnote-server en standalone wiki](serve-and-wiki.md)**
 - [Pas voorbeeldweergave CSS aan](customize-css.md)
 - [TOC](toc.md)-generatie
-- [Stroomdiagram / Sequentiediagram en nog veel meer soorten grafieken](diagrams.md)
+- [Diagrammen](diagrams.md): Mermaid, Pele, PlantUML, WaveDrom, GraphViz, Vega, D2, TikZ en meer
 - [Insluiten van LaTeX, renderen van TikZ, Chemfig enz.](code-chunk.md?id=latex)
 - Taaklist _(Github Flavored)_
-- Afbeeldingshulp
-- Voetnoten
-- Front Matter
+- [Afbeeldingshulp](image-helper.md)
+- Draait in VS Code en in **VS Code for the Web**
+- Voetnoten, [Front Matter](markdown-basics.md) en veel [instellingen](settings.md)
 - En nog veel meer...
 
 ## Ondersteuning van dit project

@@ -1,20 +1,16 @@
 # Developer
 
-## Develop this package for Atom
-
-Feel free to post pull request, report issues, or request new features!
-
-To modify and develop **markdown-preview-enhanced** package, you need to perform [local installation](installation.md?id=install-from-github).
-
-After you have done installing the package, follow these steps:
-
-- Open **markdown-preview-enhanced** folder in **Atom Editor** from **View->Developer->Open in Dev Mode...**
-- Then you can modify the code.
-  Every time after you update the code, you need to <kbd>cmd-shift-p</kbd> then choose `Window: Reload` to reload the package to see the update.
-
-> As the Atom version is written in TypeScript, it is recommended to install `atom-typescript` to help develop the package.  
-> Well... I developed the atom version using vscode.
+Feel free to post pull requests, report issues, or request new features!
 
 ## Develop this package for VS Code
 
-Clone [vscode-markdown-preview-enhanced](https://github.com/shd101wyy/vscode-markdown-preview-enhanced), then `yarn install`, open in **vscode** and start debugging.
+- The extension is [vscode-markdown-preview-enhanced](https://github.com/shd101wyy/vscode-markdown-preview-enhanced). Clone it, run `pnpm install`, open the folder in **vscode**, and start debugging.
+- The rendering of the Markdown — the preview itself, the diagrams, the math, the exports — is done by its engine [crossnote](https://github.com/shd101wyy/crossnote). A change of what the preview shows is a change there; the extension loads it as a dependency.
+
+Both repositories describe how to build and test them in their `AGENTS.md`.
+
+## The documentation
+
+These pages are in [markdown-preview-enhanced](https://github.com/shd101wyy/markdown-preview-enhanced) and are shown by [docsify](https://docsify.js.org/). The English page is `docs/<name>.md`; a translation is `docs/<language>/<name>.md`. A page that has no translation yet opens in English.
+
+[➔ Extra](extra.md)

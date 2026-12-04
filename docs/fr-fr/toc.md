@@ -1,7 +1,7 @@
 # Table des matières
 
 **Markdown Preview Enhanced** peut créer une `TOC` pour votre fichier Markdown.
-Vous pouvez appuyer sur <kbd>cmd-shift-p</kbd> puis choisir `Markdown Preview Enhanced: Create Toc` pour créer une `TOC`.
+Vous pouvez appuyer sur <kbd>cmd-shift-p</kbd> puis choisir `Markdown Preview Enhanced: Create TOC` pour créer une `TOC`.
 Plusieurs TOC peuvent être créées.
 Pour exclure un en-tête de la `TOC`, ajoutez `{ignore=true}` **après** votre en-tête.
 
@@ -9,6 +9,12 @@ Pour exclure un en-tête de la `TOC`, ajoutez `{ignore=true}` **après** votre e
 
 > La TOC sera mise à jour lorsque vous sauvegardez le fichier Markdown.
 > Vous devez garder l'aperçu ouvert pour que la TOC soit mise à jour.
+
+La commande insère une ligne comme celle-ci à la position du curseur ; ses options sont celles de la section suivante :
+
+```markdown
+<!-- @import "[TOC]" {cmd="toc" depthFrom=1 depthTo=6 orderedList=false} -->
+```
 
 ## Configuration
 
@@ -18,6 +24,8 @@ Pour exclure un en-tête de la `TOC`, ajoutez `{ignore=true}` **après** votre e
   `[1~6]` inclus.
 - **ignoreLink**
   Si défini sur `true`, les entrées de la TOC ne seront pas des hyperliens.
+- **tab**
+  L'indentation d'un niveau de la `TOC`.
 
 ## [TOC]
 

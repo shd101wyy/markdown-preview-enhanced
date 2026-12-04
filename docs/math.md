@@ -13,6 +13,6 @@ By default:
 
 You can choose your math rendering method and change math delimiters from [package settings panel](usages.md?id=package-settings).
 
-You can Also modify the MathJax config by <kbd>cmd-shift-p</kbd> then choose `Markdown Preview Enhanced: Open Mathjax config` command.
+The options of MathJax and of KaTeX are changed in the [config.js](config.md) script: `mathjaxConfig` is given to MathJax, and `katexConfig` to KaTeX. MathJax is loaded from the address of the setting `mathjaxScriptSrc`.
 
 [➔ Diagrams](diagrams.md)

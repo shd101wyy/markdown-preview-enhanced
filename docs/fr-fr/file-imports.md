@@ -10,7 +10,7 @@ Simplement
 
 facile, non :)
 
-`<!-- @import "your_file" -->` est également valide.
+`<!-- @import "your_file" -->` est également valide. Il doit être écrit sur une seule ligne.
 
 Ou
 
@@ -33,13 +33,13 @@ Cela peut être utile si vous souhaitez effacer le cache des images. [#144](http
 
 ## Types de fichiers pris en charge
 
-- Les fichiers `.jpeg(.jpg), .gif, .png, .apng, .svg, .bmp` seront traités comme des images Markdown.
+- Les fichiers `.jpeg(.jpg), .gif, .png, .apng, .svg, .bmp, .webp, .avif` seront traités comme des images Markdown.
 - Le fichier `.csv` sera converti en tableau Markdown.
-- Le fichier `.mermaid` sera rendu par mermaid.
+- Les fichiers `.mermaid` et `.pele` seront rendus par mermaid et [pele](diagrams.md?id=pele).
 - Le fichier `.dot` sera rendu par viz.js (graphviz).
 - Le fichier `.plantuml(.puml)` sera rendu par PlantUML.
 - Le fichier `.html` sera intégré directement.
-- Le fichier `.js` sera inclus en tant que `<script src="your_js"></script>`.
+- Le fichier `.js` sera inclus en tant que `<script src="your_js"></script>`. Cela demande le paramètre `enableScriptExecution` ; dans l'aperçu le paramètre `enablePreviewScripts` est aussi nécessaire.
 - Les fichiers `.less` et `.css` seront inclus comme styles. Seul le fichier `less` local est actuellement pris en charge. Le fichier `.css` sera inclus en tant que `<link rel="stylesheet" href="your_css">`.
 - Le fichier `.pdf` sera converti en fichiers `svg` par `pdf2svg` puis inclus.
 - Le fichier `markdown` sera analysé et intégré directement.
@@ -101,6 +101,17 @@ Par exemple :
 @import "test.md" {line_begin=2 line_end=10}
 @import "test.md" {line_end=-4}
 ```
+
+## Importer une partie d'un fichier Markdown
+
+Un en-tête ou un bloc d'un fichier Markdown peut être importé seul :
+
+```markdown
+@import "test.md#Heading"
+@import "test.md#^block-id"
+```
+
+L'en-tête est importé avec tout ce qui lui appartient, jusqu'au prochain en-tête du même niveau ou d'un niveau supérieur. Le bloc est le paragraphe qui porte le `^block-id` ; voir [Références de bloc](markdown-basics.md?id=références-de-bloc-block-id).
 
 ## Importer un fichier comme Code Chunk
 

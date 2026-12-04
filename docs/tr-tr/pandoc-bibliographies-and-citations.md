@@ -8,7 +8,7 @@
 
 ```yaml
 ---
-title: "Örnek Belge"
+title: "Sample Document"
 output: pdf_document
 bibliography: bibliography.bib
 ---
@@ -83,7 +83,7 @@ Kaynakça bu başlığın ardına eklenecektir.
 
 ### Atıf Sözdizimi
 
-Atıflar köşeli parantezlerin içine girer ve noktalı virgülle ayrılır. Her atıfın veritabanından '@' + atıf tanımlayıcısından oluşan bir anahtarı olmalı ve isteğe bağlı olarak önek, bulucu ve sonek içerebilir. İşte bazı örnekler:
+Atıflar köşeli parantezlerin içine girer ve noktalı virgülle ayrılır. Her atıfın, veritabanındaki atıf tanımlayıcısından ve onun önündeki '@' işaretinden oluşan bir anahtarı olmalı; atıf isteğe bağlı olarak bir önek, bir bulucu ve bir sonek içerebilir. İşte bazı örnekler:
 
 ```
 Blah blah [bkz. @doe99, ss. 33-35; ayrıca @smith04, böl. 1].
@@ -128,7 +128,7 @@ Varsayılan olarak pandoc, atıflar ve referanslar için Chicago yazar-tarih bi�
 
 ```yaml
 ---
-title: "Örnek Belge"
+title: "Sample Document"
 output: pdf_document
 bibliography: bibliography.bib
 csl: biomed-central.csl
@@ -140,4 +140,4 @@ CSL stilleri oluşturma ve değiştirme hakkında bir rehber [burada](https://ci
 
 ### PDF Çıktısı için Atıflar
 
-Varsayılan olarak, atıflar pandoc-citeproc yardımcı programı tarafından oluşturulur ve tüm çıktı biçimleri için çalışır. Çıktı LaTeX/PDF olduğunda, atıflar oluşturmak için LaTeX paketlerini (örn. natbib) de kullanabilirsiniz; ayrıntılar için [PDF belgelerine](pandoc-pdf.md) bakın.
+Varsayılan olarak, atıflar pandoc'un kendisi tarafından oluşturulur ve tüm çıktı biçimleri için çalışır. Çıktı LaTeX/PDF olduğunda, atıflar oluşturmak için LaTeX paketlerini (örn. natbib) de kullanabilirsiniz; ayrıntılar için [PDF belgelerine](pandoc-pdf.md) bakın.

@@ -9,6 +9,7 @@
 - Markdown 작성하기
 
   - [Markdown 기초문법](ko-kr/markdown-basics.md)
+  - [백링크와 그래프 뷰](ko-kr/backlinks-and-graph.md)
   - [수식](ko-kr/math.md)
   - [다이어그램](ko-kr/diagrams.md)
   - [목차](ko-kr/toc.md)
@@ -32,18 +33,21 @@
     - [Custom](ko-kr/pandoc-custom.md)
     - [참고문헌과 인용문](ko-kr/pandoc-bibliographies-and-citations.md)
   - [Markdown (GFM)](ko-kr/markdown.md)
+  - [crossnote 서버와 위키](ko-kr/serve-and-wiki.md)
 
 - 설정 & 확장
 
+  - [VS Code 설정](ko-kr/settings.md)
   - [설정](ko-kr/config.md)
-  - [사용자정의 CSS](ko-kr/customize-css.md)
+  - [사용자 정의 CSS](ko-kr/customize-css.md)
   - [Markdown Parser 확장](ko-kr/extend-parser.md)
   - [Image Helper](ko-kr/image-helper.md)
+  - [AI 번역](ko-kr/ai-translation.md)
   - [개발자에게](ko-kr/developer.md)
 
 - 크레딧
-  - [후원자](backers.md)
-  - [감사](thanks.md)
+  - [후원자](ko-kr/backers.md)
+  - [감사](ko-kr/thanks.md)
 - [추가기능](ko-kr/extra.md)
 - [FAQ](ko-kr/faq.md)
 - 변경이력

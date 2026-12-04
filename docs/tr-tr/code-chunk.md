@@ -17,12 +17,14 @@
     console.log(date.toString())
     ```
 
-> ⚠️ **Betik çalıştırma varsayılan olarak kapalıdır ve Atom paketi / VSCode uzantısı tercihlerinde açıkça etkinleştirilmesi gerekir**
+> ⚠️ **Betik çalıştırma varsayılan olarak kapalıdır ve VS Code uzantısının ayarlarında açıkça etkinleştirilmesi gerekir**
 >
 > Bu özelliği dikkatli kullanın çünkü güvenliğinizi tehlikeye atabilir!
 > Betik çalıştırma etkinken birileri sizi kötü niyetli kod içeren bir markdown dosyası açmaya yönlendirirse makineniz saldırıya uğrayabilir.
 >
 > Seçenek adı: `enableScriptExecution`
+>
+> Ayar kapalıyken bir code chunk'ın `run` düğmesi hiçbir şey yapmaz ve chunk çıktı göstermez.
 
 ## Komutlar ve Klavye Kısayolları
 
@@ -49,7 +51,7 @@ En öne konulmalıdır.
 örnek:
 
     ```python {cmd="/usr/local/bin/python3"}
-    print("Bu python3 programını çalıştıracak")
+    print("This will run python3 program")
     ```
 
 **output**
@@ -80,7 +82,7 @@ Kod çıktısının nasıl işleneceğini tanımlar.
 Komuta eklenen argümanlar. örnek:
 
     ```python {cmd=true args=["-v"]}
-    print("Verbose önce yazdırılacak")
+    print("Verbose will be printed first")
     ```
 
     ```erd {cmd=true args=["-i", "$input_file", "-f", "svg"] output="html"}
@@ -95,8 +97,11 @@ Komuta eklenen argümanlar. örnek:
 örnek:
 
     ```python {hide=true}
-    print('bu çıktı mesajını görebilirsiniz, ancak bu kodu göremezsiniz')
+    print('you can see this output message, but not this code')
     ```
+
+**output_first**
+`output_first` `true` olarak ayarlanırsa, çıktı code chunk'ın önünde gösterilir. Varsayılan: `false`
 
 **continue**
 `continue=true` olarak ayarlanırsa, bu code chunk son code chunk'tan devam eder.
@@ -118,7 +123,7 @@ Komuta eklenen argümanlar. örnek:
 **class**
 `class="class1 class2"` olarak ayarlanırsa, code chunk'a `class1 class2` eklenir.
 
-- `line-numbers` sınıfı, code chunk'ta satır numaralarını gösterir.
+- `line-numbers` ve `numberLines` sınıfları, code chunk'ta satır numaralarını gösterir.
 
 **element**
 Sonrasına eklemek istediğiniz öğe.
@@ -141,7 +146,7 @@ Code chunk'ın `id`'si. Bu seçenek `continue` kullanılıyorsa yararlıdır.
   Ancak, `$input_file` makrosunu kullanarak `args` seçeneğinizdeki `input_file` konumunu ayarlayabilirsiniz. örnek:
 
       ```program {cmd=true args=["-i", "$input_file", "-o", "./output.png"]}
-      ...kodunuz buraya
+      ...your code here
       ```
 
 ## Matplotlib
@@ -160,7 +165,7 @@ Code chunk'ın `id`'si. Bu seçenek `continue` kullanılıyorsa yararlıdır.
 ## LaTeX
 
 Markdown Preview Enhanced ayrıca `LaTeX` derlemeyi de destekler.
-Bu özelliği kullanmadan önce [pdf2svg](extra.md?id=install-svg2pdf) ve [LaTeX motoru](extra.md?id=install-latex-distribution) kurulu olmalıdır.
+Bu özelliği kullanmadan önce [pdf2svg](extra.md?id=pdf2svg-kurulumu) ve [LaTeX motoru](extra.md?id=latex-dağıtımı-kurulumu) kurulu olmalıdır.
 Ardından LaTeX'i code chunk'a şu şekilde yazabilirsiniz:
 
     ```latex {cmd=true}
@@ -197,8 +202,7 @@ Markdown Preview Enhanced, [Plotly](https://plot.ly/) çizmeyi kolaylaştırır.
 Örneğin:
 ![screen shot 2017-10-20 at 10 41 25 am](https://user-images.githubusercontent.com/1908863/31829580-526a0c06-b583-11e7-82f2-09ea7a0b9672.png)
 
-- İlk satır `@import "https://cdn.plot.ly/plotly-latest.min.js"`, `plotly-latest.min.js` dosyasını içe aktarmak için [dosya içe aktarma](file-imports.md) işlevini kullanır.
-  Ancak daha iyi performans için js dosyasını yerel diske indirmeniz önerilir.
+- İlk satır `@import "plotly.min.js"`, bir JavaScript dosyasını içe aktarmak için [dosya içe aktarma](file-imports.md) işlevini kullanır. Bunun için dosyayı [plotly.js](https://github.com/plotly/plotly.js)'den çalışma alanına indirin. Bir JavaScript dosyasının içe aktarılması `enableScriptExecution` ve `enablePreviewScripts` ayarlarına tabidir; web'den gelen bir betik yüklenmez.
 - Ardından bir `javascript` code chunk oluşturduk.
 
 ## Demo
@@ -243,6 +247,6 @@ Ardından kodu çalıştırmak için önizlemedeki `run` düğmesine tıklayabil
 ## Sınırlamalar
 
 - `ebook` ile henüz çalışmıyor.
-- `pandoc belge dışa aktarma` kullanıldığında hatalı davranabilir.
+- `pandoc document export` kullanıldığında hatalı davranabilir.
 
 [➔ Sunum](presentation.md)

@@ -15,6 +15,8 @@ Yeni özellik talepleri veya hata bildirimleri için [buraya](https://github.com
 ## Özellikler
 
 - **Otomatik kaydırma eşitleme**
+- **[Wikilink'ler, geri bağlantılar ve graf görünümü](backlinks-and-graph.md)**
+- **Önizlemenin [AI çevirisi](ai-translation.md)**
 - **[Harici dosya içe aktarma](file-imports.md)**
 - **[Code Chunk](code-chunk.md)**
 - **[Pandoc](pandoc.md)**
@@ -26,14 +28,15 @@ Yeni özellik talepleri veya hata bildirimleri için [buraya](https://github.com
 - [Puppeteer](puppeteer.md) ile **PDF**, **PNG** ve **JPEG** dışa aktarma
 - Güzel **HTML** dışa aktarma (mobil cihaz desteği)
 - [GitHub Flavored Markdown'a derleme](markdown.md)
+- **[Crossnote sunucusu ve bağımsız wiki](serve-and-wiki.md)**
 - [Önizleme CSS'ini özelleştirme](customize-css.md)
 - [TOC](toc.md) oluşturma
-- [Akış şeması / Sıra diyagramı ve diğer grafik türleri](diagrams.md)
+- [Diyagramlar](diagrams.md): Mermaid, Pele, PlantUML, WaveDrom, GraphViz, Vega, D2, TikZ ve daha fazlası
 - [LaTeX gömme, TikZ, Chemfig vb. render etme](code-chunk.md?id=latex)
 - Görev Listesi _(Github Flavored)_
-- Görsel Yardımcısı
-- Dipnotlar
-- Front Matter
+- [Görsel Yardımcısı](image-helper.md)
+- VS Code'da ve **VS Code for the Web**'de çalışır
+- Dipnotlar, [Front Matter](markdown-basics.md) ve pek çok [ayar](settings.md)
 - Ve daha fazlası...
 
 ## Bu projeyi destekleyin

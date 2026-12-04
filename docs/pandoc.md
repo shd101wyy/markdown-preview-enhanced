@@ -10,9 +10,9 @@ You can use `pandoc document export` by right clicking at the preview, then you 
 ## Pandoc Parser
 
 By default **Markdown Preview Enhanced** uses [markdown-it](https://github.com/markdown-it/markdown-it) to parse markdown.  
-You can also set it to `pandoc` parser from package settings.
+You can also set it to `pandoc` parser from the setting `markdownParser`. The `pandoc` parser is not available in VS Code for the Web.
 
-![Screen Shot 2017-03-07 at 10.05.25 PM](https://i.imgur.com/NdCJBgR.png)
+![Screen Shot 2017-03-07 at 10:05.25 PM](https://i.imgur.com/NdCJBgR.png)
 
 You can also set pandoc arguments for individual files by writing front-matter
 
@@ -22,7 +22,9 @@ pandoc_args: ["--toc", "--toc-depth=2"]
 ---
 ```
 
-Please note that `--filter=pandoc-citeproc` will be automatically added if there is `references` or `bibliography` in your front-matter.
+The `pandoc_args` of a note are used only when the setting `enableScriptExecution` is on, as they let the note choose the programs pandoc runs. The setting `pandocArguments` is always used.
+
+Please note that `--citeproc` will be automatically added if there is `references` or `bibliography` in your front-matter.
 
 **Attention**: This feature is still experimental. Feel free to post issues or suggestions.  
 **Known Issues & Limitations**:
@@ -64,7 +66,7 @@ export_on_save:
 
 ```
 
-So pandoc will run every time you save your markdown source file.
+So pandoc will run every time you save your markdown source file. This takes the setting `enableScriptExecution`: without it, a save does not start the pandoc export.
 
 ## Articles
 
@@ -72,5 +74,6 @@ So pandoc will run every time you save your markdown source file.
 
 ## Attention
 
-`mermaid, wavedrom` will not be working with `pandoc document export`.  
-[code chunk](code-chunk.md) is partially compatible with `pandoc document export`.
+The diagrams that a script draws in the preview — `mermaid`, `pele`, `wavedrom`, `Vega` and `Vega-lite` — are exported as PNG images, like `PlantUML` and `GraphViz`. `d2`, `tikz` and the others stay as code blocks. See [Diagrams](diagrams.md).  
+[code chunk](code-chunk.md) is partially compatible with `pandoc document export`: the chunks are not run again by the export, their last output in the preview is written into the file.  
+The `<!-- slide -->` markers of a [presentation](presentation.md) are left out.

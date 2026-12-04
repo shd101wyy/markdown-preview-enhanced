@@ -9,6 +9,7 @@
 - Markdown ile Yazma
 
   - [Markdown Temelleri](tr-tr/markdown-basics.md)
+  - [Geri Bağlantılar ve Graf Görünümü](tr-tr/backlinks-and-graph.md)
   - [Matematik](tr-tr/math.md)
   - [Diyagramlar](tr-tr/diagrams.md)
   - [TOC](tr-tr/toc.md)
@@ -32,14 +33,17 @@
     - [Özel](tr-tr/pandoc-custom.md)
     - [Kaynakça ve Atıflar](tr-tr/pandoc-bibliographies-and-citations.md)
   - [Markdown (GFM)](tr-tr/markdown.md)
+  - [Crossnote Sunucusu ve Wiki](tr-tr/serve-and-wiki.md)
 
 - Özelleştirme & Geliştirme
 
+  - [Ayarlar](tr-tr/settings.md)
   - [Yapılandırma](tr-tr/config.md)
   - [CSS Özelleştirme](tr-tr/customize-css.md)
   - [Markdown Ayrıştırıcıyı Genişletme](tr-tr/extend-parser.md)
   - [Görsel Yardımcısı](tr-tr/image-helper.md)
-  - [Geliştirici Belgeleri](developer.md)
+  - [AI Çevirisi](tr-tr/ai-translation.md)
+  - [Geliştirici Belgeleri](tr-tr/developer.md)
 
 - Credits
 

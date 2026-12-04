@@ -10,7 +10,7 @@ simplesmente
 
 fácil, não é :)
 
-`<!-- @import "seu_arquivo" -->` também é válido.
+`<!-- @import "seu_arquivo" -->` também é válido. Ele tem que ser escrito em uma única linha.
 
 Ou
 
@@ -33,14 +33,14 @@ Pode ser útil se você quiser limpar o cache de imagens. [#144](https://github.
 
 ## Tipos de arquivo suportados
 
-- Arquivos `.jpeg(.jpg), .gif, .png, .apng, .svg, .bmp` serão tratados como imagens Markdown.
+- Arquivos `.jpeg(.jpg), .gif, .png, .apng, .svg, .bmp, .webp, .avif` serão tratados como imagens Markdown.
 - Arquivos `.csv` serão convertidos em tabela Markdown.
-- Arquivos `.mermaid` serão renderizados pelo mermaid.
+- Arquivos `.mermaid` e `.pele` serão renderizados pelo mermaid e pelo [pele](diagrams.md?id=pele).
 - Arquivos `.dot` serão renderizados pelo viz.js (graphviz).
 - Arquivos `.plantuml(.puml)` serão renderizados pelo PlantUML.
 - Arquivos `.html` serão incorporados diretamente.
-- Arquivos `.js` serão incluídos como `<script src="your_js"></script>`.
-- Arquivos `.less` e `.css` serão incluídos como estilos. Apenas o arquivo `less` local é suportado atualmente. O arquivo `.css` será incluído como `<link rel="stylesheet" href="your_css">`.
+- Arquivos `.js` serão incluídos como `<script src="your_js"></script>`. Isso depende da configuração `enableScriptExecution`; na visualização a configuração `enablePreviewScripts` também é necessária.
+- Arquivos `.less` e `.css` serão incluídos como estilos. Apenas arquivos `less` locais são suportados atualmente. O arquivo `.css` será incluído como `<link rel="stylesheet" href="your_css">`.
 - Arquivos `.pdf` serão convertidos em arquivos `svg` pelo `pdf2svg` e então incluídos.
 - Arquivos `markdown` serão analisados e incorporados diretamente.
 - Todos os outros arquivos serão renderizados como bloco de código.
@@ -101,6 +101,17 @@ Por exemplo:
 @import "test.md" {line_begin=2 line_end=10}
 @import "test.md" {line_end=-4}
 ```
+
+## Importar parte de um arquivo Markdown
+
+Um cabeçalho ou um bloco de um arquivo Markdown pode ser importado por si só:
+
+```markdown
+@import "test.md#Heading"
+@import "test.md#^block-id"
+```
+
+O cabeçalho é importado com tudo o que pertence a ele, até o próximo cabeçalho do mesmo nível ou de nível mais alto. O bloco é o parágrafo que contém o `^block-id`; veja [Referências de bloco](markdown-basics.md?id=referências-de-bloco-block-id).
 
 ## Importar arquivo como Code Chunk
 

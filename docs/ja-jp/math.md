@@ -6,13 +6,13 @@ KaTeX は MathJax より高速ですが、MathJax の方が高機能です。 [K
 
 既定では：
 
-- `$ ... $` または `\(... \)` 内の数式は行内の式(インライン)としてレンダリングされます。
-- `$$ ... $$` または `\[... \]` または <code>```math</code> 内の式は別行の式(ブロック)でレンダリングされます。
+- `$...$` または `\(...\)` 内の数式は行内の式(インライン)としてレンダリングされます。
+- `$$...$$` または `\[...\]` または <code>```math</code> 内の式は別行の式(ブロック)でレンダリングされます。
 
 ![](https://cloud.githubusercontent.com/assets/1908863/14398210/0e408954-fda8-11e5-9eb4-562d7c0ca431.gif)
 
-数式のレンダリング方法と数式の区切り文字を [パッケージ設定パネル](ja-jp/usages.md?id=package-settings) から変更できます。
+数式のレンダリング方法と数式の区切り文字を [パッケージ設定パネル](ja-jp/usages.md?id=パッケージ設定) から変更できます。
 
-<kbd>cmd-shift-p</kbd> で、`Markdown Preview Enhanced：Open Mathjax config` コマンドを選択し MathJax 設定を変更することもできます。
+MathJax と KaTeX のオプションは、[config.js](ja-jp/config.md) スクリプトで変更します：`mathjaxConfig` は MathJax に、`katexConfig` は KaTeX に渡されます。MathJax は設定 `mathjaxScriptSrc` のアドレスから読み込まれます。
 
 [➔ ダイアグラム](ja-jp/diagrams.md)

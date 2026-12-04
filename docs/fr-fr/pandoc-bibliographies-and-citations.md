@@ -140,4 +140,4 @@ Un guide pour créer et modifier des styles CSL peut être trouvé [ici](https:/
 
 ### Citations pour la sortie PDF
 
-Par défaut, les citations sont générées par l'utilitaire pandoc-citeproc, et cela fonctionne pour tous les formats de sortie. Lorsque la sortie est LaTeX/PDF, vous pouvez également utiliser des paquets LaTeX (par exemple natbib) pour générer des citations ; voir [Documents PDF](pandoc-pdf.md) pour plus de détails.
+Par défaut, les citations sont générées par pandoc lui-même, et cela fonctionne pour tous les formats de sortie. Lorsque la sortie est LaTeX/PDF, vous pouvez également utiliser des paquets LaTeX (par exemple natbib) pour générer des citations ; voir [Documents PDF](pandoc-pdf.md) pour plus de détails.

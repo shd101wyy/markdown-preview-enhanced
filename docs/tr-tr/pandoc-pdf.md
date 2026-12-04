@@ -6,9 +6,9 @@ Bir PDF belgesi oluşturmak için belgenizin front-matter bölümünde `pdf_docu
 
 ```yaml
 ---
-title: "Alışkanlıklar"
+title: "Habits"
 author: John Doe
-date: 22 Mart 2005
+date: March 22, 2005
 output: pdf_document
 ---
 
@@ -20,7 +20,7 @@ output: pdf_document
 
 ```yaml
 ---
-title: "Alışkanlıklar"
+title: "Habits"
 output:
   pdf_document:
     path: /Exports/Habits.pdf
@@ -36,7 +36,7 @@ output:
 
 ```yaml
 ---
-title: "Alışkanlıklar"
+title: "Habits"
 output:
   pdf_document:
     toc: true
@@ -53,7 +53,7 @@ _Dikkat:_ Bu TOC, **Markdown Preview Enhanced** tarafından oluşturulan `<!-- t
 
 ```yaml
 ---
-title: "Alışkanlıklar"
+title: "Habits"
 output:
   pdf_document:
     toc: true
@@ -70,7 +70,7 @@ output:
 
 ```yaml
 ---
-title: "Alışkanlıklar"
+title: "Habits"
 output:
   pdf_document:
     highlight: tango
@@ -84,7 +84,7 @@ PDF belgeleri oluşturmak için kullanılan LaTeX şablonunun birçok yönü, ü
 
 ```yaml
 ---
-title: "Q3 2013 Ekin Analizi"
+title: "Crop Analysis Q3 2013"
 output: pdf_document
 fontsize: 11pt
 geometry: margin=1in
@@ -94,22 +94,22 @@ geometry: margin=1in
 
 Mevcut meta veri değişkenleri:
 
-| Değişken                       | Açıklama                                                                                  |
-| ------------------------------ | ----------------------------------------------------------------------------------------- |
-| papersize                      | kağıt boyutu, örn. `letter`, `A4`                                                         |
-| lang                           | Belge dil kodu                                                                            |
-| fontsize                       | Yazı tipi boyutu (örn. 10pt, 11pt, 12pt)                                                  |
-| documentclass                  | LaTeX belge sınıfı (örn. article)                                                         |
-| classoption                    | documentclass seçeneği (örn. oneside); tekrarlanabilir                                    |
-| geometry                       | geometry sınıfı seçenekleri (örn. margin=1in); tekrarlanabilir                            |
-| linkcolor, urlcolor, citecolor | İç, dış ve atıf bağlantıları için renk (red, green, magenta, cyan, blue, black)           |
-| thanks                         | Belge başlığından sonraki teşekkür dipnotunun içeriğini belirtir.                         |
+| Değişken                       | Açıklama                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------- |
+| papersize                      | kağıt boyutu, örn. `letter`, `A4`                                               |
+| lang                           | Belge dil kodu                                                                  |
+| fontsize                       | Yazı tipi boyutu (örn. 10pt, 11pt, 12pt)                                        |
+| documentclass                  | LaTeX belge sınıfı (örn. article)                                               |
+| classoption                    | documentclass seçeneği (örn. oneside); tekrarlanabilir                          |
+| geometry                       | geometry sınıfı seçenekleri (örn. margin=1in); tekrarlanabilir                  |
+| linkcolor, urlcolor, citecolor | İç, dış ve atıf bağlantıları için renk (red, green, magenta, cyan, blue, black) |
+| thanks                         | Belge başlığından sonraki teşekkür dipnotunun içeriğini belirtir.               |
 
 Daha fazla mevcut değişken [burada](https://pandoc.org/MANUAL.html#variables-for-latex) bulunabilir.
 
 ### Atıflar için LaTeX Paketleri
 
-Varsayılan olarak, atıflar tüm çıktı biçimleri için çalışan `pandoc-citeproc` aracılığıyla işlenir. PDF çıktısı için bazen `natbib` veya `biblatex` gibi LaTeX paketlerini kullanmak daha iyi olabilir. Bu paketlerden birini kullanmak için `citation_package` seçeneğini `natbib` veya `biblatex` olarak ayarlayın:
+Varsayılan olarak, atıflar pandoc'un kendisi tarafından işlenir (`--citeproc`) ve bu tüm çıktı biçimleri için çalışır. PDF çıktısı için bazen `natbib` veya `biblatex` gibi LaTeX paketlerini kullanmak daha iyi olabilir. Bu paketlerden birini kullanmak için `citation_package` seçeneğini `natbib` veya `biblatex` olarak ayarlayın:
 
 ```yaml
 ---
@@ -128,7 +128,7 @@ Varsayılan olarak PDF belgeler `pdflatex` kullanılarak işlenir. `latex_engine
 
 ```yaml
 ---
-title: "Alışkanlıklar"
+title: "Habits"
 output:
   pdf_document:
     latex_engine: xelatex
@@ -138,11 +138,11 @@ output:
 
 ### Dahil Et
 
-Ek LaTeX yönergeleri ve/veya içerik ekleyerek veya temel pandoc şablonunu tamamen değiştirerek PDF çıktısının daha gelişmiş özelleştirilmesini yapabilirsiniz. Belge başlığına veya belge gövdesinden önce/sonra içerik eklemek için `includes` seçeneğini şu şekilde kullanın:
+Ek LaTeX yönergeleri ve/veya içerik ekleyerek veya temel pandoc şablonunu tamamen değiştirerek PDF çıktısının daha gelişmiş özelleştirilmesini yapabilirsiniz. Belge başlığına ya da belge gövdesinin önüne veya arkasına içerik eklemek için `includes` seçeneğini şu şekilde kullanın:
 
 ```yaml
 ---
-title: "Alışkanlıklar"
+title: "Habits"
 output:
   pdf_document:
     includes:
@@ -159,7 +159,7 @@ output:
 
 ```yaml
 ---
-title: "Alışkanlıklar"
+title: "Habits"
 output:
   pdf_document:
     template: quarterly_report.tex
@@ -175,7 +175,7 @@ Yukarıda açıklanan YAML seçeneklerinde karşılığı olmayan pandoc özelli
 
 ```yaml
 ---
-title: "Alışkanlıklar"
+title: "Habits"
 output:
   pdf_document:
     pandoc_args: ["--no-tex-ligatures"]
@@ -185,7 +185,7 @@ output:
 
 ## Paylaşılan Seçenekler
 
-Bir dizin içindeki birden fazla belge tarafından paylaşılacak varsayılan seçenekler belirtmek istiyorsanız, dizin içine `_output.yaml` adlı bir dosya ekleyebilirsiniz. Bu dosyada YAML sınırlayıcı veya çevreleyici output nesnesi kullanılmadığına dikkat edin. Örneğin:
+Bir dizin içindeki birden fazla belge tarafından paylaşılacak varsayılan seçenekler belirtmek istiyorsanız, dizin içine `_output.yaml` adlı bir dosya ekleyebilirsiniz. Bu dosyada YAML sınırlayıcısı ya da çevreleyen bir output nesnesi kullanılmadığına dikkat edin. Örneğin:
 
 **\_output.yaml**
 

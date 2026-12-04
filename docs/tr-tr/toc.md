@@ -1,7 +1,7 @@
 # İçindekiler Tablosu
 
 **Markdown Preview Enhanced**, markdown dosyanız için `TOC` oluşturabilir.
-<kbd>cmd-shift-p</kbd> tuşlarına basıp `Markdown Preview Enhanced: Create Toc` seçeneğini seçerek `TOC` oluşturabilirsiniz.
+<kbd>cmd-shift-p</kbd> tuşlarına basıp `Markdown Preview Enhanced: Create TOC` seçeneğini seçerek `TOC` oluşturabilirsiniz.
 Birden fazla TOC oluşturulabilir.
 Bir başlığı `TOC`'tan hariç tutmak için başlığınızın **sonuna** `{ignore=true}` ekleyin.
 
@@ -9,6 +9,12 @@ Bir başlığı `TOC`'tan hariç tutmak için başlığınızın **sonuna** `{ig
 
 > TOC, markdown dosyasını kaydettiğinizde güncellenecektir.
 > TOC'un güncellenmesi için önizlemenin açık kalması gerekir.
+
+Komut, imlecin bulunduğu yere şuna benzer bir satır ekler; seçenekleri bir sonraki bölümde anlatılanlardır:
+
+```markdown
+<!-- @import "[TOC]" {cmd="toc" depthFrom=1 depthTo=6 orderedList=false} -->
+```
 
 ## Yapılandırma
 
@@ -18,6 +24,8 @@ Bir başlığı `TOC`'tan hariç tutmak için başlığınızın **sonuna** `{ig
   `[1~6]` dahil.
 - **ignoreLink**
   `true` olarak ayarlanırsa, TOC girdileri köprü bağlantısı olmayacaktır.
+- **tab**
+  `TOC`'un bir düzeyinin girintisi.
 
 ## [TOC]
 
