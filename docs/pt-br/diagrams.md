@@ -1,28 +1,34 @@
 # Diagramas
 
-**Markdown Preview Enhanced** suporta a renderização de diagramas de `fluxo`, `sequência`, `mermaid`, `PlantUML`, `WaveDrom`, `GraphViz`, `Vega & Vega-lite` e `Ditaa`.
-Você também pode renderizar `TikZ`, `Python Matplotlib`, `Plotly` e todos os tipos de outros gráficos e diagramas usando [Code Chunk](code-chunk.md).
+**Markdown Preview Enhanced** suporta a renderização de diagramas `flow charts`, `sequence diagrams`, `mermaid`, `pele`, `PlantUML`, `WaveDrom`, `Bitfield`, `GraphViz`, `Vega & Vega-lite`, `D2`, `TikZ`, `WebSequenceDiagrams` e `Kroki`.
+Você também pode renderizar `Python Matplotlib`, `Plotly` e todos os tipos de outros gráficos e diagramas usando [Code Chunk](code-chunk.md).
 
-> Por favor, note que alguns diagramas não funcionam bem com exportações de arquivo como PDF, pandoc, etc.
+Um diagrama é escrito em um bloco de código delimitado cuja linguagem o nomeia. [Atributos](#atributos) entre chaves após a linguagem alteram como ele é desenhado. Como um diagrama sai em uma exportação está descrito no final desta página.
 
 ## Mermaid
 
-Markdown Preview Enhanced usa [mermaid](https://github.com/knsv/mermaid) para renderizar fluxogramas e diagramas de sequência.
+Markdown Preview Enhanced usa [mermaid](https://github.com/knsv/mermaid) para renderizar fluxogramas, diagramas de sequência, diagramas de classe, diagramas de estado, gráficos de gantt e mais.
 
 - Blocos de código com notação `mermaid` serão renderizados pelo [mermaid](https://github.com/knsv/mermaid).
-- Consulte a [documentação do mermaid](https://mermaid-js.github.io/mermaid) para mais informações sobre como criar fluxogramas e diagramas de sequência.
+- Consulte a [documentação do mermaid](https://mermaid.js.org/intro/) para mais informações sobre os diagramas e como criá-los.
   ![screen shot 2017-06-05 at 8 04 58 pm](https://cloud.githubusercontent.com/assets/1908863/26809423/42afb410-4a2a-11e7-8a18-57e7c67caa9f.png)
 
-Três temas mermaid são fornecidos, e você pode escolher o tema nas [configurações do pacote](usages.md?id=package-settings):
+O tema dos diagramas vem da configuração `mermaidTheme`: `default`, `dark`, `forest`, `neutral` ou `null`.
 
-- `mermaid.css`
-- `mermaid.dark.css`
-- `mermaid.forest.css`
-  ![screen shot 2017-06-05 at 8 47 00 pm](https://cloud.githubusercontent.com/assets/1908863/26810274/555562d0-4a30-11e7-91ca-98742d6afbd5.png)
+Para mudar mais, adicione um objeto `mermaidConfig` ao script [config.js](config.md). Ele é dado ao `mermaid.initialize`, e um `theme` nele vem antes da configuração `mermaidTheme`:
 
-Você também pode editar a configuração de inicialização do mermaid executando o comando `Markdown Preview Enhanced: Open Mermaid Config`.
+```javascript
+({
+  mermaidConfig: {
+    theme: "base",
+    themeVariables: {
+      primaryColor: "#ffe8a3",
+    },
+  },
+});
+```
 
-Além disso, você pode registrar logotipos de ícones no head.html (aberto via comando `Markdown Preview Enhanced: Customize Preview Html Head`) da seguinte forma:
+Você também pode registrar logotipos de ícones no head.html (aberto via comando `Markdown Preview Enhanced: Customize Preview Html Head (Global)` ou `(Workspace)`). O script só é executado quando a configuração `enablePreviewScripts` está ativada:
 
 ```html
 <script type="text/javascript">
@@ -31,14 +37,14 @@ Além disso, você pode registrar logotipos de ícones no head.html (aberto via 
       {
         name: "logos",
         loader: () =>
-          fetch("https://unpkg.com/@iconify-json/logos/icons.json").then(
-            (res) => res.json()
-          ),
+          fetch(
+            "https://unpkg.com/@iconify-json/logos/icons.json",
+          ).then((res) => res.json()),
       },
     ]);
   };
 
-  if (document.readyState !== 'loading') {
+  if (document.readyState !== "loading") {
     configureMermaidIconPacks();
   } else {
     document.addEventListener("DOMContentLoaded", () => {
@@ -48,12 +54,40 @@ Além disso, você pode registrar logotipos de ícones no head.html (aberto via 
 </script>
 ```
 
+## Pele
+
+Um bloco de código `pele` contém a mesma sintaxe Mermaid, mas é desenhado pelo [pele](https://pele.run) em vez do mermaid.js. Pele é um renderizador pequeno e rápido de sintaxe Mermaid; ele suporta todos os tipos de diagrama que o Mermaid tem.
+
+````markdown
+```pele
+flowchart LR
+  A[Write] --> B[Preview] --> C[Export]
+```
+````
+
+- Um diagrama é desenhado de uma vez, com o resto da página, e toma suas cores da página, clara ou escura.
+- Um fence com dois-pontos (`:::pele`) e um import (`@import "diagram.pele"`, veja [Importar Arquivos](file-imports.md)) também funcionam.
+- `{code_block=true}` mostra o código-fonte em vez do diagrama.
+- Uma variável `--pele-*` definida no estilo da visualização reestiliza os diagramas, por exemplo no [style.less](customize-css.md):
+
+```less
+:root {
+  --pele-accent: #e0820c;
+  --pele-border: #e0820c;
+}
+```
+
+- Um diagrama que não pode ser desenhado mostra seu erro como texto, nomeando a linha.
+
+Pele funciona na visualização, no [servidor crossnote e na wiki standalone](serve-and-wiki.md), nas apresentações, na exportação HTML e na exportação PDF pelo Chrome. Na exportação pandoc e Markdown ele se torna uma imagem.
+
 ## PlantUML
 
-Markdown Preview Enhanced usa [PlantUML](https://plantuml.com/) para criar vários tipos de gráficos. (**Java** precisa estar instalado)
+Markdown Preview Enhanced usa [PlantUML](https://plantuml.com/) para criar vários tipos de gráficos.
 
-- Você pode instalar o [Graphviz](https://www.graphviz.org/) (opcional) para gerar todos os tipos de diagrama.
 - Blocos de código com notação `puml` ou `plantuml` serão renderizados pelo [PlantUML](https://plantuml.com/).
+- Você pode instalar o [Graphviz](https://www.graphviz.org/) (opcional) para gerar todos os tipos de diagrama.
+- Nenhum `plantuml.jar` vem com a extensão. Ou defina `plantumlJarPath` com o caminho de `plantuml.jar` ([download](https://plantuml.com/download)); para isso o **Java** é necessário — ou defina `plantumlServer` com um servidor PlantUML, por exemplo `https://kroki.io/plantuml/svg/`. O VS Code para a Web só pode usar o servidor.
 
 ![screen shot 2017-06-05 at 8 05 55 pm](https://cloud.githubusercontent.com/assets/1908863/26809436/65414084-4a2a-11e7-91ee-7b03b0496513.png)
 
@@ -67,7 +101,7 @@ Markdown Preview Enhanced usa [WaveDrom](https://wavedrom.com/) para criar diagr
 
 ![screen shot 2017-06-05 at 8 07 30 pm](https://cloud.githubusercontent.com/assets/1908863/26809462/9dc3eb96-4a2a-11e7-90e7-ad6bcb8dbdb1.png)
 
-Diagramas [Bitfield](https://github.com/wavedrom/bitfield) também são suportados. Use `bitfield` como identificador de linguagem.
+Diagramas [Bitfield](https://github.com/wavedrom/bitfield) também são suportados. Use `bitfield` ou `bit-field` como identificador de linguagem.
 
 ## GraphViz
 
@@ -89,22 +123,22 @@ Markdown Preview Enhanced usa [D2](https://d2lang.com/) para renderizar diagrama
 Você pode substituir o mecanismo de layout, tema e estilo de rascunho por bloco de código:
 ![d2-test](https://github.com/user-attachments/assets/809cc0e7-e7a0-4637-9a4d-3992edab725d)
 
-| Atributo  | Descrição                                                        | Padrão    |
-| --------- | ---------------------------------------------------------------- | --------- |
-| `layout`  | Mecanismo de layout: `dagre`, `elk`, `tala`                      | `dagre`   |
-| `theme`   | Número do ID do tema (veja [temas D2](https://d2lang.com/tour/themes/)) | `0` |
-| `sketch`  | Renderizar em estilo desenhado à mão / rascunho                  | `false`   |
+| Atributo | Descrição                                                               | Padrão  |
+| -------- | ----------------------------------------------------------------------- | ------- |
+| `layout` | Mecanismo de layout: `dagre`, `elk`, `tala`                             | `dagre` |
+| `theme`  | Número do ID do tema (veja [temas D2](https://d2lang.com/tour/themes/)) | `0`     |
+| `sketch` | Renderizar em estilo desenhado à mão / rascunho                         | `false` |
 
-Os padrões globais podem ser configurados nas [configurações do pacote](usages.md?id=package-settings):
+Os padrões globais podem ser configurados nas [configurações do pacote](usages.md?id=configurações-do-pacote):
 
-| Configuração | Descrição                        | Padrão    |
-| ------------ | -------------------------------- | --------- |
-| `d2Path`     | Caminho para o executável `d2`   | `d2`      |
-| `d2Layout`   | Mecanismo de layout padrão       | `dagre`   |
-| `d2Theme`    | ID do tema padrão                | `0`       |
-| `d2Sketch`   | Modo rascunho padrão             | `false`   |
+| Configuração | Descrição                      | Padrão  |
+| ------------ | ------------------------------ | ------- |
+| `d2Path`     | Caminho para o executável `d2` | `d2`    |
+| `d2Layout`   | Mecanismo de layout padrão     | `dagre` |
+| `d2Theme`    | ID do tema padrão              | `0`     |
+| `d2Sketch`   | Modo rascunho padrão           | `false` |
 
-> **Nota:** A renderização de D2 requer que a CLI `d2` esteja instalada em sua máquina. Se não for encontrada, o bloco de código será exibido como texto simples. Consulte o [guia de instalação do D2](https://d2lang.com/tour/install/) para obter instruções.
+> **Nota:** A renderização de D2 requer que a CLI `d2` esteja instalada em sua máquina. Se não for encontrada, o bloco de código será exibido como texto simples. Consulte o [guia de instalação do D2](https://d2lang.com/tour/install/) para obter instruções. O D2 não está disponível no VS Code para a Web.
 
 ## TikZ
 
@@ -118,14 +152,14 @@ Markdown Preview Enhanced suporta a renderização de diagramas [TikZ](https://t
 
 Opções por bloco suportadas na string de informação do delimitador:
 
-| Opção | Descrição | Valores aceitos |
-| ------ | ----------- | --------------- |
-| `texPackages` / `tex_packages` | Pacotes TeX adicionais para carregar | Lista separada por vírgulas |
-| `tikzLibraries` / `tikz_libraries` | Bibliotecas TikZ para carregar | Lista separada por vírgulas |
-| `addToPreamble` / `add_to_preamble` | Código LaTeX personalizado para adicionar ao preâmbulo | String LaTeX |
-| `showConsole` / `show_console` | Mostrar a saída do console | `true` / `false` |
-| `embedFontCss` / `embed_font_css` | Incorporar CSS de fonte | `true` / `false` |
-| `fontCssUrl` / `font_css_url` | URL personalizada do CSS de fonte | String URL |
+| Opção                               | Descrição                                              | Valores aceitos             |
+| ----------------------------------- | ------------------------------------------------------ | --------------------------- |
+| `texPackages` / `tex_packages`      | Pacotes TeX adicionais para carregar                   | Lista separada por vírgulas |
+| `tikzLibraries` / `tikz_libraries`  | Bibliotecas TikZ para carregar                         | Lista separada por vírgulas |
+| `addToPreamble` / `add_to_preamble` | Código LaTeX personalizado para adicionar ao preâmbulo | String LaTeX                |
+| `showConsole` / `show_console`      | Mostrar a saída do console                             | `true` / `false`            |
+| `embedFontCss` / `embed_font_css`   | Incorporar CSS de fonte                                | `true` / `false`            |
+| `fontCssUrl` / `font_css_url`       | URL personalizada do CSS de fonte                      | String URL                  |
 
 > **Nota:** A renderização TikZ requer acesso à rede para renderização no lado do cliente (tikzjax.com). A renderização no lado do servidor com node-tikzjax funciona offline após a configuração inicial.
 
@@ -134,7 +168,8 @@ Opções por bloco suportadas na string de informação do delimitador:
 Markdown Preview Enhanced suporta a renderização de [WebSequenceDiagrams](https://www.websequencediagrams.com/) através de blocos de código delimitados por `wsd`.
 
 - Blocos de código com notação `wsd` serão renderizados pelo [WebSequenceDiagrams](https://www.websequencediagrams.com/).
-- Uma chave de API opcional pode ser configurada nas [configurações do pacote](usages.md?id=package-settings).
+- O atributo `style` escolhe a aparência do diagrama: `default`, `modern-blue` ou `napkin`, por exemplo `wsd {style="napkin"}`.
+- As configurações `webSequenceDiagramsApiKey` e `webSequenceDiagramsServer` são encontradas nas [configurações do pacote](usages.md?id=configurações-do-pacote). Uma chave de API é necessária para diagramas largos.
 
 > **Nota:** A renderização do WebSequenceDiagrams requer acesso à rede a websequencediagrams.com.
 
@@ -145,10 +180,11 @@ Markdown Preview Enhanced suporta diagramas **estáticos** [vega](https://vega.g
 - Blocos de código com notação `vega` serão renderizados pelo [vega](https://vega.github.io/vega/).
 - Blocos de código com notação `vega-lite` serão renderizados pelo [vega-lite](https://vega.github.io/vega-lite/).
 - Entradas `JSON` e `YAML` são suportadas.
+- Adicione `{interactive=true}` para permitir que o leitor interaja com o diagrama na visualização e nas apresentações.
 
 ![screen shot 2017-07-28 at 7 59 58 am](https://user-images.githubusercontent.com/1908863/28718265-d023e1c2-736a-11e7-8678-a29704f3a23c.png)
 
-Você também pode [@importar](file-imports.md) um arquivo `JSON` ou `YAML` como diagrama `vega`, por exemplo:
+Você também pode [@import](file-imports.md) um arquivo `JSON` ou `YAML` como diagrama `vega`, por exemplo:
 
 ```markdown
 @import "your_vega_source.json" {as="vega"}
@@ -183,7 +219,7 @@ blockdiag {
     { name: "Request", wave: "0.1..0|1.0" },
     {},
     { name: "Acknowledge", wave: "1.....|01." },
-  ]
+  ];
 }
 ```
 ````
@@ -205,8 +241,9 @@ Sara,Karachi,42
 - As células são exibidas como texto simples: o HTML ou o Markdown dentro de uma célula não é renderizado.
 - Se o CSV não puder ser analisado, por exemplo por causa de uma aspa não fechada, o erro é exibido no lugar da tabela.
 
-Para renderizar um arquivo `.csv` como tabela, use [@import](file-imports.md).
----
+Para renderizar um arquivo `.csv` como tabela, use [@import](file-imports.md) em vez disso.
+
+## Atributos
 
 Se você não quiser renderizar gráficos, mas apenas exibir o bloco de código, você pode adicionar `{code_block=true}` como abaixo:
 
@@ -214,9 +251,16 @@ Se você não quiser renderizar gráficos, mas apenas exibir o bloco de código,
     // seu código mermaid aqui
     ```
 
----
+Todo diagrama aceita estes atributos:
 
-Você pode definir atributos para o contêiner do diagrama.
+| Atributo         | Descrição                                                                    |
+| ---------------- | ---------------------------------------------------------------------------- |
+| `code_block`     | `true` mostra o código-fonte em vez do diagrama.                             |
+| `hide`           | `true` oculta o código-fonte; apenas o diagrama é exibido.                   |
+| `output_first`   | `true` coloca o diagrama antes do código-fonte.                              |
+| `class`, `id`    | São escritos no elemento ao redor do diagrama.                               |
+| `align`, `width` | São escritos no elemento ao redor do diagrama, como qualquer outro atributo. |
+
 Por exemplo:
 
     ```puml {align="center"}
@@ -225,15 +269,23 @@ Por exemplo:
 
 irá colocar o diagrama puml no centro da visualização.
 
----
+## Diagramas nas exportações
 
-Quando você exportar seu arquivo Markdown para [GFM Markdown](markdown.md), os diagramas serão salvos como imagens png em seu `imageFolderPath` definido nas configurações do pacote.
-Você pode controlar o nome do arquivo de imagem exportado declarando `{filename="your_file_name.png"}`.
+A exportação HTML, a [exportação Chrome (Puppeteer)](puppeteer.md) e a [wiki standalone](serve-and-wiki.md) desenham todos os diagramas.
+
+Na exportação [pandoc](pandoc.md) e na exportação [GFM Markdown](markdown.md), os diagramas que um script desenha na página são salvos como imagens PNG: `mermaid`, `pele`, `wavedrom`, `puml` e `plantuml`, `viz` e `dot`, `vega`, `vega-lite`. `d2`, `tikz`, `bitfield`, `wsd`, `csv` e Kroki permanecem como blocos de código ali.
+
+As imagens são salvas na pasta `image_dir` do bloco `markdown:` do front matter, ou no `imageFolderPath` definido nas configurações do pacote.
+Você pode controlar o nome do arquivo da imagem exportada declarando `{filename="your_file_name.png"}`.
 
 Por exemplo:
 
     ```mermaid {filename="my_mermaid.png"}
     ...
     ```
+
+> `mermaid` e `wavedrom` são desenhados pelo [`@mermaid-js/mermaid-cli`](https://github.com/mermaid-js/mermaid-cli) e pelo [`wavedrom-cli`](https://github.com/wavedrom/cli), que são executados via `npx` e baixados na primeira exportação.
+>
+> A exportação [eBook](ebook.md) não tem scripts: `mermaid`, `pele`, `wavedrom` e um diagrama Vega interativo estão ausentes lá, enquanto PlantUML, GraphViz e um diagrama Vega estático são desenhados.
 
 [➔ TOC](toc.md)

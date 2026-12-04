@@ -27,18 +27,18 @@ bibliography: [bibliography1.bib, bibliography2.bib]
 A bibliografia pode ter qualquer um destes formatos:
 
 | Formato     | Extensão de arquivo |
-| ----------- | -------------- |
-| BibLaTeX    | .bib           |
-| BibTeX      | .bibtex        |
-| Copac       | .copac         |
-| CSL JSON    | .json          |
-| CSL YAML    | .yaml          |
-| EndNote     | .enl           |
-| EndNote XML | .xml           |
-| ISI         | .wos           |
-| MEDLINE     | .medline       |
-| MODS        | .mods          |
-| RIS         | .ris           |
+| ----------- | ------------------- |
+| BibLaTeX    | .bib                |
+| BibTeX      | .bibtex             |
+| Copac       | .copac              |
+| CSL JSON    | .json               |
+| CSL YAML    | .yaml               |
+| EndNote     | .enl                |
+| EndNote XML | .xml                |
+| ISI         | .wos                |
+| MEDLINE     | .medline            |
+| MODS        | .mods               |
+| RIS         | .ris                |
 
 ### Referências Inline
 
@@ -140,4 +140,4 @@ Um guia sobre como criar e modificar estilos CSL pode ser encontrado [aqui](http
 
 ### Citações para Saída PDF
 
-Por padrão, as citações são geradas pelo utilitário pandoc-citeproc, e funciona para todos os formatos de saída. Quando a saída é LaTeX/PDF, você também pode usar pacotes LaTeX (como natbib) para gerar citações; veja [documentos PDF](pandoc-pdf.md) para detalhes.
+Por padrão, as citações são geradas pelo próprio pandoc, e funciona para todos os formatos de saída. Quando a saída é LaTeX/PDF, você também pode usar pacotes LaTeX (como natbib) para gerar citações; veja [documentos PDF](pandoc-pdf.md) para detalhes.

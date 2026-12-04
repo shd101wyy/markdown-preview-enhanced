@@ -10,9 +10,9 @@ Você pode usar a `exportação de documento pandoc` clicando com o botão direi
 ## Analisador Pandoc
 
 Por padrão, **Markdown Preview Enhanced** usa [markdown-it](https://github.com/markdown-it/markdown-it) para analisar Markdown.  
-Você também pode configurá-lo para usar o analisador `pandoc` nas configurações do pacote.
+Você também pode configurá-lo para usar o analisador `pandoc` na configuração `markdownParser`. O analisador `pandoc` não está disponível no VS Code para a Web.
 
-![Screen Shot 2017-03-07 at 10.05.25 PM](https://i.imgur.com/NdCJBgR.png)
+![Screen Shot 2017-03-07 at 10:05.25 PM](https://i.imgur.com/NdCJBgR.png)
 
 Você também pode definir argumentos pandoc para arquivos individuais escrevendo front-matter:
 
@@ -22,7 +22,9 @@ pandoc_args: ["--toc", "--toc-depth=2"]
 ---
 ```
 
-Observe que `--filter=pandoc-citeproc` será automaticamente adicionado se houver `references` ou `bibliography` no seu front-matter.
+Os `pandoc_args` de uma nota são usados apenas quando a configuração `enableScriptExecution` está ativada, pois eles permitem que a nota escolha os programas que o pandoc executa. A configuração `pandocArguments` é sempre usada.
+
+Observe que `--citeproc` será automaticamente adicionado se houver `references` ou `bibliography` no seu front-matter.
 
 **Atenção**: Este recurso ainda é experimental. Sinta-se à vontade para publicar issues ou sugestões.  
 **Problemas & Limitações Conhecidos**:
@@ -64,7 +66,7 @@ export_on_save:
 
 ```
 
-Assim o pandoc será executado toda vez que você salvar seu arquivo Markdown.
+Assim o pandoc será executado toda vez que você salvar seu arquivo Markdown de origem. Isso depende da configuração `enableScriptExecution`: sem ela, um salvamento não inicia a exportação pandoc.
 
 ## Artigos
 
@@ -72,5 +74,6 @@ Assim o pandoc será executado toda vez que você salvar seu arquivo Markdown.
 
 ## Atenção
 
-`mermaid, wavedrom` não funcionarão com `exportação de documento pandoc`.  
-[code chunk](code-chunk.md) é parcialmente compatível com `exportação de documento pandoc`.
+Os diagramas que um script desenha na visualização — `mermaid`, `pele`, `wavedrom`, `Vega` e `Vega-lite` — são exportados como imagens PNG, assim como `PlantUML` e `GraphViz`. `d2`, `tikz` e os outros permanecem como blocos de código. Veja [Diagramas](diagrams.md).  
+[code chunk](code-chunk.md) é parcialmente compatível com a `exportação de documento pandoc`: os chunks não são executados de novo pela exportação, a última saída deles na visualização é escrita no arquivo.  
+Os marcadores `<!-- slide -->` de uma [apresentação](presentation.md) são deixados de fora.

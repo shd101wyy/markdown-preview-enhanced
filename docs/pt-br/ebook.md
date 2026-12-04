@@ -1,7 +1,7 @@
 # Geração de eBook
 
 Inspirado pelo _GitBook_  
-**Markdown Preview Enhanced** pode exportar conteúdo como ebook (ePub, Mobi, PDF).
+**Markdown Preview Enhanced** pode exportar conteúdo como ebook (ePub, Mobi, PDF, HTML).
 
 ![Screen Shot 2016-09-08 at 9.42.43 PM](https://ooo.0o0.ooo/2016/09/09/57d221c0a618a.png)
 
@@ -71,7 +71,7 @@ O título do link é usado como título do capítulo, e o destino do link é o c
 
 ---
 
-Para exportar o ebook, abra o `SUMMARY.md` com a visualização aberta. Depois clique com o botão direito na visualização, escolha `Export to Disk`, depois escolha a opção `EBOOK`. Você pode então exportar seu ebook.
+Para exportar o ebook, abra o `SUMMARY.md` com a visualização aberta. Depois clique com o botão direito na visualização, escolha `Export`, depois `eBook`, depois o formato. A exportação não está disponível no VS Code para a Web.
 
 ### Metadados
 
@@ -246,6 +246,8 @@ ebook:
 
 Você pode encontrar uma lista de argumentos no [manual do ebook-convert](https://manual.calibre-ebook.com/generated/en/ebook-convert.html).
 
+Os `args` são dados ao `ebook-convert` tal como estão escritos. Uma exportação que um salvamento inicia só os usa quando a configuração `enableScriptExecution` está ativada.
+
 ## Exportar ao salvar
 
 Adicione o front-matter como abaixo:
@@ -253,14 +255,11 @@ Adicione o front-matter como abaixo:
 ```yaml
 ---
 export_on_save:
-  ebook: true
-  // ou
-  ebook: "epub"
-  ebook: "pdf"
-  ebook: "mobi"
-  ebook: "html"
-  ebook: ["pdf", ...]
+  ebook: true # exporta um arquivo ePub ao salvar
+  # ebook: "pdf" # ou "epub", "mobi", "html"
+  # ebook: ["pdf", "html"] # exporta cada um deles
 ---
+
 ```
 
 Assim os ebooks serão gerados toda vez que você salvar seu arquivo Markdown.
@@ -268,7 +267,7 @@ Assim os ebooks serão gerados toda vez que você salvar seu arquivo Markdown.
 ## Problemas & Limitações Conhecidos
 
 - A geração de eBook ainda está em desenvolvimento.
-- Todos os gráficos SVG gerados por `mermaid`, `PlantUML`, etc., não funcionarão no ebook gerado. Apenas `viz` funciona.
+- Os diagramas que um script da página desenha — `mermaid`, `pele`, `wavedrom`, e `Vega` e `Vega-lite` com `interactive=true` — estão ausentes no ebook. `PlantUML`, `GraphViz` e os diagramas `Vega` e `Vega-lite` estáticos são desenhados. Veja [Diagramas](diagrams.md).
 - Apenas **KaTeX** pode ser usado para Composição Tipográfica Matemática.  
   E o arquivo ebook gerado não renderiza expressões matemáticas corretamente no **iBook**.
 - A geração de **PDF** e **Mobi** apresenta bugs.

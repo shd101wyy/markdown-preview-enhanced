@@ -292,37 +292,42 @@ Há cinco tipos de marcas Critic:
 > Disponível desde vscode-mpe 0.8.25 / crossnote 0.9.23. Links entre notas no estilo Obsidian.
 
 ```markdown
-[[Note]]                       <!-- link para Note (resolve para Note.md por padrão) -->
-[[Note|Texto exibido]]         <!-- link com texto de exibição personalizado -->
-[[Note#Heading]]               <!-- link para um título específico dentro de Note -->
-[[Note^block-id]]              <!-- link para um ^block-id específico dentro de Note -->
-[[Note#Heading^block-id]]      <!-- combinação título + referência de bloco -->
-[[#Heading]]                   <!-- link para um título na nota atual -->
-[[^block-id]]                  <!-- link para um bloco na nota atual -->
+[[Note]] <!-- link para Note (resolve para Note.md por padrão) -->
+[[Note|Texto exibido]] <!-- link com texto de exibição personalizado -->
+[[Note#Heading]] <!-- link para um título específico dentro de Note -->
+[[Note^block-id]] <!-- link para um ^block-id específico dentro de Note -->
+[[Note#Heading^block-id]] <!-- combinação título + referência de bloco -->
+[[#Heading]] <!-- link para um título na nota atual -->
+[[^block-id]] <!-- link para um bloco na nota atual -->
 ```
 
 Na pré-visualização, clique em qualquer wikilink para navegar. No editor, alt+clique (Ctrl+clique no macOS) para seguir o link. Passe o cursor sobre um wikilink para visualizar o conteúdo do destino (início do arquivo, seção do título, ou corpo do bloco — conforme o que o link aponta).
 
 Se você clicar em `[[NewNote]]` e `NewNote.md` ainda não existir, o arquivo é criado com um esqueleto `# NewNote` e aberto — mesmo comportamento do fluxo "clicar para criar" do Obsidian.
 
-Chaves de configuração (notebook config):
+Configurações:
 
+- `enableWikiLinkSyntax` (padrão `true`) — desativa a sintaxe `[[...]]`. Os embeds de arquivos continuam funcionando.
+- `wikiLinkResolution` (padrão `relative`) — onde um link que não nomeia pasta é procurado: ao lado da nota atual (`relative`), em qualquer lugar do workspace pelo caminho mais curto (`shortest`), ou a partir da raiz do workspace (`absolute`). Um link que começa com `/` sempre começa da raiz.
 - `wikiLinkTargetFileExtension` (padrão `.md`) — extensão adicionada quando o link não a possui. Defina como `.markdown` / `.mdx` / `.qmd` para notebooks que não usem `.md`.
 - `useGitHubStylePipedLink` (padrão `false`) — quando `true`, a ordem é `[[exibir|link]]` (estilo GitHub); quando `false`, `[[link|exibir]]` (estilo Obsidian / Wikipedia).
+- `wikiLinkTargetFileNameChangeCase` (padrão `none`) — altera a capitalização do nome do arquivo que um link nomeia, por exemplo para `kebabCase`.
+
+Todas estão descritas em [Configurações](settings.md).
 
 ### Incorporação de notas (`![[…]]`)
 
 O prefixo `!` incorpora o conteúdo do destino em linha:
 
 ```markdown
-![[Note]]                      <!-- incorpora a nota inteira -->
-![[Note#Heading]]              <!-- incorpora apenas a seção do título -->
-![[Note^block-id]]             <!-- incorpora apenas aquele bloco -->
-![[Note|Título a exibir]]      <!-- incorpora com um título personalizado -->
-![[image.png]]                 <!-- incorporação padrão de imagem (qualquer extensão de imagem) -->
+![[Note]] <!-- incorpora a nota inteira -->
+![[Note#Heading]] <!-- incorpora apenas a seção do título -->
+![[Note^block-id]] <!-- incorpora apenas aquele bloco -->
+![[Note|Título a exibir]] <!-- incorpora a nota; para uma imagem, o título é o texto alternativo dela -->
+![[image.png]] <!-- incorporação padrão de imagem (qualquer extensão de imagem) -->
 ```
 
-A recursão é limitada a 3 níveis — um ciclo de incorporação não vai inflar a pré-visualização.
+Um embed pode ser aninhado no máximo 3 níveis — uma nota que incorpora a si mesma para aí, e a visualização mostra um aviso. Um link `[[Note]]` e um embed `![[Note]]` também são [backlinks](backlinks-and-graph.md) de `Note`.
 
 ### Referências de bloco (`^block-id`)
 
@@ -360,4 +365,4 @@ Este pensamento está marcado com #important e #project/q1.
 - [Mastering Markdown](https://guides.github.com/features/mastering-markdown/)
 - [Daring Fireball: Markdown Basics](https://daringfireball.net/projects/markdown/basics)
 
-[➔ Matemática](math.md)
+[➔ Backlinks e Graph View](backlinks-and-graph.md)

@@ -95,21 +95,21 @@ geometry: margin=1in
 As variáveis de metadados disponíveis incluem:
 
 | Variável                       | Descrição                                                                               |
-| ------------------------------ | ----------------------------------------------------------------------------------------- |
-| papersize                      | tamanho do papel, ex: `letter`, `A4`                                                           |
-| lang                           | Código de idioma do documento                                                                    |
-| fontsize                       | Tamanho da fonte (ex: 10pt, 11pt, 12pt)                                                         |
-| documentclass                  | Classe de documento LaTeX (ex: article)                                                       |
-| classoption                    | Opção para documentclass (ex: oneside); pode ser repetida                                  |
-| geometry                       | Opções para a classe geometry (ex: margin=1in); pode ser repetida                             |
+| ------------------------------ | --------------------------------------------------------------------------------------- |
+| papersize                      | tamanho do papel, ex: `letter`, `A4`                                                    |
+| lang                           | Código de idioma do documento                                                           |
+| fontsize                       | Tamanho da fonte (ex: 10pt, 11pt, 12pt)                                                 |
+| documentclass                  | Classe de documento LaTeX (ex: article)                                                 |
+| classoption                    | Opção para documentclass (ex: oneside); pode ser repetida                               |
+| geometry                       | Opções para a classe geometry (ex: margin=1in); pode ser repetida                       |
 | linkcolor, urlcolor, citecolor | Cor para links internos, externos e de citação (red, green, magenta, cyan, blue, black) |
-| thanks                         | Especifica o conteúdo da nota de rodapé de agradecimentos após o título do documento.                      |
+| thanks                         | Especifica o conteúdo da nota de rodapé de agradecimentos após o título do documento.   |
 
 Mais variáveis disponíveis podem ser encontradas [aqui](https://pandoc.org/MANUAL.html#variables-for-latex).
 
 ### Pacotes LaTeX para Citações
 
-Por padrão, as citações são processadas pelo `pandoc-citeproc`, que funciona para todos os formatos de saída. Para saída PDF, às vezes é melhor usar pacotes LaTeX para processar citações, como `natbib` ou `biblatex`. Para usar um desses pacotes, basta definir a opção `citation_package` como `natbib` ou `biblatex`, por exemplo:
+Por padrão, as citações são processadas pelo próprio pandoc (`--citeproc`), que funciona para todos os formatos de saída. Para saída PDF, às vezes é melhor usar pacotes LaTeX para processar citações, como `natbib` ou `biblatex`. Para usar um desses pacotes, basta definir a opção `citation_package` como `natbib` ou `biblatex`, por exemplo:
 
 ```yaml
 ---

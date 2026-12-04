@@ -9,6 +9,7 @@
 - Escrevendo em Markdown
 
   - [Fundamentos do Markdown](pt-br/markdown-basics.md)
+  - [Backlinks e Graph View](pt-br/backlinks-and-graph.md)
   - [Matemática](pt-br/math.md)
   - [Diagramas](pt-br/diagrams.md)
   - [TOC](pt-br/toc.md)
@@ -32,14 +33,17 @@
     - [Personalizado](pt-br/pandoc-custom.md)
     - [Bibliografias e Citações](pt-br/pandoc-bibliographies-and-citations.md)
   - [Markdown (GFM)](pt-br/markdown.md)
+  - [Servidor crossnote e wiki](pt-br/serve-and-wiki.md)
 
 - Personalização & Extensão
 
+  - [Configurações](pt-br/settings.md)
   - [Configuração](pt-br/config.md)
   - [Personalizar CSS](pt-br/customize-css.md)
   - [Estender o Parser Markdown](pt-br/extend-parser.md)
   - [Auxiliar de Imagem](pt-br/image-helper.md)
-  - [Documentação do desenvolvedor](developer.md)
+  - [Tradução por IA](pt-br/ai-translation.md)
+  - [Documentação do desenvolvedor](pt-br/developer.md)
 
 - Créditos
 

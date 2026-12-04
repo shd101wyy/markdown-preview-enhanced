@@ -15,6 +15,8 @@ Publique [aqui](https://github.com/shd101wyy/vscode-markdown-preview-enhanced/is
 ## Funcionalidades
 
 - **Sincronização automática de rolagem**
+- **[Wikilinks, backlinks e graph view](backlinks-and-graph.md)**
+- **[Tradução por IA](ai-translation.md)** da visualização
 - **[Importar arquivos externos](file-imports.md)**
 - **[Code Chunk](code-chunk.md)**
 - **[Pandoc](pandoc.md)**
@@ -26,14 +28,15 @@ Publique [aqui](https://github.com/shd101wyy/vscode-markdown-preview-enhanced/is
 - Exportar **PDF**, **PNG** e **JPEG** via [Puppeteer](puppeteer.md)
 - Exportar **HTML** bonito (compatível com dispositivos móveis)
 - [Compilar para GitHub Flavored Markdown](markdown.md)
+- **[Servidor crossnote e wiki standalone](serve-and-wiki.md)**
 - [Personalizar CSS da Visualização](customize-css.md)
 - Geração de [TOC](toc.md)
-- [Fluxogramas / Diagramas de sequência e muitos outros tipos de gráficos](diagrams.md)
+- [Diagramas](diagrams.md): Mermaid, Pele, PlantUML, WaveDrom, GraphViz, Vega, D2, TikZ e mais
 - [Incorporar LaTeX, renderizar TikZ, Chemfig etc.](code-chunk.md?id=latex)
 - Lista de Tarefas _(GitHub Flavored)_
-- Auxiliar de Imagem
-- Notas de rodapé
-- Front Matter
+- [Auxiliar de Imagem](image-helper.md)
+- Funciona no VS Code e no **VS Code para a Web**
+- Notas de rodapé, [front matter](markdown-basics.md) e muitas [configurações](settings.md)
 - E muito mais...
 
 ## Apoie este projeto

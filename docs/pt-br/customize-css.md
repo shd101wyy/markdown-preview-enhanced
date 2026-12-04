@@ -101,3 +101,5 @@ Para alterar a família de fontes da visualização, você primeiro precisa baix
 ```
 
 > No entanto, recomenda-se usar fontes online como as do Google Fonts.
+
+[➔ Estender o Parser Markdown](extend-parser.md)

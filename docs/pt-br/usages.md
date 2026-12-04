@@ -1,114 +1,187 @@
 # Uso
 
+Abra a **Paleta de Comandos** (<kbd>ctrl-shift-p</kbd>, ou <kbd>cmd-shift-p</kbd> no macOS) e digite `Markdown Preview Enhanced` para listar os comandos da extensão. Em um VS Code que executa em outro idioma, os comandos têm nomes traduzidos e começam com `MPE:`.
+
+> Esta página é sobre a extensão do VS Code. O pacote Atom [não é mais mantido](installation.md).
+
+> A tecla <kbd>cmd</kbd> no _Windows_ e no _Linux_ é <kbd>ctrl</kbd>.
+
 ## Comandos
 
-Você pode pressionar <kbd>cmd-shift-p</kbd> no editor atom para abrir a <strong> Paleta de Comandos </strong>.
+### Abrir uma visualização
 
-> A tecla <kbd>cmd</kbd> no _Windows_ é <kbd>ctrl</kbd>.
+- **Markdown Preview Enhanced: Open Preview**  
+  <kbd>ctrl-shift-v</kbd>  
+  Abre a visualização no grupo de editores atual e a coloca em foco.
 
-_Fonte Markdown_
+- **Markdown Preview Enhanced: Open Preview to the Side**  
+  <kbd>ctrl-k v</kbd>  
+  Abre a visualização ao lado do editor e mantém o editor em foco.
 
-- <strong>Markdown Preview Enhanced: Toggle</strong>  
-  <kbd>ctrl-shift-m</kbd>  
-  Ativar/desativar a visualização do arquivo Markdown.
+- **Markdown Preview Enhanced: Open Locked Preview to the Side**  
+  <kbd>ctrl-k shift-l</kbd>  
+  O mesmo, e trava a visualização neste arquivo.
 
-- <strong>Markdown Preview Enhanced: Toggle Zen Mode </strong>  
-  Ativar/desativar o modo de escrita sem distrações.
+- **Markdown Preview Enhanced: Toggle Preview Lock**  
+  <kbd>ctrl-k ctrl-shift-l</kbd>  
+  Trava ou destrava a visualização. Uma visualização travada não o segue para outro arquivo; o título da sua aba contém `[Locked]`.
 
-- <strong>Markdown Preview Enhanced: Customize Css</strong>  
-  Personalizar o CSS da página de visualização.  
-  Aqui está um [tutorial](customize-css.md) rápido.
+- **Markdown Preview Enhanced: Open Preview in Side Panel**  
+  Mostra a visualização na Secondary Side Bar, onde ela permanece enquanto você alterna entre arquivos. A barra de título do painel tem botões para travá-la, atualizá-la, abrir o arquivo de origem e mover a visualização para uma aba de editor. A configuração `automaticallyShowPreviewInSidePanel` mostra a visualização de todo arquivo Markdown que você abrir lá.
 
-- <strong>Markdown Preview Enhanced: Create Toc </strong>  
-  Gerar TOC (é necessário ter a visualização ativa). [documentação aqui](toc.md).
+Qual visualização você obtém ao abrir um arquivo é decidido pela configuração `previewMode`:
 
-- <strong>Markdown Preview Enhanced: Toggle Scroll Sync </strong>  
-  Ativar/Desativar sincronização de rolagem para a visualização.
+- **Single Preview** (o padrão): uma aba de visualização é compartilhada por todos os editores. Ela mostra o arquivo do editor ativo, então abrir outro arquivo muda o que ela mostra — a menos que esteja travada.
+- **Multiple Previews**: cada arquivo tem uma aba de visualização própria.
+- **Previews Only**: um arquivo Markdown abre como uma visualização em vez de um editor de texto. Edite o arquivo na própria visualização: passe o mouse sobre o bloco que quer alterar e escolha o botão de edição, ou clique com o botão direito na visualização e escolha `Edit Markdown` → `Open In-preview Editor`.
 
-- <strong>Markdown Preview Enhanced: Sync Source </strong>  
+Reinicie o VS Code depois de alterar a configuração.
+
+### Trabalhar com notas
+
+- **Markdown Preview Enhanced: Open Graph View**  
+  Mostra as notas do workspace como um grafo. Veja [Backlinks e Graph View](backlinks-and-graph.md).
+
+- **Markdown Preview Enhanced: Copy Block Reference**  
+  Adiciona um `^block-id` ao parágrafo no cursor, se ele não tiver um, e copia um link para ele. Veja [Referências de bloco](markdown-basics.md?id=referências-de-bloco-block-id). O comando é listado apenas enquanto `enableWikiLinkSyntax` está ativado.
+
+- **Markdown Preview Enhanced: Copy Current Source Path**  
+  **Markdown Preview Enhanced: Copy Current Source Relative Path**  
+  Copiam o caminho do arquivo mostrado na visualização.
+
+- **Markdown Preview Enhanced: Open Current Source in Editor**  
+  **Markdown Preview Enhanced: Open Current Source in Editor and Close Preview**  
+  Abrem o arquivo mostrado na visualização em um editor de texto.
+
+- **Markdown Preview Enhanced: Sync Preview**  
   <kbd>ctrl-shift-s</kbd>  
-  Rolar a visualização para corresponder à posição do cursor na fonte Markdown.
+  Rola a visualização para a linha do cursor no editor.
 
-- <strong>Markdown Preview Enhanced: Toggle Live Update </strong>  
-   Ativar/Desativar atualização ao vivo para a visualização.  
-   Se desativado, a visualização só será renderizada quando o arquivo for salvo.
+### Inserir no editor
 
-- <strong>Markdown Preview Enhanced: Toggle Break On Single Newline </strong>  
-  Ativar/Desativar quebra de linha em nova linha única.
+- **Markdown Preview Enhanced: Create TOC**  
+  Insere um TOC que é atualizado quando o arquivo é salvo. [documentação aqui](toc.md).
 
-- <strong>Markdown Preview Enhanced: Insert New Slide </strong>  
-  Inserir um novo slide e entrar no [modo de apresentação](presentation.md)
+- **Markdown Preview Enhanced: Insert New Slide**  
+  Insere `<!-- slide -->` e começa o [modo de apresentação](presentation.md).
 
-- <strong>Markdown Preview Enhanced: Insert Table </strong>  
-  Inserir uma tabela Markdown.
+- **Markdown Preview Enhanced: Insert Table**  
+  Insere uma tabela Markdown.
 
-- <strong>Markdown Preview Enhanced: Insert Page Break </strong>  
-  Inserir uma quebra de página.
+- **Markdown Preview Enhanced: Insert Page Break**  
+  Insere `<!-- pagebreak -->`.
 
-- <strong> Markdown Preview Enhanced: Open Mermaid Config</strong>  
-  Editar configuração de inicialização do `mermaid`.
+### Personalizar
 
-- <strong> Markdown Preview Enhanced: Open Mathjax Config </strong>  
-   Editar configuração de inicialização do `MathJax`.
+Cada um destes comandos abre um arquivo; cada um existe em uma versão global e em uma versão de workspace. Veja [Configuração](config.md).
 
-- <strong>Markdown Preview Enhanced: Image Helper</strong>  
-  Para mais informações, consulte [este documento](image-helper.md).  
-   O Auxiliar de Imagem suporta inserção rápida de URL de imagem, colagem de imagem e upload de imagem usando [imgur](https://imgur.com/) e [sm.ms](https://sm.ms/).  
+- **Markdown Preview Enhanced: Customize CSS (Global)**, **(Workspace)**  
+  O estilo da visualização. Aqui está um [tutorial](customize-css.md) rápido.
+
+- **Markdown Preview Enhanced: Open Config Script (Global)**, **(Workspace)**  
+  O script `config.js`.
+
+- **Markdown Preview Enhanced: Extend Parser (Global)**, **(Workspace)**  
+  O script `parser.js`. [documentação aqui](extend-parser.md).
+
+- **Markdown Preview Enhanced: Customize Preview Html Head (Global)**, **(Workspace)**  
+  O arquivo `head.html`.
+
+### Imagens
+
+- **Markdown Preview Enhanced: Image Helper**  
+  Insere o link de uma imagem, copia um arquivo de imagem para o workspace ou faz upload de uma. [documentação aqui](image-helper.md).
   ![screen shot 2017-06-06 at 3 42 31 pm](https://user-images.githubusercontent.com/1908863/26850896-c43be8e2-4ace-11e7-802d-6a7b51bf3130.png)
 
-- <strong>Markdown Preview Enhanced: Show Uploaded Images</strong>  
-  Abrir o arquivo `image_history.md` que armazena as informações das imagens enviadas.  
-  Você pode modificar livremente o arquivo `image_history.md`.
+- **Markdown Preview Enhanced: Show Uploaded Images**  
+  Abre o arquivo `image_history.md` da [pasta de configuração global](config.md).
 
-- <strong>Markdown Preview Enhanced: Run Code Chunk </strong>  
+### Executar código
+
+- **Markdown Preview Enhanced: Run Code Chunk**  
   <kbd>shift-enter</kbd>  
-  Executar um único [Code Chunk](code-chunk.md).
+  Executa o [Code Chunk](code-chunk.md) em que o cursor está.
 
-- <strong>Markdown Preview Enhanced: Run All Code Chunks </strong>  
+- **Markdown Preview Enhanced: Run All Code Chunks**  
   <kbd>ctrl-shift-enter</kbd>  
-  Executar todos os [Code Chunks](code-chunk.md).
+  Executa todos os [Code Chunks](code-chunk.md).
 
-- <strong>Markdown Preview Enhanced: Extend Parser</strong>  
-  [Estender o Parser Markdown](extend-parser.md).
+Os code chunks só são executados quando a configuração `enableScriptExecution` está ativada.
 
----
+### Alternar uma configuração
 
-_Visualização_
+- **Markdown Preview Enhanced: Toggle Scroll Sync**  
+  Ativa ou desativa a sincronização automática de rolagem.
+
+- **Markdown Preview Enhanced: Toggle Live Update**  
+  Ativa ou desativa a atualização ao vivo. Enquanto estiver desativada, a visualização só é renderizada quando o arquivo é salvo.
+
+- **Markdown Preview Enhanced: Toggle Break On Single New Line**  
+  Ativa ou desativa a quebra de linha em uma única nova linha.
+
+### Traduzir
+
+- **Markdown Preview Enhanced: Set AI Translation API Key**
+- **Markdown Preview Enhanced: Translate Current Preview**
+- **Markdown Preview Enhanced: Show Original Translation**  
+  Traduz a visualização para o chinês com um provedor de IA à sua escolha. [documentação aqui](ai-translation.md).
+
+### Servir e exportar uma wiki
+
+- **Markdown Preview Enhanced: Start Crossnote Server**, **Stop Crossnote Server**  
+  Navegue pelas notas do workspace em um navegador.
+
+- **Markdown Preview Enhanced: Build standalone Wiki (HTML)**  
+  Empacota as notas do workspace em um único arquivo HTML. [documentação aqui](serve-and-wiki.md).
+
+## Na visualização
 
 **Clique com o botão direito** na visualização para abrir o menu de contexto:
 
-![screen shot 2017-07-14 at 12 30 54 am](https://user-images.githubusercontent.com/1908863/28199502-b9ba39c6-682b-11e7-8bb9-89661100389e.png)
+![context menu](https://user-images.githubusercontent.com/1908863/28199502-b9ba39c6-682b-11e7-8bb9-89661100389e.png)
 
-- <kbd>cmd-=</kbd> ou <kbd>cmd-shift-=</kbd>.  
-  Ampliar a visualização.
+- `Copy` (quando há texto selecionado), `Open Graph View`, `Open in Browser`, `Translate` / `Show Original`.
+- `Export`: `HTML`, `Chrome (Puppeteer)`, `PDF (Prince)`, `eBook`, `Pandoc`, `Save as Markdown` e `Wiki`. Veja [Exportação de documentos](html.md).
+- `Edit Markdown`: abre o arquivo no editor, ou no editor dentro da visualização.
+- `Zen Mode`: oculta os botões dos blocos, o editor dentro da visualização e o tempo de leitura.
+- `Image Helper`, `Sync Source`, `Zoom`.
+- `Preview Theme`, `Code Block Theme`, `Reveal.js Theme`: alteram a configuração de mesmo nome, nas configurações do usuário.
 
-- <kbd>cmd--</kbd> ou <kbd>cmd-shift-\_</kbd>.  
-  Reduzir a visualização.
+Ao redor da visualização:
 
-- <kbd>cmd-0</kbd>  
-  Redefinir o zoom.
+- Os botões no canto superior direito, exibidos enquanto o mouse está sobre a visualização, rolam de volta ao topo, atualizam a visualização (seus caches são limpos e o arquivo é renderizado novamente) e alternam o TOC lateral.
+- A barra na parte inferior mostra o tempo de leitura e tem botões para o graph view, os [backlinks](backlinks-and-graph.md), o zoom e o menu.
+- <kbd>esc</kbd> alterna o TOC lateral da visualização. Em uma apresentação, alterna a visão geral.
+- <kbd>ctrl-shift-s</kbd> com a visualização em foco rola o editor para o texto que você está lendo — o item `Sync Source` do menu.
+- Segure <kbd>ctrl</kbd> (ou <kbd>cmd</kbd>) e gire a roda do mouse para dar zoom na visualização. O zoom vai de 20% a 500%; o menu e a barra inferior também têm botões para isso. A configuração `mouseWheelZoom` desativa a roda.
+- Clique em uma imagem para mostrá-la sobre a janela inteira. <kbd>esc</kbd> ou um clique no fundo a fecha.
+- Passe o mouse sobre um bloco para copiar seu Markdown, editá-lo na visualização ou copiá-lo para a área de transferência como imagem.
 
-- <kbd>cmd-shift-s</kbd>  
-  Rolar o editor Markdown para corresponder à posição da visualização.
-
-- <kbd>esc</kbd>  
-  Alternar TOC lateral.
+A sincronização de rolagem vem ativada por padrão: a visualização segue o cursor no editor, e rolar a visualização rola o editor. As configurações `scrollSync`, `clickPreviewToRevealSource` e `highlightEditorSelectionInPreview` decidem o que é sincronizado.
 
 ## Atalhos de Teclado
 
-| Atalho                                      | Funcionalidade             |
-| ------------------------------------------- | -------------------------- |
-| <kbd>ctrl-shift-m</kbd>                     | Alternar visualização      |
-| <kbd>cmd-k v</kbd>                          | Abrir Visualização `Somente VSCode` |
-| <kbd>ctrl-shift-s</kbd>                     | Sincronizar visualização / Sincronizar fonte |
-| <kbd>shift-enter</kbd>                      | Executar Code Chunk        |
-| <kbd>ctrl-shift-enter</kbd>                 | Executar todos os Code Chunks |
-| <kbd>cmd-=</kbd> ou <kbd>cmd-shift-=</kbd>  | Ampliar visualização       |
-| <kbd>cmd--</kbd> ou <kbd>cmd-shift-\_</kbd> | Reduzir visualização       |
-| <kbd>cmd-0</kbd>                            | Redefinir zoom da visualização |
-| <kbd>esc</kbd>                              | Alternar TOC lateral       |
+| Atalho                                | Funcionalidade                                                             |
+| ------------------------------------- | -------------------------------------------------------------------------- |
+| <kbd>ctrl-shift-v</kbd>               | Abrir visualização                                                         |
+| <kbd>ctrl-k v</kbd>                   | Abrir visualização ao lado                                                 |
+| <kbd>ctrl-k shift-l</kbd>             | Abrir visualização travada ao lado                                         |
+| <kbd>ctrl-k ctrl-shift-l</kbd>        | Alternar trava da visualização                                             |
+| <kbd>ctrl-shift-s</kbd>               | Sincronizar visualização (no editor) / sincronizar fonte (na visualização) |
+| <kbd>shift-enter</kbd>                | Executar code chunk                                                        |
+| <kbd>ctrl-shift-enter</kbd>           | Executar todos os code chunks                                              |
+| <kbd>esc</kbd> (na visualização)      | Alternar TOC lateral                                                       |
+| <kbd>ctrl</kbd>/<kbd>cmd</kbd> + roda | Dar zoom na visualização                                                   |
 
 ## Configurações do Pacote
+
+### VS Code
+
+Execute `Preferences: Open Settings` e pesquise `@ext:shd101wyy.markdown-preview-enhanced` para ver todas as configurações da extensão. No `settings.json`, as configurações começam com `markdown-preview-enhanced.`.
+
+![package settings](https://user-images.githubusercontent.com/1908863/28199551-2719acb8-682c-11e7-8163-e064ad8fe41c.png)
+
+Todas as configurações estão descritas em [Configurações](settings.md).
 
 ### Atom
 
@@ -121,8 +194,4 @@ Clique no botão `Settings`:
 
 ![screen shot 2017-07-14 at 12 35 13 am](https://user-images.githubusercontent.com/1908863/28199574-50595dbc-682c-11e7-9d94-264e46387da8.png)
 
-### VS Code
-
-Execute o comando `Preferences: Open User Settings`, depois pesquise `markdown-preview-enhanced`.
-
-![screen shot 2017-07-14 at 12 34 04 am](https://user-images.githubusercontent.com/1908863/28199551-2719acb8-682c-11e7-8163-e064ad8fe41c.png)
+[➔ Fundamentos do Markdown](markdown-basics.md)
