@@ -80,7 +80,7 @@ output:
 
 ## LaTeX オプション
 
-PDF ドキュメントの作成に使用される LaTeX テンプレートのパラメータの内いくつかは、トップレベル YAML メタデータを使用して設定できます(これらの設定は、`output` セクションの下に設定せず、`title`、`author`などとともにトップレベルに設定することに注意してください) 。例えば：
+PDF ドキュメントの作成に使用される LaTeX テンプレートのパラメータの内いくつかは、トップレベル YAML メタデータを使用して設定できます(これらの設定は、`output` セクションの下に設定せず、title、author などとともにトップレベルに設定することに注意してください) 。例えば：
 
 ```yaml
 ---
@@ -109,7 +109,7 @@ geometry: margin=1in
 
 ### 引用の LaTeX パッケージ
 
-既定では、引用はすべての出力形式で機能する `pandoc-citeproc` によって処理されます。PDF 出力の場合、`natbib` や `biblatex` などの引用を処理するには LaTeX パッケージを使用する方がよい場合があります。引用に特定の LaTex パッケージを使用するには、オプション `citation_package` を`natbib` または `biblatex` に設定します。たとえば、
+既定では、引用は pandoc 自身（`--citeproc`）によって処理され、すべての出力形式で機能します。PDF 出力の場合、`natbib` や `biblatex` などの引用を処理するには LaTeX パッケージを使用する方がよい場合があります。引用に特定の LaTex パッケージを使用するには、オプション `citation_package` を`natbib` または `biblatex` に設定します。たとえば、
 
 ```yaml
 ---
@@ -124,7 +124,7 @@ output:
 
 ### LaTeX エンジン
 
-既定では、PDF ドキュメントは `pdflatex` を使用してレンダリングされます。`latex_engine` オプションを使用して使用する LaTex エンジンを指定できます。利用可能なエンジンは、`pdflatex`、`xelatex`、および `lualatex`です。例えば：
+既定では、PDF ドキュメントは `pdflatex` を使用してレンダリングされます。`latex_engine` オプションを使用して使用する LaTex エンジンを指定できます。利用可能なエンジンは、pdflatex、xelatex、および lualatex です。例えば：
 
 ```yaml
 ---

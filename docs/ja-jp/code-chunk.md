@@ -17,12 +17,14 @@
     console.log(date.toString())
     ```
 
-> ⚠️ **スクリプトの実行は既定で無効になっており、Atom package、または VSCode の拡張機能から明示的に有効にする必要があります。**
+> ⚠️ **スクリプトの実行は既定で無効になっており、VS Code 拡張機能の設定で明示的に有効にする必要があります。**
 >
 > セキュリティを危険にさらす可能性があるので、注意してこの機能を使用してください。
 > スクリプトの実行が有効になっている間に、誰かが悪意のあるコードでマークダウンを開かせた場合、マシンがハッキングされる可能性があります。
 >
 > 設定名: `enableScriptExecution`
+>
+> 設定が無効の間、コード チャンクの `run` ボタンは何もせず、チャンクは出力を表示しません。
 
 ## コマンドとキーボードショットカット
 
@@ -98,6 +100,9 @@ args が引数としてコマンドに渡されます。
     print('you can see this output message, but not this code')
     ```
 
+**output_first**
+`output_first` が `true` に設定されている場合、出力はコード チャンクの前に表示されます。既定値: `false`
+
 **continue**
 `continue=true`に設定されているコード チャンクは前のコード チャンクの続きとして実行されます。
 `continue=id`が設定されている場合、このコード チャンクは同じ id が設定されているコード チャンクの続きとして実行されます。
@@ -118,7 +123,7 @@ args が引数としてコマンドに渡されます。
 **class**
 `class="class1 class2"`が設定されている場合、`class1 class2` がコード チャンクに設定されます。
 
-- `line-numbers` クラスが設定されているコード チャンクには行番号が表示されます。
+- `line-numbers` と `numberLines` のクラスが設定されているコード チャンクには行番号が表示されます。
 
 **element**
 エレメントを追加したい場合は下記の **Plotly** の例を参照してください。
@@ -137,7 +142,7 @@ markdown ファイルにコード チャンクの出力結果を直接挿入し�
 - **input_file**
   `input_file` は markdown ファイルと同じディレクトリに自動的に生成され、`input_file` にコピーされたコードの実行が完了すると自動的に削除されます。
   既定では、プログラムの引数の一番最後に追加されます。
-  しかし、 `input_file` マクロにより引数内で `input_file` の場所を設定することもできます。
+  ただし、`args` オプションの中で `$input_file` マクロを使えば、`input_file` の場所を設定することもできます。
   例:
 
       ```program {cmd=true args=["-i", "$input_file", "-o", "./output.png"]}
@@ -160,7 +165,7 @@ markdown ファイルにコード チャンクの出力結果を直接挿入し�
 ## LaTeX
 
 Markdown Preview Enhanced は `LaTeX` のコンパイルもサポートします。
-この機能を利用する前に、[pdf2svg](extra.md?id=install-svg2pdf) と [LaTeX engine](extra.md?id=install-latex-distribution) をインストールする必要があります。
+この機能を利用する前に、[pdf2svg](ja-jp/extra.md?id=pdf2svg-のインストール) と [LaTeX engine](ja-jp/extra.md?id=latex-ディストリビューションのインストール) をインストールする必要があります。
 LaTex コード チャンクは以下のように書くことができます:
 
     ```latex {cmd=true}
@@ -197,8 +202,7 @@ Markdown Preview Enhanced で [Plotly](https://plot.ly/) を容易に描画で�
 例:
 ![screen shot 2017-10-20 at 10 41 25 am](https://user-images.githubusercontent.com/1908863/31829580-526a0c06-b583-11e7-82f2-09ea7a0b9672.png)
 
-- 最初の行の `@import "https://cdn.plot.ly/plotly-latest.min.js"` は [file import](ja-jp/file-imports.md) 関数を `plotly-latest.min.js` ファイルを import するために使用しています。
-  しかし、パフォーマンスの点からローカルディスクに js ファイルをダウンロードすることを推奨します。。
+- 最初の行の `@import "plotly.min.js"` は、[file import](ja-jp/file-imports.md) 機能を使って JavaScript ファイルを import しています。そのために、[plotly.js](https://github.com/plotly/plotly.js) からファイルをダウンロードしてワークスペースに置いてください。JavaScript ファイルの import には設定 `enableScriptExecution` と `enablePreviewScripts` が必要です。Web 上のスクリプトは読み込まれません。
 - あとは `javascript` コード チャンクを書くだけです。
 
 ## ERD のデモ

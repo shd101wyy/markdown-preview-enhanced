@@ -49,7 +49,7 @@ output:
 
 _注意:_ この目次は、**Markdown Preview Enhanced** によって生成される `<!-- toc -->` とは異なります。
 
-### Pandoc の引数
+## Pandoc の引数
 
 上記の YAML オプションにない pandoc の機能は、カスタム引数 `pandoc_args` を渡すことで使用できます。例えば：
 

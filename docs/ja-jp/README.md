@@ -15,6 +15,8 @@
 ## 特徴
 
 - **自動スクロール同期**
+- **[Wikilink、バックリンク、グラフビュー](ja-jp/backlinks-and-graph.md)**
+- プレビューの **[AI 翻訳](ja-jp/ai-translation.md)**
 - **[外部 File の Import](ja-jp/file-imports.md)**
 - **[コード チャンク](ja-jp/code-chunk.md)**
 - **[Pandoc](ja-jp/pandoc.md)**
@@ -26,19 +28,20 @@
 - [Puppeteer](ja-jp/puppeteer.md) による**PDF**、**PNG**、および**JPEG**の出力
 - 美しい**HTML**を出力（モバイルデバイス対応）
 - [GitHub Flavored Markdown へのコンパイル](ja-jp/markdown.md)
+- **[Crossnote サーバーとスタンドアロン Wiki](ja-jp/serve-and-wiki.md)**
 - [Preview CSS のカスタマイズ](ja-jp/customize-css.md)
 - [目次](ja-jp/toc.md) 生成
-- [フローチャート/シーケンス図およびその他多くの種類のグラフ](ja-jp/diagrams.md)
+- [ダイアグラム](ja-jp/diagrams.md)：Mermaid、Pele、PlantUML、WaveDrom、GraphViz、Vega、D2、TikZ など
 - [LaTeX の埋め込み、TikZ、Chemfig などのレンダリング](ja-jp/code-chunk.md?id=latex)
 - タスクリスト _(GitHub 形式)_
-- Image Helper
-- 脚注
-- フロントマター
+- [Image Helper](ja-jp/image-helper.md)
+- VS Code と **VS Code for the Web** で動作します
+- 脚注、[フロントマター](ja-jp/markdown-basics.md)、そして多くの[設定](ja-jp/settings.md)
 - などなど...
 
 ## このプロジェクトをサポートする
 
-Markdown Preview Enhanced は、[University of Illinois/NCSA Open Source License](LICENSE.md) の下でリリースされたオープンソースプロジェクトです。素晴らしい [backers](backers.md) のサポートにより、継続的な開発が可能になりました。 [GitHub Sponsors](https://github.com/sponsors/shd101wyy)、[PayPal](paypal.md)、または[微信支付 Wechat Pay](wechat.md)で私たちをサポートして頂くことで、このプロジェクトをより良いものにすることができます。ご協力に感謝致します。
+Markdown Preview Enhanced は、[University of Illinois/NCSA Open Source License](LICENSE.md) の下でリリースされたオープンソースプロジェクトです。素晴らしい [backers](backers.md) のサポートにより、継続的な開発が可能になりました。 [GitHub Sponsors](https://github.com/sponsors/shd101wyy)、[PayPal](https://shd101wyy.github.io/markdown-preview-enhanced/#/paypal)、または[微信支付 Wechat Pay](https://shd101wyy.github.io/markdown-preview-enhanced/#/wechat)で私たちをサポートして頂くことで、このプロジェクトをより良いものにすることができます。ご協力に感謝致します。
 
 ## Crossnote-このプロジェクトの中心
 

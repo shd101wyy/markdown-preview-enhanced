@@ -10,7 +10,7 @@
 
 で OK です。単純ですね :)
 
-`<!-- @import "your_file" -->` でも有効です。
+`<!-- @import "your_file" -->` でも有効です。1 行で書く必要があります。
 
 または
 
@@ -33,13 +33,13 @@
 
 ## 利用可能な File
 
-- `.jpeg(.jpg), .gif, .png, .apng, .svg, .bmp` ファイルは markdown の画像として扱われます。
+- `.jpeg(.jpg), .gif, .png, .apng, .svg, .bmp, .webp, .avif` ファイルは markdown の画像として扱われます。
 - `.csv` ファイルは markdown の Table に変換されます。
-- `.mermaid` ファイルは mermaid としてレンダリングされます。
+- `.mermaid` および `.pele` ファイルは mermaid と [pele](ja-jp/diagrams.md?id=pele) によってレンダリングされます。
 - `.dot` ファイルは viz.js (graphviz) によってレンダリングされます。
 - `.plantuml(.puml)` ファイルは PlantUML によってレンダリングされます。
 - `.html` ファイルは直接埋め込まれます。
-- `.js` ファイルは `<script src="your_js"></script>` として include されます。
+- `.js` ファイルは `<script src="your_js"></script>` として include されます。これには設定 `enableScriptExecution` が必要で、プレビューではさらに設定 `enablePreviewScripts` が必要です。
 - `.less` および `.css` ファイルはスタイルとして include されます。ローカルの `less` ファイルのみが現在サポートされています。`.css` ファイルは `<link rel="stylesheet" href="your_css">` として include されます。
 - `.pdf` ファイルは `pdf2svg` によって `svg` ファイルに変換されてから include されます。
 - `markdown` ファイルは直接パースされ、埋め込まれます。
@@ -101,6 +101,17 @@ Markdown Preview Enhanced は、ローカルとオンラインの両方の PDF �
 @import "test.md" {line_begin=2 line_end=10}
 @import "test.md" {line_end=-4}
 ```
+
+## Markdown ファイルの一部を Import
+
+Markdown ファイルの見出しやブロックは、それ単体で Import できます：
+
+```markdown
+@import "test.md#Heading"
+@import "test.md#^block-id"
+```
+
+見出しは、それに属するすべての内容と一緒に、同じかより高いレベルの次の見出しの直前まで Import されます。ブロックとは `^block-id` を持つ段落のことです。[ブロック参照](ja-jp/markdown-basics.md?id=ブロック参照（block-id）) を参照してください。
 
 ## ファイルをコード チャンクとして Import
 

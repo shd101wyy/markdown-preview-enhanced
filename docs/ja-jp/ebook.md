@@ -1,7 +1,7 @@
 # eBook の作成
 
 _GitBook_ に触発されました。  
-**Markdown Preview Enhanced** はコンテンツを ebook(ePub, Mobi, PDF) として出力できます。
+**Markdown Preview Enhanced** はコンテンツを ebook(ePub, Mobi, PDF, HTML) として出力できます。
 
 ![Screen Shot 2016-09-08 at 9.42.43 PM](https://ooo.0o0.ooo/2016/09/09/57d221c0a618a.png)
 
@@ -71,7 +71,7 @@ markdown ファイルの最後のリストは目次と見なされます。
 
 ---
 
-ebook をエクスポートするには、プレビューを開いた状態で `SUMMARY.md` を開きます。次に、プレビューを右クリックし、`Export to Disk` を選択して、`EBOOK` オプションを選択します。ebook がエクスポートされます。
+ebook をエクスポートするには、プレビューを開いた状態で `SUMMARY.md` を開きます。次に、プレビューを右クリックして `Export` を選び、`eBook`、次に形式を選択します。このエクスポートは、VS Code for the Web では利用できません。
 
 ### メタデータ
 
@@ -207,9 +207,9 @@ ebook:
 - **default-font-size** `[number]`  
   既定のフォントサイズ
 - **footer-template**  
-  各ページにフッターを生成するために使用される HTML テンプレート。文字列 `_PAGENUM_`, `_TITLE _`, `_AUTHOR_`, `_SECTION_` は、現在の値に置き換えられます。
+  各ページにフッターを生成するために使用される HTML テンプレート。文字列 `_PAGENUM_`, `_TITLE_`, `_AUTHOR_`, `_SECTION_` は、現在の値に置き換えられます。
 - **header-template**  
-  各ページでヘッダーを生成するために使用される HTML テンプレート。文字列 `_PAGENUM_`, `_TITLE _`, `_AUTHOR_`, `_SECTION_` は、現在の値に置き換えられます。
+  各ページでヘッダーを生成するために使用される HTML テンプレート。文字列 `_PAGENUM_`, `_TITLE_`, `_AUTHOR_`, `_SECTION_` は、現在の値に置き換えられます。
 - **page-numbers** `[true/false]`  
   `既定値: false`  
   生成された PDF ファイルの全ページの下部にページ番号を追加します。フッターテンプレートを指定すると、このオプションよりも優先されます。
@@ -246,6 +246,8 @@ ebook:
 
 引数の一覧は [ebook-convert manual](https://manual.calibre-ebook.com/generated/en/ebook-convert.html) にあります。
 
+`args` は書かれたとおりに `ebook-convert` に渡されます。保存で始まるエクスポートは、設定 `enableScriptExecution` が有効なときにだけこれらを使います。
+
 ## 保存時に出力する
 
 以下のように front-matter を追加します。
@@ -253,14 +255,11 @@ ebook:
 ```yaml
 ---
 export_on_save:
-  ebook: true
-  // or
-  ebook: "epub"
-  ebook: "pdf"
-  ebook: "mobi"
-  ebook: "html"
-  ebook: ["pdf", ...]
+  ebook: true # 保存時に ePub ファイルを出力します
+  # ebook: "pdf" # または "epub"、"mobi"、"html"
+  # ebook: ["pdf", "html"] # それぞれを出力します
 ---
+
 ```
 
 このように設定すると、markdown ファイルを保存するたびに ebook が生成されます。
@@ -268,7 +267,7 @@ export_on_save:
 ## 既知の問題と制限
 
 - ebook の出力はまだ開発中です。
-- `mermaid`, `PlantUML` などによって生成されるすべての SVG グラフは、出力された ebook では機能しません。 `viz` のみが機能します。
+- ページのスクリプトが描画するダイアグラム（`mermaid`、`pele`、`wavedrom`、`interactive=true` の `Vega` と `Vega-lite`）は ebook にはありません。`PlantUML`、`GraphViz`、静的な `Vega`、`Vega-lite` のダイアグラムは描画されます。[ダイアグラム](ja-jp/diagrams.md) を参照してください。
 - **KaTeX** のみが数式の記述に使用できます。
   また、生成された ebook ファイルは、**iBook** で数式が正しくレンダリングされません。
 - **PDF** および **Mobi** の出力にはバグがあります。

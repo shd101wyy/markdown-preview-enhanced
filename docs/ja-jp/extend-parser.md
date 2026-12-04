@@ -1,6 +1,8 @@
 # Markdown Parser の拡張
 
-`Markdown Preview Enhanced: Extend Parser (Global)` または `Markdown Preview Enhanced: Extend Parser (Workspace)` コマンドを実行してから、`parser.js` ファイルを編集してください。
+`Markdown Preview Enhanced: Extend Parser (Global)` または `Markdown Preview Enhanced: Extend Parser (Workspace)` コマンドを実行してから、`parser.js` ファイルを編集してください。この 2 つのファイルについては[設定](ja-jp/config.md) で説明しています。
+
+> `onDidParseMarkdown` が返すものは、プレビューの他のすべてと同じようにサニタイズされます。スクリプトとイベントハンドラーは取り除かれます。
 
 ```javascript
 ({
@@ -40,3 +42,5 @@ ${content}
 ```
 
 ![screen shot 2017-07-22 at 6 25 01 pm](https://user-images.githubusercontent.com/1908863/28495177-1a307b18-6f0b-11e7-9bfc-23213d7b2e35.png)
+
+[➔ Image Helper](ja-jp/image-helper.md)
