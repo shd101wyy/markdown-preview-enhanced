@@ -84,7 +84,7 @@ class: "my-class1 my-class2"
 }
 
 .markdown-preview.markdown-preview {
-  font-family: "your-font-family" sans-serif;
+  font-family: "your-font-family", sans-serif;
 
   h1,
   h2,
@@ -94,9 +94,11 @@ class: "my-class1 my-class2"
   h6,
   pre,
   code {
-    font-family: "your-font-family" sans-serif;
+    font-family: "your-font-family", sans-serif;
   }
 }
 ```
 
 > google 폰트와 같은 온라인 폰트 사용을 권장한다.
+
+[➔ Markdown Parser 확장](ko-kr/extend-parser.md)

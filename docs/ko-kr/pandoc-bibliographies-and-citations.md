@@ -10,7 +10,7 @@
 
 ```yaml
 ---
-title: "샘플_문서"
+title: "Sample Document"
 output: pdf_document
 bibliography: bibliography.bib
 ---
@@ -89,7 +89,7 @@ last paragraph...
 
 ### 인용 구문
 
-인용문은 대괄호안에 들어가며 세미클론으로 구분한다. 각 인용문은 반드시 `'@' + 데이터베이스의 인용 식별자`로 구성된 키가 있어야 하며 선택적으로 접두사, 로케이터 및 접미사를 사용할 수 있다.
+인용문은 대괄호안에 들어가며 세미클론으로 구분한다. 각 인용문은 반드시 '@' + 데이터베이스의 인용 식별자로 구성된 키가 있어야 하며 선택적으로 접두사, 로케이터 및 접미사를 사용할 수 있다.
 예시:
 
 ```
@@ -135,7 +135,7 @@ nocite: |
 
 ```yaml
 ---
-title: "샘플 문서"
+title: "Sample Document"
 output: pdf_document
 bibliography: bibliography.bib
 csl: biomed-central.csl
@@ -147,4 +147,4 @@ CSL 스타일 생성 및 수정에 대한 기본 사항은 [여기](https://cita
 
 ### PDF 출력에 대한 인용문
 
-기본적으로 인용문은 유틸리티 pandoc-citeproc에 의해 생성되며 모든 출력 형식에 대해 작동한다. 출력이 LaTeX/PDF인 경우, LaTeX 패키지(예: natbib)를 사용하여 인용문을 생성할 수 있다. 자세한 내용은 [PDF documents](ko-kr/pandoc-pdf.md) 를 참조.
+기본적으로 인용문은 pandoc 자체에 의해 생성되며 모든 출력 형식에 대해 작동한다. 출력이 LaTeX/PDF인 경우, LaTeX 패키지(예: natbib)를 사용하여 인용문을 생성할 수 있다. 자세한 내용은 [PDF documents](ko-kr/pandoc-pdf.md) 를 참조.

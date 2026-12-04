@@ -15,6 +15,8 @@
 ## 기능
 
 - **자동 스크롤 동기화**
+- **[위키링크, 백링크와 그래프 뷰](ko-kr/backlinks-and-graph.md)**
+- 미리보기의 **[AI 번역](ko-kr/ai-translation.md)**
 - **[외부파일 가져오기](ko-kr/file-imports.md)**
 - **[Code Chunk](ko-kr/code-chunk.md)**
 - **[Pandoc](ko-kr/pandoc.md)**
@@ -26,14 +28,15 @@
 - [Puppeteer](ko-kr/puppeteer.md) 로 **PDF**, **PNG**, and **JPEG**로 내보내기
 - **HTML** 로 내보내기(모바일 환경 지원)
 - [GitHub Flavored Markdown으로 컴파일하기](ko-kr/markdown.md)
+- **[crossnote 서버와 스탠드얼론 위키](ko-kr/serve-and-wiki.md)**
 - [CSS 설정](ko-kr/customize-css.md)
 - [목차 생성](ko-kr/toc.md)
-- [플로우 차트, 시퀀스 다이어그램 등 다양한 그래프 만들기](ko-kr/diagrams.md)
+- [다이어그램](ko-kr/diagrams.md): Mermaid, Pele, PlantUML, WaveDrom, GraphViz, Vega, D2, TikZ 등
 - [LaTeX, render TikZ, Chemfig 등 넣기](ko-kr/code-chunk.md?id=latex)
 - 작업 목록 _(Github Flavored)_
-- Image Helper
-- Footnotes
-- Front Matter
+- [Image Helper](ko-kr/image-helper.md)
+- VS Code와 **VS Code for the Web**에서 실행된다
+- Footnotes, [Front Matter](ko-kr/markdown-basics.md), 그리고 다양한 [설정](ko-kr/settings.md)
 - 기타 등등...
 
 ## 프로젝트 지원

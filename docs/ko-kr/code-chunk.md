@@ -17,12 +17,14 @@
     console.log(date.toString())
     ```
 
-> ⚠️ **스크립트 실행은 기본적으로 비활성화되어 있으며 Atom 패키지 또는 VSCode 확장의 환경설정에서 명시적으로 활성화해야 한다.**
+> ⚠️ **스크립트 실행은 기본적으로 비활성화되어 있으며 VS Code 확장의 설정에서 명시적으로 활성화해야 한다.**
 >
 > 이 기능은 보안상 취약하므로 주의하여 사용하기 바란다!
 > 스크립트 실행이 활성화된 상태에서 누군가 악성 코드로 마크다운을 열면 컴퓨터가 해킹될 수 있다.
 >
 > 옵션 이름: `enableScriptExecution`
+>
+> 설정이 꺼져 있는 동안에는 code chunk의 `run` 버튼이 아무 것도 하지 않고, 청크는 출력을 표시하지 않는다.
 
 ## 명령어 & 키보드 단축키
 
@@ -98,9 +100,12 @@ code chunk 옵션은 <code>\`\`\`lang {cmd=your_cmd opt1=value1 opt2=value2 ...}
     print('you can see this output message, but not this code')
     ```
 
+**output_first**
+`output_first` 를 `true`로 설정하면 출력이 code chunk 앞에 표시된다. 기본값: `false`
+
 **continue**
-`continue = true`로 설정된 경우, code chunk는 이전 code chunk에 이어 연속적으로 실행된다.
-continue = id로 설정된 경우, code chunk는 동일한 id가 설정된 code chunk에 이어 연속적으로 실행된다.
+`continue=true`로 설정된 경우, code chunk는 이전 code chunk에 이어 연속적으로 실행된다.
+`continue=id`로 설정된 경우, code chunk는 동일한 id가 설정된 code chunk에 이어 연속적으로 실행된다.
 예시:
 
     ```python {cmd=true id="izdlk700"}
@@ -118,7 +123,7 @@ continue = id로 설정된 경우, code chunk는 동일한 id가 설정된 code 
 **class**
 `class="class1 class2"`로 설정하면 `class1 class2`가 code chunk 에 추가된다.
 
-- `line-numbers` 클래스가 추가된 code chunk에는 행 번호가 표시된다.
+- `line-numbers` 와 `numberLines` 클래스가 추가된 code chunk에는 행 번호가 표시된다.
 
 **element**
 뒤에 추가하고자 하는 요소이다.
@@ -160,7 +165,7 @@ code chunk의 `id` 이다. 해당 옵션은 `continue`를 사용할 때 유용�
 ## LaTeX
 
 Markdown Preview Enhanced 는 `LaTeX` 컴파일을 지원한다.
-이 기능을 사용하기 위해서는 [pdf2svg](ko-kr/extra.md?id=install-svg2pdf) 와 [LaTeX engine](ko-kr/extra.md?id=install-latex-distribution) 이 설치되어있어야한다.
+이 기능을 사용하기 위해서는 [pdf2svg](ko-kr/extra.md?id=pdf2svg-설치) 와 [LaTeX engine](ko-kr/extra.md?id=latex-distribution-설치) 이 설치되어있어야한다.
 다음과 같이 코드청크에 LaTeX를 작성할 수 있다. 예시:
 
     ```latex {cmd=true}
@@ -197,8 +202,7 @@ Markdown Preview Enhanced 는 [Plotly](https://plot.ly/) 를 쉽게 그릴 수 �
 예제:
 ![screen shot 2017-10-20 at 10 41 25 am](https://user-images.githubusercontent.com/1908863/31829580-526a0c06-b583-11e7-82f2-09ea7a0b9672.png)
 
-- 첫번째 줄 `@import "https://cdn.plot.ly/plotly-latest.min.js"` 은 [file import](ko-kr/file-imports.md) 기능을 이용하여 `plotly-latest.min.js` 파일을 가져왔다.
-  물론, 더 좋은 성능을 위해서는 로컬 디스크에 javascript 파일을 다운로드 하는 것이 낫다.
+- 첫번째 줄 `@import "plotly.min.js"` 은 [file import](ko-kr/file-imports.md) 기능을 이용하여 JavaScript 파일을 가져온다. 그러려면 [plotly.js](https://github.com/plotly/plotly.js) 에서 파일을 내려받아 워크스페이스에 둔다. JavaScript 파일의 import에는 `enableScriptExecution` 과 `enablePreviewScripts` 설정이 필요하며, 웹의 script는 불러오지 않는다.
 - 위의 예시와 같이 `javascript` 코드 청크를 만들었다.
 
 ## Demo

@@ -1,7 +1,7 @@
 # eBook 생성
 
 _GitBook_ 에서 영감을 받음.  
-**Markdown Preview Enhanced**는 컨텐츠를 ebook(ePub, Mobi, PDF)로 출력할 수 있다.
+**Markdown Preview Enhanced**는 컨텐츠를 ebook(ePub, Mobi, PDF, HTML)으로 출력할 수 있다.
 
 ![Screen Shot 2016-09-08 at 9.42.43 PM](https://ooo.0o0.ooo/2016/09/09/57d221c0a618a.png)
 
@@ -70,7 +70,7 @@ markdown 파일의 마지막 list는 목차로 간주된다.
 
 ---
 
-전자책을 내보내려면 미리보기를 연 상태에서 `SUMMARY.md` 를 연다. 그런 다음 미리보기를 마우스 오른쪽 단추로 클릭하고 `Export to Disk` 를 선택한 다음 `EBOOK` 옵션을 선택해서 ebook을 내보낼 수 있다.
+전자책을 내보내려면 미리보기를 연 상태에서 `SUMMARY.md` 를 연다. 그런 다음 미리보기를 마우스 오른쪽 단추로 클릭하고 `Export`, 이어서 `eBook`, 그리고 형식을 선택한다. 이 내보내기는 웹용 VS Code에서는 사용할 수 없다.
 
 ### Metadata
 
@@ -243,6 +243,8 @@ ebook:
 
 arguments 리스트는 [ebook-convert manual](https://manual.calibre-ebook.com/generated/en/ebook-convert.html) 에 있다.
 
+`args` 는 쓰인 그대로 `ebook-convert` 에 전달된다. 저장이 시작한 내보내기는 `enableScriptExecution` 설정이 켜져 있을 때만 그것들을 사용한다.
+
 ## 저장과 함께 내보내기
 
 다음과 같이 front-matter를 추가한다:
@@ -250,14 +252,11 @@ arguments 리스트는 [ebook-convert manual](https://manual.calibre-ebook.com/g
 ```yaml
 ---
 export_on_save:
-  ebook: true
-  // or
-  ebook: "epub"
-  ebook: "pdf"
-  ebook: "mobi"
-  ebook: "html"
-  ebook: ["pdf", ...]
+  ebook: true # exports an ePub file on save
+  # ebook: "pdf" # or "epub", "mobi", "html"
+  # ebook: ["pdf", "html"] # exports each of them
 ---
+
 ```
 
 이렇게 설정하면 markdown 파일을 저장할 때마다 ebook이 생성된다.
@@ -265,7 +264,7 @@ export_on_save:
 ## 알려진 이슈 & 한계
 
 - eBook 생성은 아직 개발 중인 기능이다.
-- `mermaid`, `PlantUML` 등으로 생성된 모든 SVG 그래프는 생성된 전자책에서 작동하지 않는다. 오직 `viz`만 작동한다.
+- 페이지의 스크립트가 그리는 다이어그램 — `mermaid`, `pele`, `wavedrom`, 그리고 `interactive=true` 를 단 `Vega`와 `Vega-lite` — 는 ebook에서 빠져 있다. `PlantUML`, `GraphViz`와 정적인 `Vega`, `Vega-lite` 다이어그램은 그려진다. [다이어그램](ko-kr/diagrams.md)을 참조한다.
 - 오직 **KaTeX** 만 수식에 사용될 수 있다.
   또한 생성된 ebook 파일은 **iBook**에서 수식을 제대로 렌더링하지 못한다.
 - **PDF** 및 **Mobi** 출력에는 버그가 있다.

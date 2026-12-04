@@ -2,7 +2,7 @@
 
 ## 개요
 
-PDF 문서를 생성하기 위해서는 문서의 front-matter 에서 `pdf_document`을 `output`으로 지정한다.
+PDF 문서를 생성하기 위해서는 문서의 front-matter 에서 `pdf_document` 출력 형식을 지정한다.
 예시:
 
 ```yaml
@@ -109,7 +109,7 @@ geometry: margin=1in
 
 ### 인용문을 위한 LaTeX 패키지
 
-기본적으로 인용문은 모든 출력 포맷에서 작동하는`pandoc-citeproc`으로 처리된다.
+기본적으로 인용문은 모든 출력 포맷에서 작동하는 pandoc 자체(`--citeproc`)에 의해 처리된다.
 PDF 출력의 경우 LaTeX 패키지를 사용하여 `natbib` 이나 `biblatex` 같은 인용문을 처리하는 것이 나을 수 있다.
 이 패키지를 사용하려면 `citation_package`옵션을 `natbib` 이나 `biblatex`으로 설정하면 된다.
 예시:

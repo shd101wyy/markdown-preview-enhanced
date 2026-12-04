@@ -10,7 +10,7 @@
 
 을 통해 간단하게 사용 가능하다 :)
 
-`<!-- @import "your_file" -->` 또한 가능하다.
+`<!-- @import "your_file" -->` 또한 가능하다. 한 줄에 써야 한다.
 
 또는
 
@@ -32,13 +32,13 @@
 
 ## 지원되는 파일 형식
 
-- `.jpeg(.jpg), .gif, .png, .apng, .svg, .bmp` 파일은 markdown 이미지로 처리된다.
+- `.jpeg(.jpg), .gif, .png, .apng, .svg, .bmp, .webp, .avif` 파일은 markdown 이미지로 처리된다.
 - `.csv` 파일은 markdown 테이블로 변환된다.
-- `.mermaid` 파일은 mermaid에 의해 렌더링된다.
+- `.mermaid` 와 `.pele` 파일은 mermaid와 [pele](ko-kr/diagrams.md?id=pele)에 의해 렌더링된다.
 - `.dot` 파일은 viz.js (graphviz)에 의해 렌더링된다.
 - `.plantuml(.puml)` 파일은 PlantUML에 의해 렌더링 된다.
 - `.html` 파일은 아무 조건없이 바로 추가된다.
-- `.js` 파일은 `<script src="your_js"></script>`로 추가된다.
+- `.js` 파일은 `<script src="your_js"></script>`로 추가된다. 여기에는 `enableScriptExecution` 설정이 필요하고, 미리보기에서는 `enablePreviewScripts` 설정도 필요하다.
 - `.less`와 `.css` 파일은 스타일로 추가된다. 현재까지는 로컬 `less` 파일만 지원되며, `.css` 파일은 `<link rel="stylesheet" href="your_css">`로 추가된다.
 - `.pdf` `pdf2svg`에 의해 `svg` 파일로 변환된 후 추가된다.
 - `markdown` 파일은 파싱하여 직접 추가된다.
@@ -74,7 +74,7 @@ Markdown Preview Enhanced는 로컬 및 온라인 PDF 파일 가져오기를 지
 ### PDF 설정
 
 - **page_no**
-  PDF의 `n번째` 페이지를 표시. 한 페이지만 표시한다. 예를 들어 `{page_no=1}` 는 1 페이지를 의미한다.
+  PDF의 `nth` 페이지를 표시. 한 페이지만 표시한다. 예를 들어 `{page_no=1}` 는 1 페이지를 의미한다.
 - **page_begin**, **page_end**
   를 사용하면 범위의 페이지를 표시한다. 예를 들어 `{page_begin=2 page_end=4}` 은 2, 3, 4 페이지를 의미한다.
 
@@ -98,6 +98,17 @@ Markdown Preview Enhanced는 로컬 및 온라인 PDF 파일 가져오기를 지
 @import "test.md" {line_begin=2 line_end=10}
 @import "test.md" {line_end=-4}
 ```
+
+## Markdown 파일의 일부 가져오기
+
+Markdown 파일의 머리글이나 블록을 그것만 따로 가져올 수 있다:
+
+```markdown
+@import "test.md#Heading"
+@import "test.md#^block-id"
+```
+
+머리글은 그것에 속하는 모든 것과 함께, 같거나 더 높은 수준의 다음 머리글까지 가져와진다. 블록은 `^block-id` 를 달고 있는 문단이다. [블록 참조](ko-kr/markdown-basics.md?id=블록-참조block-id)를 참조한다.
 
 ## 파일을 Code Chunk로 가져오기
 

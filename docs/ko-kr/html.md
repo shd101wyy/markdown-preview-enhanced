@@ -12,6 +12,8 @@
 
 ![screen shot 2017-07-14 at 1 14 28 am](https://user-images.githubusercontent.com/1908863/28200455-d5a12d60-6831-11e7-8572-91d3845ce8cf.png)
 
+`<name>.html` 파일은 Markdown 파일 옆에 쓰인다. `HTML (offline)` 은 스크립트와 스타일을 파일 안에 넣는다. 그래도 MathJax는 CDN에서 불러온다.
+
 ## 환경 설정
 
 기본값:
@@ -23,6 +25,7 @@ html:
   embed_svg: true
   offline: false
   toc: undefined
+  export_color_scheme: theme
 
 print_background: false
 ---
@@ -31,11 +34,15 @@ print_background: false
 
 `embed_local_images`를 `true`로 설정하면, 모든 로컬 이미지가 `base64` 형식으로 적용된다.
 
-사이드바 TOC를 생성하려면 vscode 또는 atom의 MPE 설정에서 [enableScriptExecution](https://shd101wyy.github.io/markdown-preview-enhanced/#/code-chunk?id=code-chunk) 을 설정해야 한다.
+사이드바 TOC를 생성하려면 확장의 설정에서 [enableScriptExecution](ko-kr/settings.md) 을 설정해야 한다.
 
 `toc`를 `false`로 설정하면 사이드바 TOC가 비활성화된다.  
 `toc`를 `true`로 설정하면 사이드바 TOC가 활성화되어 나타난다.  
 `toc`를 불분명하게 설정하면 사이드바 TOC가 활성화되지만 나타나지는 않는다.
+
+`export_color_scheme` 은 `theme` 또는 `auto`이다. [exportColorScheme](ko-kr/settings.md) 설정과 같은 것이다. `auto` 는 파일이 읽는 이의 시스템 색상 스킴을 따르게 한다.
+
+이 내보내기는 웹용 VS Code에서는 사용할 수 없다.
 
 ## 저장 시 내보내기
 
