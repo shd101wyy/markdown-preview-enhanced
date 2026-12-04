@@ -76,7 +76,7 @@ Pour exporter un livre électronique, ouvrez `SUMMARY.md` avec l'aperçu ouvert.
 ### Métadonnées
 
 - **theme**
-  le thème à utiliser pour l'eBook, par défaut il utilisera le thème d'aperçu. La liste des thèmes disponibles peut être trouvée dans la section `previewTheme` de [cette documentation](https://github.com/shd101wyy/crossnote/#notebook-configuration).
+  le thème à utiliser pour l'eBook, par défaut il utilisera le thème de l'aperçu. La liste des thèmes disponibles peut être trouvée dans la section `previewTheme` de [cette documentation](https://github.com/shd101wyy/crossnote/#notebook-configuration).
 - **title**  
   titre de votre livre
 - **authors**  

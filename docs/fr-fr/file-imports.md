@@ -39,7 +39,7 @@ Cela peut être utile si vous souhaitez effacer le cache des images. [#144](http
 - Le fichier `.dot` sera rendu par viz.js (graphviz).
 - Le fichier `.plantuml(.puml)` sera rendu par PlantUML.
 - Le fichier `.html` sera intégré directement.
-- Le fichier `.js` sera inclus en tant que `<script src="your_js"></script>`. Cela dépend du paramètre `enableScriptExecution` ; dans l'aperçu le paramètre `enablePreviewScripts` est aussi nécessaire.
+- Le fichier `.js` sera inclus en tant que `<script src="your_js"></script>`. Cela demande le paramètre `enableScriptExecution` ; dans l'aperçu le paramètre `enablePreviewScripts` est aussi nécessaire.
 - Les fichiers `.less` et `.css` seront inclus comme styles. Seul le fichier `less` local est actuellement pris en charge. Le fichier `.css` sera inclus en tant que `<link rel="stylesheet" href="your_css">`.
 - Le fichier `.pdf` sera converti en fichiers `svg` par `pdf2svg` puis inclus.
 - Le fichier `markdown` sera analysé et intégré directement.

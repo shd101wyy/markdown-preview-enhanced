@@ -6,7 +6,7 @@ Ces deux fonctionnalités travaillent sur les liens entre les notes d'un espace 
 
 Les backlinks d'une note sont affichés à la fin de son aperçu :
 
-- Cliquez sur le bouton maillon de chaîne `Toggle backlinks` dans la barre en bas de l'aperçu.
+- Cliquez sur le bouton en forme de maillon de chaîne `Toggle backlinks` dans la barre en bas de l'aperçu.
 - Ou définissez `alwaysShowBacklinksInPreview` pour les afficher dans chaque aperçu. Le bouton épingle en haut des backlinks active ou désactive ce paramètre.
 - Le bouton d'actualisation des backlinks les calcule de nouveau.
 

@@ -28,7 +28,7 @@ puppeteer:
 
 ```
 
-Par défaut, un PDF a une marge de `1cm` sur chaque côté, et la page entière est écrite dans un fichier PNG ou JPEG.
+Par défaut, un PDF a une marge de `1cm` de chaque côté, et la page entière est écrite dans un fichier PNG ou JPEG.
 
 Les paramètres `chromePath`, `puppeteerArgs` et `puppeteerWaitForTimeout` sont décrits dans [Paramètres](settings.md). Un PDF n'imprime son arrière-plan que lorsque `printBackground` est activé.
 

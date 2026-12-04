@@ -31,7 +31,7 @@
     - [RTF](fr-fr/pandoc-rtf.md)
     - [Beamer](fr-fr/pandoc-beamer.md)
     - [Personnalisé](fr-fr/pandoc-custom.md)
-    - [Bibliographies and Citations](fr-fr/pandoc-bibliographies-and-citations.md)
+    - [Bibliographies et citations](fr-fr/pandoc-bibliographies-and-citations.md)
   - [Markdown (GFM)](fr-fr/markdown.md)
   - [Serveur crossnote et wiki autonome](fr-fr/serve-and-wiki.md)
 
@@ -45,7 +45,7 @@
   - [Traduction par IA](fr-fr/ai-translation.md)
   - [Documentation développeur](fr-fr/developer.md)
 
-- Credits
+- Crédits
 
   - [Backers](backers.md)
   - [Thanks](thanks.md)

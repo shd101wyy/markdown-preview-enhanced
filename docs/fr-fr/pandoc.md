@@ -66,7 +66,7 @@ export_on_save:
 
 ```
 
-Ainsi, pandoc s'exécutera à chaque fois que vous sauvegardez votre fichier source Markdown. Cela nécessite le paramètre `enableScriptExecution` : sans lui, une sauvegarde ne démarre pas l'exportation pandoc.
+Ainsi, pandoc s'exécutera à chaque fois que vous sauvegardez votre fichier source Markdown. Cela demande le paramètre `enableScriptExecution` : sans lui, une sauvegarde ne démarre pas l'exportation pandoc.
 
 ## Articles
 

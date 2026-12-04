@@ -339,7 +339,7 @@ Ce paragraphe peut être référencé. ^my-block
 - Un élément de liste aussi. ^another-block
 ```
 
-Référencez-le depuis n'importe quel endroit du workspace :
+Référencez-le depuis n'importe quel endroit de l'espace de travail :
 
 ```markdown
 Voir [[Note^my-block]] ou l'intégrer : ![[Note^my-block]]
@@ -358,7 +358,7 @@ Cette pensée porte les tags #important et #project/q1.
 - **Tags imbriqués** via `/` : `#parent/child`, et plus profond (`#a/b/c`).
 - Les tags ne se déclenchent pas quand une ligne ne contient que des `#` (donc `# Titre`, `## Titre` etc. fonctionnent toujours).
 - Cliquez sur un tag dans l'aperçu pour ouvrir une Quick Pick listant toutes les notes qui le mentionnent.
-- Le réglage `enableTagSyntax` (par défaut `true`) active/désactive la fonctionnalité.
+- Le paramètre `enableTagSyntax` (par défaut `true`) active/désactive la fonctionnalité.
 
 ## Références
 

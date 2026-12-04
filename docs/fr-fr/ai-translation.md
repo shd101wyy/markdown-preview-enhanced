@@ -15,14 +15,14 @@ Ouvrez l'aperçu d'une note, puis exécutez `Markdown Preview Enhanced: Translat
 
 - La première traduction d'une note envoie tout le document en une seule requête. L'aperçu affiche la traduction pendant qu'elle arrive.
 - Une traduction ultérieure n'envoie que les blocs qui ont changé depuis la précédente. Les blocs traduits sont mis en cache dans le dossier `ai-translation-cache/blocks` du [dossier de configuration global](config.md), pour le fournisseur et le modèle qui les ont traduits.
-- La table des matières de l'aperçu est celle du document traduit. Les [exportations](html.md) écrivent le fichier original du disque ; la traduction n'est pas exportée.
+- La table des matières de l'aperçu est celle du document traduit. Les [exportations](html.md) écrivent le fichier original qui est sur le disque ; la traduction n'est pas exportée.
 - Les requêtes sont écrites dans le canal de sortie `MPE AI Translation`.
 
 Lorsque le paramètre `aiTranslationAutoUpdate` est activé, les blocs qui ont changé sont de nouveau traduits 3 secondes après l'arrêt de la frappe, pendant que l'aperçu affiche une traduction. Il est désactivé par défaut, afin qu'aucune requête ne soit faite sans votre action.
 
 ## Afficher l'original
 
-Exécutez `Markdown Preview Enhanced: Show Original Translation`, ou cliquez avec le bouton droit sur l'aperçu et choisissez `Show Original`. Le bouton qui actualise l'aperçu met fin aussi à une traduction.
+Exécutez `Markdown Preview Enhanced: Show Original Translation`, ou cliquez avec le bouton droit sur l'aperçu et choisissez `Show Original`. Le bouton qui actualise l'aperçu met aussi fin à une traduction.
 
 > La langue de la traduction est le chinois. Elle ne peut pas être modifiée.
 >

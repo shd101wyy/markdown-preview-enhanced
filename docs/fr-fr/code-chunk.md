@@ -202,7 +202,7 @@ Markdown Preview Enhanced vous permet de dessiner [Plotly](https://plot.ly/) fac
 Par exemple :
 ![screen shot 2017-10-20 at 10 41 25 am](https://user-images.githubusercontent.com/1908863/31829580-526a0c06-b583-11e7-82f2-09ea7a0b9672.png)
 
-- La première ligne `@import "plotly.min.js"` utilise la fonctionnalité [d'importation de fichiers](file-imports.md) pour importer un fichier JavaScript. Téléchargez pour cela le fichier depuis [plotly.js](https://github.com/plotly/plotly.js) dans l'espace de travail. L'importation d'un fichier JavaScript dépend des paramètres `enableScriptExecution` et `enablePreviewScripts` ; un script du web n'est pas chargé.
+- La première ligne `@import "plotly.min.js"` utilise la fonctionnalité [d'importation de fichiers](file-imports.md) pour importer un fichier JavaScript. Téléchargez pour cela le fichier depuis [plotly.js](https://github.com/plotly/plotly.js) dans l'espace de travail. L'importation d'un fichier JavaScript demande les paramètres `enableScriptExecution` et `enablePreviewScripts` ; un script du web n'est pas chargé.
 - Ensuite, nous créons un bloc de code `javascript`.
 
 ## Démonstration
