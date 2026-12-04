@@ -179,7 +179,7 @@ presentation:
 
 ```
 
-The theme can also be changed for the workspace from the context menu of the preview (`Reveal.js Theme`), or by the setting `revealjsTheme`.
+The theme can also be changed from the context menu of the preview (`Reveal.js Theme`); it changes the setting `revealjsTheme`.
 
 ## Customize Slide Style
 

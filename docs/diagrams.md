@@ -79,7 +79,7 @@ flowchart LR
 
 - A diagram that cannot be drawn shows its error as text, naming the line.
 
-Pele works in the preview, the [crossnote server](serve-and-wiki.md), presentations, the HTML export and the Chrome PDF export. In the pandoc and the Markdown export it becomes an image.
+Pele works in the preview, the [crossnote server and the standalone wiki](serve-and-wiki.md), presentations, the HTML export and the Chrome PDF export. In the pandoc and the Markdown export it becomes an image.
 
 ## PlantUML
 
@@ -283,7 +283,7 @@ For example:
     ...
     ```
 
-> `mermaid` and `wavedrom` are drawn by [`@mermaid-js/mermaid-cli`](https://github.com/mermaid-js/mermaid-cli) and [`wavedrom-cli`](https://github.com/wavedrom/wavedrom-cli), which are run through `npx` and downloaded at the first export.
+> `mermaid` and `wavedrom` are drawn by [`@mermaid-js/mermaid-cli`](https://github.com/mermaid-js/mermaid-cli) and [`wavedrom-cli`](https://github.com/wavedrom/cli), which are run through `npx` and downloaded at the first export.
 >
 > The [eBook](ebook.md) export has no scripts: `mermaid`, `pele`, `wavedrom` and `vega` are missing there, while PlantUML and GraphViz are drawn.
 

@@ -143,9 +143,9 @@ Code chunks run only when the setting `enableScriptExecution` is on.
 - `Copy` (when text is selected), `Open Graph View`, `Open in Browser`, `Translate` / `Show Original`.
 - `Export`: `HTML`, `Chrome (Puppeteer)`, `PDF (Prince)`, `eBook`, `Pandoc`, `Save as Markdown` and `Wiki`. See [Document Export](html.md).
 - `Edit Markdown`: open the file in the editor, or in the editor inside the preview.
-- `Zen Mode`: hide the buttons and the editor inside the preview until the mouse moves over them.
+- `Zen Mode`: hide the buttons of the blocks, the editor inside the preview and the reading time.
 - `Image Helper`, `Sync Source`, `Zoom`.
-- `Preview Theme`, `Code Block Theme`, `Reveal.js Theme`: the same themes as the settings, changed for the workspace at once.
+- `Preview Theme`, `Code Block Theme`, `Reveal.js Theme`: change the setting of the same name, in the user settings.
 
 Around the preview:
 

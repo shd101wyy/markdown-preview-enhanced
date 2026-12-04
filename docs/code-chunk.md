@@ -165,7 +165,7 @@ eg:
 ## LaTeX
 
 Markdown Preview Enhanced also supports `LaTeX` compilation.
-Before using this feature, you need to have [pdf2svg](extra.md?id=install-svg2pdf) and [LaTeX engine](extra.md?id=install-latex-distribution) installed.
+Before using this feature, you need to have [pdf2svg](extra.md?id=install-pdf2svg) and [LaTeX engine](extra.md?id=install-latex-distribution) installed.
 Then you can simply write LaTeX in code chunk like this:
 
     ```latex {cmd=true}
