@@ -267,7 +267,7 @@ So the ebooks will be generated every time you save your markdown source file.
 ## Known Issues & Limitations
 
 - eBook generation is still under development.
-- The diagrams that a script draws in the preview — `mermaid`, `pele`, `wavedrom`, `Vega` and `Vega-lite` — are missing in the ebook. `PlantUML` and `GraphViz` diagrams work. See [Diagrams](diagrams.md).
+- The diagrams that a script of the page draws — `mermaid`, `pele`, `wavedrom`, and `Vega` and `Vega-lite` with `interactive=true` — are missing in the ebook. `PlantUML`, `GraphViz` and the static `Vega` and `Vega-lite` diagrams are drawn. See [Diagrams](diagrams.md).
 - Only **KaTeX** can be used for Math Typesetting.  
   And the generated ebook file doesn't render math expression properly in **iBook**.
 - **PDF** and **Mobi** generation is buggy.

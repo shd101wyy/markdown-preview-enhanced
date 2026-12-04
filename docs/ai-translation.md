@@ -15,7 +15,7 @@ Open the preview of a note, then run `Markdown Preview Enhanced: Translate Curre
 
 - The first translation of a note sends the whole document in one request. The preview shows the translation while it arrives.
 - A translation that comes later sends only the blocks that changed since the last one. Translated blocks are cached in the folder `ai-translation-cache/blocks` of the [global configuration folder](config.md), for the provider and the model that translated them.
-- The table of contents, the scroll sync and the [exports](html.md) work on the translated document.
+- The table of contents of the preview is that of the translated document. The [exports](html.md) write the original file from the disk; the translation is not exported.
 - The requests are written to the output channel `MPE AI Translation`.
 
 With the setting `aiTranslationAutoUpdate` on, the blocks that changed are translated again 3 seconds after you stop typing, while the preview shows a translation. It is off by default, so that no request is made without your action.

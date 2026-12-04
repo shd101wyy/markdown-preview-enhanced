@@ -1,6 +1,6 @@
 # Usages
 
-Open the **Command Palette** (<kbd>ctrl-shift-p</kbd>, or <kbd>cmd-shift-p</kbd> on macOS) and type `Markdown Preview Enhanced` to list the commands of the extension. In a VS Code that is not in English the commands carry the same names translated, and start with `MPE:`.
+Open the **Command Palette** (<kbd>ctrl-shift-p</kbd>, or <kbd>cmd-shift-p</kbd> on macOS) and type `Markdown Preview Enhanced` to list the commands of the extension. In a VS Code that runs in another language, the commands have translated names and start with `MPE:`.
 
 > This page is about the VS Code extension. The Atom package is [no longer maintained](installation.md).
 
@@ -24,7 +24,7 @@ Open the **Command Palette** (<kbd>ctrl-shift-p</kbd>, or <kbd>cmd-shift-p</kbd>
 
 - **Markdown Preview Enhanced: Toggle Preview Lock**  
   <kbd>ctrl-k ctrl-shift-l</kbd>  
-  Lock or unlock the preview. A locked preview does not follow you to another file; its tab is titled `[Locked] filename.md`.
+  Lock or unlock the preview. A locked preview does not follow you to another file; its tab title contains `[Locked]`.
 
 - **Markdown Preview Enhanced: Open Preview in Side Panel**  
   Show the preview in the Secondary Side Bar, where it stays while you switch between files. The title bar of the panel has buttons to lock it, to refresh it, to open the source file, and to move the preview into an editor tab. The setting `automaticallyShowPreviewInSidePanel` shows the preview of every Markdown file you open there.
@@ -138,7 +138,7 @@ Code chunks run only when the setting `enableScriptExecution` is on.
 
 **Right-click** the preview to open its context menu:
 
-![context menu](https://user-images.githubusercontent.com/1908863/28199502-b9ba39c6-682b-11a7-8bb9-89661100389e.png)
+![context menu](https://user-images.githubusercontent.com/1908863/28199502-b9ba39c6-682b-11e7-8bb9-89661100389e.png)
 
 - `Copy` (when text is selected), `Open Graph View`, `Open in Browser`, `Translate` / `Show Original`.
 - `Export`: `HTML`, `Chrome (Puppeteer)`, `PDF (Prince)`, `eBook`, `Pandoc`, `Save as Markdown` and `Wiki`. See [Document Export](html.md).

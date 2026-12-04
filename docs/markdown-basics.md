@@ -327,7 +327,7 @@ The `!` prefix embeds the target's content inline:
 ![[image.png]] <!-- standard image embed (any image extension) -->
 ```
 
-An embed can lie at most 3 levels deep — a note that embeds itself stops there, and the preview shows a warning. A `[[Note]]` link and a `![[Note]]` embed are also [backlinks](backlinks-and-graph.md) of `Note`.
+An embed can be nested at most 3 levels deep — a note that embeds itself stops there, and the preview shows a warning. A `[[Note]]` link and a `![[Note]]` embed are also [backlinks](backlinks-and-graph.md) of `Note`.
 
 ### Block references (`^block-id`)
 

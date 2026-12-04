@@ -56,7 +56,7 @@ You can also register icon logos in head.html (opened via `Markdown Preview Enha
 
 ## Pele
 
-A `pele` code block holds the same Mermaid syntax, but is drawn by [pele](https://pele.run) instead of mermaid.js. Pele is a small and fast renderer of Mermaid syntax that supports every diagram type of Mermaid.
+A `pele` code block holds the same Mermaid syntax, but is drawn by [pele](https://pele.run) instead of mermaid.js. Pele is a small and fast renderer of Mermaid syntax; it supports every diagram type that Mermaid has.
 
 ````markdown
 ```pele
@@ -285,6 +285,6 @@ For example:
 
 > `mermaid` and `wavedrom` are drawn by [`@mermaid-js/mermaid-cli`](https://github.com/mermaid-js/mermaid-cli) and [`wavedrom-cli`](https://github.com/wavedrom/cli), which are run through `npx` and downloaded at the first export.
 >
-> The [eBook](ebook.md) export has no scripts: `mermaid`, `pele`, `wavedrom` and `vega` are missing there, while PlantUML and GraphViz are drawn.
+> The [eBook](ebook.md) export has no scripts: `mermaid`, `pele`, `wavedrom` and an interactive Vega diagram are missing there, while PlantUML, GraphViz and a static Vega diagram are drawn.
 
 [➔ TOC](toc.md)

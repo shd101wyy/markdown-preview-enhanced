@@ -13,7 +13,7 @@ The page is the same preview as the one of the extension, with the [configuratio
 - Edit the note in the editor inside the preview; the file is written at once. A click on the box of a task list writes the file too.
 - [Code chunks](code-chunk.md) can be run, the [exports](html.md) of the context menu work, and there is a [graph view](backlinks-and-graph.md) of the whole workspace.
 
-The server listens on `127.0.0.1` only, so it cannot be reached from another computer, and it asks for no password. The port comes from the setting `crossnoteServePort` (`3000` by default); when that port is taken, the next free one is used.
+The server listens on `127.0.0.1` only, so it cannot be reached from another computer, and it asks for no password. The port comes from the setting `crossnoteServePort` (`3000` by default). When the default port is taken, the next free one is used; a port you chose yourself has to be free.
 
 Run `Markdown Preview Enhanced: Stop Crossnote Server` to stop it. It also stops when VS Code is closed.
 
