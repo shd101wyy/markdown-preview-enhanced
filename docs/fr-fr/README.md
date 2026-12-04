@@ -15,6 +15,8 @@ Postez [ici](https://github.com/shd101wyy/vscode-markdown-preview-enhanced/issue
 ## Fonctionnalités
 
 - **Synchronisation automatique du défilement**
+- **[Wikilinks, backlinks et vue en graphe](backlinks-and-graph.md)**
+- **[Traduction par IA](ai-translation.md)** de l'aperçu
 - **[Importer des fichiers externes](file-imports.md)**
 - **[Code Chunk](code-chunk.md)**
 - **[Pandoc](pandoc.md)**
@@ -26,14 +28,15 @@ Postez [ici](https://github.com/shd101wyy/vscode-markdown-preview-enhanced/issue
 - Exporter en **PDF**, **PNG** et **JPEG** via [Puppeteer](puppeteer.md)
 - Exporter de belles pages **HTML** (compatible appareils mobiles)
 - [Compiler en GitHub Flavored Markdown](markdown.md)
+- **[Serveur crossnote et wiki autonome](serve-and-wiki.md)**
 - [Personnaliser le CSS de l'aperçu](customize-css.md)
 - Génération de [TOC](toc.md)
-- [Organigrammes / Diagrammes de séquence et bien d'autres types de graphiques](diagrams.md)
+- [Diagrammes](diagrams.md) : Mermaid, Pele, PlantUML, WaveDrom, GraphViz, Vega, D2, TikZ, etc.
 - [Intégrer LaTeX, rendre TikZ, Chemfig, etc.](code-chunk.md?id=latex)
 - Liste de tâches _(Github Flavored)_
-- Aide aux images
-- Notes de bas de page
-- Front Matter
+- [Aide aux images](image-helper.md)
+- Fonctionne dans VS Code et dans **VS Code pour le Web**
+- Notes de bas de page, [Front Matter](markdown-basics.md) et de nombreux [paramètres](settings.md)
 - Et bien plus encore...
 
 ## Soutenir ce projet

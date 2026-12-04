@@ -4,9 +4,27 @@
 
 Markdown Preview Enhanced utilise [reveal.js](https://github.com/hakimel/reveal.js) pour rendre de belles présentations.
 
-[Cliquez ici](https://rawgit.com/shd101wyy/markdown-preview-enhanced/master/docs/presentation-intro.html) pour voir l'introduction (**Recommandé**).
+[Cliquez ici](https://shd101wyy.github.io/markdown-preview-enhanced/presentation-intro.html) pour voir l'introduction (**Recommandé**). C'est la présentation [`presentation-intro.md`](presentation-intro.md), exportée en HTML.
 
 ![presentation](https://user-images.githubusercontent.com/1908863/28202176-caf103c4-6839-11e7-8776-942679f3698b.gif)
+
+## Diapositives
+
+Exécutez `Markdown Preview Enhanced: Insert New Slide`, ou écrivez le marqueur vous-même : tout ce qui suit un commentaire `<!-- slide -->` est une diapositive. L'aperçu se transforme en présentation dès que le fichier a une diapositive.
+
+```markdown
+<!-- slide -->
+
+Vos diapositives ici...
+
+<!-- slide -->
+
+## La deuxième diapositive
+```
+
+- Ce qui précède la première occurrence de `<!-- slide -->` n'est pas affiché.
+- `<!-- slide vertical=true -->` crée une diapositive placée sous la diapositive qui la précède.
+- Appuyez sur <kbd>esc</kbd> dans l'aperçu pour voir toutes les diapositives à la fois.
 
 ## Front-Matter de présentation
 
@@ -30,6 +48,8 @@ La présentation ci-dessus aura une taille de `800x600`
 
 ### Paramètres
 
+Le bloc `presentation` entier est donné à reveal.js, donc toutes les [options de reveal.js](https://revealjs.com/config/) fonctionnent. Par exemple :
+
 ```yaml
 ---
 presentation:
@@ -37,7 +57,9 @@ presentation:
   # === thèmes disponibles ===
   # "beige.css"
   # "black.css"
+  # "black-contrast.css"
   # "blood.css"
+  # "dracula.css"
   # "league.css"
   # "moon.css"
   # "night.css"
@@ -45,7 +67,9 @@ presentation:
   # "simple.css"
   # "sky.css"
   # "solarized.css"
+  # "vscode.css"
   # "white.css"
+  # "white-contrast.css"
   # "none.css"
   theme: white.css
 
@@ -106,7 +130,8 @@ presentation:
   # point d'interrogation est pressée
   help: true
 
-  # Indique si les notes du conférencier doivent être visibles par tous
+  # Affiche les notes du conférencier à tous les spectateurs.
+  # Dans une exportation PDF, "separate-page" imprime les notes sur des pages à part.
   showNotes: false
 
   # Nombre de millisecondes entre le passage automatique à la
@@ -120,41 +145,26 @@ presentation:
   # Activer la navigation par diapositives via la molette de la souris
   mouseWheel: false
 
-  # Masque la barre d'adresse sur les appareils mobiles
-  hideAddressBar: true
-
   # Ouvre les liens dans un aperçu iframe
   previewLinks: false
 
   # Style de transition
-  transition: 'default' # none/fade/slide/convex/concave/zoom
+  transition: "slide" # none/fade/slide/convex/concave/zoom
 
   # Vitesse de transition
-  transitionSpeed: 'default' # default/fast/slow
+  transitionSpeed: "default" # default/fast/slow
 
   # Style de transition pour les arrière-plans de diapositives plein écran
-  backgroundTransition: 'default' # none/fade/slide/convex/concave/zoom
+  backgroundTransition: "fade" # none/fade/slide/convex/concave/zoom
 
   # Nombre de diapositives à partir de la position actuelle qui sont visibles
   viewDistance: 3
 
   # Image d'arrière-plan parallaxe
-  parallaxBackgroundImage: '' # ex. "'https://s3.amazonaws.com/hakim-static/reveal-js/reveal-parallax-1.jpg'"
+  parallaxBackgroundImage: "" # ex. "https://s3.amazonaws.com/hakim-static/reveal-js/reveal-parallax-1.jpg"
 
   # Taille de l'arrière-plan parallaxe
-  parallaxBackgroundSize: '' # Syntaxe CSS, ex. "2100px 900px"
-
-  # Nombre de pixels pour déplacer l'arrière-plan parallaxe par diapositive
-  # - Calculé automatiquement sauf si spécifié
-  # - Définir à 0 pour désactiver le mouvement sur un axe
-  parallaxBackgroundHorizontal: null
-  parallaxBackgroundVertical: null
-
-  # Image d'arrière-plan parallaxe
-  parallaxBackgroundImage: '' # ex. "https://s3.amazonaws.com/hakim-static/reveal-js/reveal-parallax-1.jpg"
-
-  # Taille de l'arrière-plan parallaxe
-  parallaxBackgroundSize: '' # Syntaxe CSS, ex. "2100px 900px" - seuls les pixels sont actuellement pris en charge (n'utilisez pas % ou auto)
+  parallaxBackgroundSize: "" # Syntaxe CSS, ex. "2100px 900px" - seuls les pixels sont actuellement pris en charge (n'utilisez pas % ou auto)
 
   # Nombre de pixels pour déplacer l'arrière-plan parallaxe par diapositive
   # - Calculé automatiquement sauf si spécifié
@@ -162,10 +172,14 @@ presentation:
   parallaxBackgroundHorizontal: 200
   parallaxBackgroundVertical: 50
 
-  # Activer les notes du conférencier
+  # Charge le plugin des notes du conférencier dans l'exportation HTML,
+  # afin que la touche "s" ouvre la fenêtre du conférencier
   enableSpeakerNotes: false
 ---
+
 ```
+
+Le thème peut également être modifié depuis le menu contextuel de l'aperçu (`Reveal.js Theme`) ; cela change le paramètre `revealjsTheme`.
 
 ## Personnaliser le style des diapositives
 
@@ -173,6 +187,12 @@ Vous pouvez ajouter un `id` et une `class` à une diapositive spécifique comme 
 
 ```markdown
 <!-- slide id="my-id" class="my-class1 my-class2" -->
+```
+
+Tout autre attribut est également écrit dans la diapositive. reveal.js lit l'arrière-plan, la transition et les notes du conférencier d'une diapositive à partir de tels attributs :
+
+```markdown
+<!-- slide data-background-image="/assets/cover.jpg" data-transition="zoom" -->
 ```
 
 Ou si vous souhaitez uniquement personnaliser la `nième` diapositive, modifiez votre fichier `less` comme ceci :
@@ -189,5 +209,40 @@ Ou si vous souhaitez uniquement personnaliser la `nième` diapositive, modifiez 
   }
 }
 ```
+
+## Fragments et notes du conférencier
+
+Une liste dont les éléments apparaissent l'un après l'autre est marquée comme ceci :
+
+```markdown
+- Le premier point <!-- .element: class="fragment" -->
+- Le deuxième point
+- Le troisième point
+```
+
+Les notes du conférencier s'écrivent comme un attribut de la diapositive, ou comme du Markdown dans un `aside` de la diapositive :
+
+```markdown
+<!-- slide data-notes="Saluez d'abord." -->
+
+<!-- slide -->
+
+<aside class="notes" data-markdown>
+
+Ces **notes** sont pour le conférencier uniquement.
+
+</aside>
+
+## La diapositive
+```
+
+L'aperçu n'affiche pas les notes. Elles sont utilisées par les exportations : une exportation HTML les montre dans la fenêtre du conférencier lorsque `enableSpeakerNotes` est activé, et une exportation PDF les imprime lorsque `showNotes` est défini.
+
+## Exportation
+
+- `Export` → `HTML (offline)` écrit un seul fichier qui contient toute la présentation. Ouvrez-le dans un navigateur pour présenter.
+- `Export` → `Chrome (Puppeteer)` → `PDF` imprime une page par diapositive.
+- `PDF (Prince)` ne peut pas imprimer une présentation. Il donne à la place un lien : ouvrez-le dans Chrome et imprimez la page à partir de là.
+- L'exportation [pandoc](pandoc.md) laisse de côté les marqueurs de diapositives, et l'exportation [eBook](ebook.md) ne fait pas de présentation du fichier.
 
 [➔ Pandoc](pandoc.md)

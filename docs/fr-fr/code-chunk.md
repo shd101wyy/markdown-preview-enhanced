@@ -17,12 +17,14 @@
     console.log(date.toString())
     ```
 
-> ⚠️ **L'exécution de scripts est désactivée par défaut et doit être explicitement activée dans les préférences du paquet Atom / de l'extension VSCode**
+> ⚠️ **L'exécution de scripts est désactivée par défaut et doit être explicitement activée dans les paramètres de l'extension VS Code**
 >
 > Veuillez utiliser cette fonctionnalité avec précaution car elle peut mettre votre sécurité en danger !
 > Votre machine peut être piratée si quelqu'un vous fait ouvrir un fichier Markdown avec du code malveillant alors que l'exécution de scripts est activée.
 >
 > Nom de l'option : `enableScriptExecution`
+>
+> Lorsque le paramètre est désactivé, le bouton `run` d'un bloc de code ne fait rien, et le bloc n'affiche aucune sortie.
 
 ## Commandes et raccourcis clavier
 
@@ -98,6 +100,9 @@ par exemple :
     print('you can see this output message, but not this code')
     ```
 
+**output_first**
+Si `output_first` est défini sur `true`, alors la sortie sera affichée avant le bloc de code. Par défaut : `false`
+
 **continue**
 Si `continue=true` est défini, ce bloc de code continuera à partir du dernier bloc de code.
 Si `continue=id` est défini, ce bloc de code continuera à partir du bloc de code avec cet id.
@@ -118,7 +123,7 @@ par exemple :
 **class**
 Si `class="class1 class2"` est défini, alors `class1 class2` sera ajouté au bloc de code.
 
-- La classe `line-numbers` affichera les numéros de ligne du bloc de code.
+- Les classes `line-numbers` et `numberLines` afficheront les numéros de ligne du bloc de code.
 
 **element**
 L'élément que vous souhaitez ajouter après.
@@ -136,7 +141,7 @@ L'`id` du bloc de code. Cette option est utile si `continue` est utilisé.
 ## Macro
 
 - **input_file**
-  `input_file` est automatiquement généré dans le même répertoire que votre fichier markdown et sera supprimé après l'exécution du code qui y est copié.
+  `input_file` est automatiquement généré dans le même répertoire que votre fichier markdown et sera supprimé après l'exécution du code qui est copié dans `input_file`.
   Par défaut, il est ajouté à la toute fin des arguments du programme.
   Cependant, vous pouvez définir la position de `input_file` dans votre option `args` avec la macro `$input_file`. par exemple :
 
@@ -160,7 +165,7 @@ par exemple :
 ## LaTeX
 
 Markdown Preview Enhanced prend également en charge la compilation `LaTeX`.
-Avant d'utiliser cette fonctionnalité, vous devez avoir [pdf2svg](extra.md?id=install-svg2pdf) et [un moteur LaTeX](extra.md?id=install-latex-distribution) installés.
+Avant d'utiliser cette fonctionnalité, vous devez avoir [pdf2svg](extra.md?id=installer-pdf2svg) et [un moteur LaTeX](extra.md?id=installer-une-distribution-latex) installés.
 Vous pouvez ensuite simplement écrire du LaTeX dans un bloc de code comme ceci :
 
     ```latex {cmd=true}
@@ -197,8 +202,7 @@ Markdown Preview Enhanced vous permet de dessiner [Plotly](https://plot.ly/) fac
 Par exemple :
 ![screen shot 2017-10-20 at 10 41 25 am](https://user-images.githubusercontent.com/1908863/31829580-526a0c06-b583-11e7-82f2-09ea7a0b9672.png)
 
-- La première ligne `@import "https://cdn.plot.ly/plotly-latest.min.js"` utilise la fonctionnalité [d'importation de fichiers](file-imports.md) pour importer le fichier `plotly-latest.min.js`.
-  Il est cependant recommandé de télécharger le fichier js sur le disque local pour de meilleures performances.
+- La première ligne `@import "plotly.min.js"` utilise la fonctionnalité [d'importation de fichiers](file-imports.md) pour importer un fichier JavaScript. Téléchargez pour cela le fichier depuis [plotly.js](https://github.com/plotly/plotly.js) dans l'espace de travail. L'importation d'un fichier JavaScript dépend des paramètres `enableScriptExecution` et `enablePreviewScripts` ; un script du web n'est pas chargé.
 - Ensuite, nous créons un bloc de code `javascript`.
 
 ## Démonstration
@@ -243,6 +247,6 @@ Nous pouvons ensuite cliquer sur le bouton `run` dans l'aperçu pour exécuter n
 ## Limitations
 
 - Ne fonctionne pas encore avec `ebook`.
-- Peut être instable lors de l'utilisation de l'exportation de documents `pandoc`.
+- Peut être instable lors de l'utilisation de `pandoc document export`.
 
 [➔ Présentation](presentation.md)

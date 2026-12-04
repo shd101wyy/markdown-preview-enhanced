@@ -101,3 +101,5 @@ Pour changer la famille de polices de l'aperçu, vous devez d'abord télécharge
 ```
 
 > Il est cependant recommandé d'utiliser des polices en ligne comme Google Fonts.
+
+[➔ Étendre le parseur Markdown](extend-parser.md)
