@@ -1,7 +1,7 @@
 # eBook 导出
 
 Inspired by _GitBook_  
-**Markdown Preview Enhanced** 可以导出 ePub，Mobi，PDF 的电子书。
+**Markdown Preview Enhanced** 可以导出 ePub，Mobi，PDF，HTML 的电子书。
 
 ![Screen Shot 2016-09-08 at 9.42.43 PM](https://ooo.0o0.ooo/2016/09/09/57d221c0a618a.png)
 
@@ -19,7 +19,7 @@ $ sudo ln -s ~/Applications/calibre.app/Contents/MacOS/ebook-convert /usr/local/
 
 **Windows**  
 下载并安装 [Calibre Application](https://calibre-ebook.com/download)。  
-添加 `ebook-convert` 到你的系统路径。
+把 `ebook-convert` 添加到你的 `$PATH` 中。
 
 ## eBook 例子
 
@@ -68,9 +68,11 @@ ebook:
 
 一般来讲，最后一个列表会被视为目录（TOC）。
 
+链接的标题会被用作章节的标题，链接的目标则是指向那一章的文件的路径。
+
 ---
 
-如果你要导出一个电子书，打开你的主文件预览，例如上面提到的 `SUMMARY.md`。然后右键点击预览，选择 `Export to Disk`，然后选择 `EBOOK` 选项。接着你就可以导出你的电子书了。
+如果你要导出一个电子书，在预览打开的情况下打开 `SUMMARY.md`。然后右键点击预览，选择 `Export`，再选择 `eBook`，然后选择格式。在 VS Code for the Web 中无法使用这个导出。
 
 ### Metadata
 
@@ -95,7 +97,7 @@ ebook:
 - **isbn**  
   书的 ISBN
 - **tags**  
-  输的标签。应该用英文 `,` 隔开。
+  书的标签。应该用英文逗号隔开。
 - **series**  
   书的系列。
 - **rating**  
@@ -247,21 +249,20 @@ ebook:
 
 你可以在 [ebook-convert 手册](https://manual.calibre-ebook.com/generated/en/ebook-convert.html) 中找到一系列的参数。
 
+`args` 会按它们写下的样子被交给 `ebook-convert`。由保存开始的导出只有在设置 `enableScriptExecution` 开启时才会使用它们。
+
 ## 保存时自动导出
 
-Add the front-matter like below:
+添加 front-matter 如下：
 
 ```yaml
 ---
 export_on_save:
-  ebook: true
-  // or
-  ebook: "epub"
-  ebook: "pdf"
-  ebook: "mobi"
-  ebook: "html"
-  ebook: ["pdf", ...]
+  ebook: true # 保存时导出一个 ePub 文件
+  # ebook: "pdf" # 或者 "epub"、"mobi"、"html"
+  # ebook: ["pdf", "html"] # 导出其中的每一个
 ---
+
 ```
 
 这样当你保存你的 markdown 文件时，电子书将会被自动导出。
@@ -269,7 +270,7 @@ export_on_save:
 ## 已知问题 & 局限
 
 - 这个特性还在开发中。
-- 所有由 `mermaid`，`PlantUML`，等 生成的 SVG 图像将不会在电子书中工作。只有 `viz` 没问题。
+- 由页面脚本绘制的图表——`mermaid`、`pele`、`wavedrom`，以及带 `interactive=true` 的 `Vega` 和 `Vega-lite`——在电子书中缺失。`PlantUML`、`GraphViz` 以及静态的 `Vega` 和 `Vega-lite` 图表则会被绘制。参见[图表](zh-cn/diagrams.md)。
 - 只有 **KaTeX** 可以在电子书中使用。  
   生成的电子书中的数学表达式无法在 **iBook** 显示。
 - **PDF** 以及 **Mobi** 导出有些问题。

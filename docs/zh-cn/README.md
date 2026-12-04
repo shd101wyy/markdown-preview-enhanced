@@ -15,6 +15,8 @@
 ## 特性
 
 - **自动编辑器及预览滑动同步**
+- **[Wiki 链接、反向链接和图谱视图](zh-cn/backlinks-and-graph.md)**
+- **[预览的 AI 翻译](zh-cn/ai-translation.md)**
 - **[导入外部文件](zh-cn/file-imports.md)**
 - **[Code Chunk](zh-cn/code-chunk.md)**
 - **[Pandoc](zh-cn/pandoc.md)**
@@ -26,14 +28,15 @@
 - 导出 **PDF**, **PNG**, 以及 **JPEG** 凭借 [Puppeteer](zh-cn/puppeteer.md)
 - 导出漂亮的 **HTML**（移动端支持）
 - [编译到 GitHub Flavored Markdown](zh-cn/markdown.md)
+- **[crossnote 服务器和独立 wiki](zh-cn/serve-and-wiki.md)**
 - [自定义预览 CSS](zh-cn/customize-css.md)
 - [TOC](zh-cn/toc.md) 生成
-- [流程图 / 时序图 以及各种其他种类的图形](zh-cn/diagrams.md)
+- [图表](zh-cn/diagrams.md)：Mermaid、Pele、PlantUML、WaveDrom、GraphViz、Vega、D2、TikZ 等等
 - [嵌入 LaTeX, 渲染 TikZ, Chemfig 等图形](zh-cn/code-chunk.md?id=latex)
 - Task List _(Github Flavored)_
-- 图片助手
-- 脚注
-- Front Matter
+- [图片助手](zh-cn/image-helper.md)
+- 运行于 VS Code 和 **VS Code for the Web**
+- 脚注、[Front Matter](zh-cn/markdown-basics.md)，以及众多[设置](zh-cn/settings.md)
 - 以及更多。。。
 
 ## 支持这个项目

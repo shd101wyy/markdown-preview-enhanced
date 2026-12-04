@@ -4,6 +4,10 @@
 
 **Markdown Preview Enhanced** 支持渲染代码的运行结果。
 
+    ```bash {cmd}
+    ls .
+    ```
+
     ```bash {cmd=true}
     ls .
     ```
@@ -13,12 +17,14 @@
     console.log(date.toString())
     ```
 
-> ⚠️ **脚本运行默认是禁用的并且需要在 Atom 和 VSCode 的插件设置中开启来进行使用**
+> ⚠️ **脚本运行默认是禁用的，并且需要在 VS Code 扩展的设置中显式开启才能使用**
 >
 > 请小心使用这一特性，因为它很有可能造成安全问题！
 > 当你的脚本运行设置是开启的，你的电脑很有可能被黑客攻击，如果有人使你运行了 Markdown 文档中的恶意代码。
 >
 > 设置名称： `enableScriptExecution`
+>
+> 设置关闭时，code chunk 的 `run` 按钮不起任何作用，chunk 也不显示输出。
 
 ## 命令 & 快捷键
 
@@ -46,7 +52,7 @@
 例如：
 
     	```python {cmd="/usr/local/bin/python3"}
-    	print("这个将会运行 python3 程序")
+    	print("This will run python3 program")
     	```
 
 **output**
@@ -95,9 +101,12 @@
     print('you can see this output message, but not this code')
     ```
 
+**output_first**
+如果 `output_first` 被设置为 `true`，那么输出将会显示在 code chunk 之前。默认为 `false`。
+
 **continue**
-如果设置 `continue: true`，那么这个 code chunk 将会继续运行上一个 code chunk 的内容。
-如果设置`continue: id`，那么这个 code chunk 从拥有这个 id 的 code chunk 运行。
+如果设置 `continue=true`，那么这个 code chunk 将会继续运行上一个 code chunk 的内容。
+如果设置`continue=id`，那么这个 code chunk 从拥有这个 id 的 code chunk 运行。
 例如：
 
     ```python {cmd=true id="izdlk700"}
@@ -115,7 +124,7 @@
 **class**
 如果设置 `class="class1 class2"`，那么 `class1 class2` 将会被添加到 code chunk。
 
-- `line-numbers` class 将会添加代码行数到 code chunk。
+- `line-numbers` 和 `numberLines` class 将会在 code chunk 中显示代码行数。
 
 **element**
 你想要添加的元素。
@@ -133,7 +142,7 @@ Code chunk 的 `id`。这个选项可以配合 `continue` 选项使用。
 ## 宏
 
 - **input_file**
-  `input_file` 将会拷贝你的 code chunk 中的代码，然后在你的 markdown 文件的目录下生成一个临时文件，并且会在 code chunk 运行结束后被自动删除。
+  `input_file` 会在你的 markdown 文件所在的目录下自动生成，被拷贝到 `input_file` 的代码运行结束之后它就会被删除。
   默认条件下，它被作为程序运行的最后一个参数。
   但是，如果你想要改变 `input_file` 在你的 `args` 中的位置，你可以使用 `$input_file` 宏。例如：
 
@@ -158,7 +167,7 @@ Code chunk 的 `id`。这个选项可以配合 `continue` 选项使用。
 ## LaTeX
 
 Markdown Preview Enhanced 也支持 `LaTeX` 编译。
-在使用这个特性之前，你需要先安装好 [pdf2svg](zh-cn/extra.md?id=install-svg2pdf) 以及 [LaTeX engine](zh-cn/extra.md?id=install-latex-distribution)。
+在使用这个特性之前，你需要先安装好 [pdf2svg](zh-cn/extra.md?id=安装-pdf2svg) 以及 [LaTeX engine](zh-cn/extra.md?id=安装-latex-distribution)。
 然后你就可以很简单的利用 code chunk 编写 LaTeX 了：
 
     ```latex {cmd=true}
@@ -182,7 +191,7 @@ Markdown Preview Enhanced 也支持 `LaTeX` 编译。
 输出结果的高度。
 
 **latex_engine**
-就会被用来编译 `tex` 文件的 latex 引擎。默认下 `pdflatex` 是被使用的。你可以在 [插件设置](zh-cn/usages.md?id=package-settings) 中改变它的默认值。
+就会被用来编译 `tex` 文件的 latex 引擎。默认下 `pdflatex` 是被使用的。
 
 ### TikZ 例子
 
@@ -196,7 +205,7 @@ Markdown Preview Enhanced 支持你轻松的绘制 [Plotly](https://plot.ly/) �
 例如：
 ![screen shot 2017-10-20 at 10 41 25 am](https://user-images.githubusercontent.com/1908863/31829580-526a0c06-b583-11e7-82f2-09ea7a0b9672.png)
 
-- 第一行中的 `@import "https://cdn.plot.ly/plotly-latest.min.js"` 使用了 [文件引用](zh-cn/file-imports.md) 的特性来引用 `plotly-latest.min.js` 文件。但是，引用本地的 js 文件是推荐的，因为这样更快。
+- 第一行中的 `@import "plotly.min.js"` 使用了 [文件引用](zh-cn/file-imports.md) 的特性来引入一个 JavaScript 文件。为此，请从 [plotly.js](https://github.com/plotly/plotly.js) 把这个文件下载到工作区中。JavaScript 文件的引入需要设置 `enableScriptExecution` 和 `enablePreviewScripts`；来自网络的脚本不会被加载。
 - 接着我们创建了 `javascript` code chunk.
 
 ## Demo
@@ -226,7 +235,7 @@ Markdown Preview Enhanced 支持你轻松的绘制 [Plotly](https://plot.ly/) �
 - `output="html"` 意味着代码的输出结果将会被视作为 `html`。
 - `args` 显示了我们将要用到的参数。
 
-接着我们点击 `运行`按钮来运行我们的代码。
+接着我们点击 `run` 按钮来运行我们的代码。
 
 ![erd](https://user-images.githubusercontent.com/1908863/28221395-bcd0bd76-6888-11e7-8c6e-925e228d02cc.gif)
 
