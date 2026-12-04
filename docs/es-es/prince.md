@@ -8,18 +8,18 @@ Necesitas tener [prince](https://www.princexml.com/) instalado.
 Para `macOS`, abre la terminal y ejecuta el siguiente comando:
 
 ```sh
-brew install Caskroom/cask/prince
+brew install --cask prince
 ```
 
 ## Uso
 
-Haz clic derecho en la vista previa, luego elige `PDF (prince)`.
+Haz clic derecho en la vista previa, luego elige `PDF (Prince)`. El archivo `<name>.pdf` se escribe junto al archivo Markdown.
 
 ![screen shot 2017-07-14 at 1 44 23 am](https://user-images.githubusercontent.com/1908863/28201287-fb5ea8d0-6835-11e7-9bdb-2afb458ee5cc.png)
 
 ## Personalizar CSS
 
-<kbd>cmd-shift-p</kbd> luego ejecuta el comando `Markdown Preview Enhanced: Customize Css` para abrir el archivo `style.less`, luego añade y modifica las siguientes líneas:
+<kbd>cmd-shift-p</kbd> luego ejecuta el comando `Markdown Preview Enhanced: Customize CSS (Global)` para abrir el archivo `style.less`, luego añade y modifica las siguientes líneas:
 
 ```less
 .markdown-preview.markdown-preview {
@@ -29,7 +29,7 @@ Haz clic derecho en la vista previa, luego elige `PDF (prince)`.
 }
 ```
 
-Por ejemplo, para cambiar el tamaño de página a `A4 horizontal`:
+Por ejemplo, para cambiar el tamaño de página a `A4 landscape`:
 
 ```less
 .markdown-preview.markdown-preview {
@@ -61,3 +61,4 @@ Así, el archivo PDF se generará cada vez que guardes tu archivo Markdown de or
 ## Problemas conocidos
 
 - No funciona con `KaTeX` ni `MathJax`.
+- Una [presentación](presentation.md) no puede ser impresa por Prince. Usa para ello la [exportación Chrome (Puppeteer)](puppeteer.md).

@@ -1,7 +1,7 @@
 # Generación de eBook
 
 Inspirado en _GitBook_  
-**Markdown Preview Enhanced** puede generar contenido como ebook (ePub, Mobi, PDF).
+**Markdown Preview Enhanced** puede generar contenido como ebook (ePub, Mobi, PDF, HTML).
 
 ![Screen Shot 2016-09-08 at 9.42.43 PM](https://ooo.0o0.ooo/2016/09/09/57d221c0a618a.png)
 
@@ -26,13 +26,13 @@ Un proyecto de ejemplo de eBook se puede encontrar [aquí](https://github.com/sh
 
 ## Empezar a escribir un eBook
 
-Puedes configurar un ebook añadiendo el `front-matter de ebook` a tu archivo Markdown.
+Puedes configurar un ebook añadiendo el `ebook front-matter` a tu archivo Markdown.
 
 ```yaml
 ---
 ebook:
   theme: github-light.css
-  title: Mi eBook
+  title: My eBook
   authors: shd101wyy
 ---
 
@@ -71,7 +71,7 @@ El título del enlace se usa como título del capítulo, y el destino del enlace
 
 ---
 
-Para exportar el ebook, abre `SUMMARY.md` con la vista previa activa. Luego haz clic derecho en la vista previa, elige `Export to Disk`, y luego elige la opción `EBOOK`. Podrás entonces exportar tu ebook.
+Para exportar el ebook, abre `SUMMARY.md` con la vista previa abierta. Luego haz clic derecho en la vista previa, elige `Export`, luego `eBook`, y luego el formato. La exportación no está disponible en VS Code para la Web.
 
 ### Metadatos
 
@@ -82,7 +82,7 @@ Para exportar el ebook, abre `SUMMARY.md` con la vista previa activa. Luego haz 
 - **authors**  
   autor1 & autor2 & ...
 - **cover**  
-  https://ruta-a-imagen.png
+  https://path-to-image.png
 - **comments**  
   Establece la descripción del ebook
 - **publisher**  
@@ -108,7 +108,7 @@ Por ejemplo:
 
 ```yaml
 ebook:
-  title: Mi eBook
+  title: My eBook
   author: shd101wyy
   rating: 5
 ```
@@ -156,7 +156,7 @@ Por ejemplo:
 
 ```yaml
 ebook:
-  title: Mi eBook
+  title: My eBook
   base-font-size: 8
   margin: 72
 ```
@@ -197,7 +197,7 @@ ebook:
   pdf:
     paper-size: letter
     default-font-size: 12
-    header-template: "<span> Escrito por shd101wyy _PAGENUM_ </span>"
+    header-template: "<span> Written by shd101wyy _PAGENUM_ </span>"
 ```
 
 Se proporcionan las siguientes opciones:
@@ -238,13 +238,15 @@ Si hay funciones de `ebook-convert` que deseas usar y que no tienen equivalentes
 ```yaml
 ---
 ebook:
-  title: Mi eBook
+  title: My eBook
   args: ["--embed-all-fonts", "--embed-font-family"]
 ---
 
 ```
 
 Puedes encontrar una lista de argumentos en el [manual de ebook-convert](https://manual.calibre-ebook.com/generated/en/ebook-convert.html).
+
+Los `args` se le dan a `ebook-convert` tal como están escritos. Una exportación que inicia un guardado los usa solo cuando el ajuste `enableScriptExecution` está activado.
 
 ## Exportar al guardar
 
@@ -253,14 +255,11 @@ Agrega el front-matter como se muestra a continuación:
 ```yaml
 ---
 export_on_save:
-  ebook: true
-  // o
-  ebook: "epub"
-  ebook: "pdf"
-  ebook: "mobi"
-  ebook: "html"
-  ebook: ["pdf", ...]
+  ebook: true # exporta un archivo ePub al guardar
+  # ebook: "pdf" # o "epub", "mobi", "html"
+  # ebook: ["pdf", "html"] # exporta cada uno de ellos
 ---
+
 ```
 
 Así, los ebooks se generarán cada vez que guardes tu archivo Markdown de origen.
@@ -268,7 +267,7 @@ Así, los ebooks se generarán cada vez que guardes tu archivo Markdown de orige
 ## Problemas conocidos y limitaciones
 
 - La generación de eBook aún está en desarrollo.
-- Todos los gráficos SVG generados por `mermaid`, `PlantUML`, etc. no funcionarán en el ebook generado. Solo `viz` funciona.
+- Los diagramas que un script de la página dibuja — `mermaid`, `pele`, `wavedrom`, y `Vega` y `Vega-lite` con `interactive=true` — faltan en el ebook. `PlantUML`, `GraphViz` y los diagramas estáticos `Vega` y `Vega-lite` sí se dibujan. Consulta [Diagramas](diagrams.md).
 - Solo se puede usar **KaTeX** para la composición tipográfica matemática.  
   Y el archivo ebook generado no renderiza expresiones matemáticas correctamente en **iBook**.
 - La generación de **PDF** y **Mobi** tiene errores.

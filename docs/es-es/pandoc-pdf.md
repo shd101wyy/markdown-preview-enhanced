@@ -109,7 +109,7 @@ Más variables disponibles se pueden encontrar [aquí](https://pandoc.org/MANUAL
 
 ### Paquetes LaTeX para citas
 
-Por defecto, las citas se procesan a través de `pandoc-citeproc`, que funciona para todos los formatos de salida. Para la salida PDF, a veces es mejor usar paquetes LaTeX para procesar las citas, como `natbib` o `biblatex`. Para usar uno de estos paquetes, simplemente establece la opción `citation_package` en `natbib` o `biblatex`, ej.:
+Por defecto, las citas se procesan mediante el propio pandoc (`--citeproc`), que funciona para todos los formatos de salida. Para la salida PDF, a veces es mejor usar paquetes LaTeX para procesar las citas, como `natbib` o `biblatex`. Para usar uno de estos paquetes, simplemente establece la opción `citation_package` en `natbib` o `biblatex`, ej.:
 
 ```yaml
 ---

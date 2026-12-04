@@ -101,3 +101,5 @@ Para cambiar la familia de fuentes de la vista previa, primero necesitas descarg
 ```
 
 > Sin embargo, se recomienda usar fuentes en línea como las de Google Fonts.
+
+[➔ Extender el Parser de Markdown](extend-parser.md)

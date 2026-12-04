@@ -11,8 +11,8 @@ Por defecto:
 
 ![](https://cloud.githubusercontent.com/assets/1908863/14398210/0e408954-fda8-11e5-9eb4-562d7c0ca431.gif)
 
-Puedes elegir tu método de renderizado matemático y cambiar los delimitadores matemáticos desde el [panel de configuración del paquete](usages.md?id=package-settings).
+Puedes elegir tu método de renderizado matemático y cambiar los delimitadores matemáticos desde el [panel de configuración del paquete](usages.md?id=configuración-del-paquete).
 
-También puedes modificar la configuración de MathJax presionando <kbd>cmd-shift-p</kbd> y eligiendo el comando `Markdown Preview Enhanced: Open Mathjax config`.
+Las opciones de MathJax y de KaTeX se cambian en el script [config.js](config.md): `mathjaxConfig` se le pasa a MathJax, y `katexConfig` a KaTeX. MathJax se carga desde la dirección del ajuste `mathjaxScriptSrc`.
 
 [➔ Diagramas](diagrams.md)

@@ -1,7 +1,7 @@
 # Tabla de Contenidos
 
 **Markdown Preview Enhanced** puede crear un `TOC` para tu archivo Markdown.
-Puedes presionar <kbd>cmd-shift-p</kbd> y luego elegir `Markdown Preview Enhanced: Create Toc` para crear el `TOC`.
+Puedes presionar <kbd>cmd-shift-p</kbd> y luego elegir `Markdown Preview Enhanced: Create TOC` para crear el `TOC`.
 Se pueden crear múltiples TOC.
 Para excluir un encabezado del `TOC`, agrega `{ignore=true}` **después** del encabezado.
 
@@ -9,6 +9,12 @@ Para excluir un encabezado del `TOC`, agrega `{ignore=true}` **después** del en
 
 > El TOC se actualizará cuando guardes el archivo Markdown.
 > Necesitas mantener la vista previa abierta para que el TOC se actualice.
+
+El comando inserta en el cursor una línea como esta; sus opciones son las de la siguiente sección:
+
+```markdown
+<!-- @import "[TOC]" {cmd="toc" depthFrom=1 depthTo=6 orderedList=false} -->
+```
 
 ## Configuración
 
@@ -18,6 +24,8 @@ Para excluir un encabezado del `TOC`, agrega `{ignore=true}` **después** del en
   `[1~6]` inclusive.
 - **ignoreLink**
   Si se establece en `true`, las entradas del TOC no serán hipervínculos.
+- **tab**
+  La sangría de un nivel del `TOC`.
 
 ## [TOC]
 

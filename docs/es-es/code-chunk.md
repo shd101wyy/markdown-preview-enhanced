@@ -17,12 +17,14 @@
     console.log(date.toString())
     ```
 
-> ⚠️ **La ejecución de scripts está desactivada por defecto y debe habilitarse explícitamente en las preferencias del paquete Atom / extensión VSCode**
+> ⚠️ **La ejecución de scripts está desactivada por defecto y debe habilitarse explícitamente en los ajustes de la extensión de VS Code**
 >
 > Por favor, usa esta función con precaución ya que puede poner en riesgo tu seguridad.
 > Tu máquina puede ser hackeada si alguien te hace abrir un archivo Markdown con código malicioso mientras la ejecución de scripts está habilitada.
 >
 > Nombre de la opción: `enableScriptExecution`
+>
+> Mientras el ajuste está desactivado, el botón `run` de un Code Chunk no hace nada, y el chunk no muestra ninguna salida.
 
 ## Comandos y atajos de teclado
 
@@ -49,7 +51,7 @@ Si no se proporciona `cmd`, entonces `lang` se utilizará como comando.
 Por ejemplo:
 
     ```python {cmd="/usr/local/bin/python3"}
-    print("Esto ejecutará el programa python3")
+    print("This will run python3 program")
     ```
 
 **output**
@@ -95,8 +97,11 @@ Si `stdin` se establece en true, el código se pasará como stdin en lugar de co
 Por ejemplo:
 
     ```python {hide=true}
-    print('puedes ver este mensaje de salida, pero no este código')
+    print('you can see this output message, but not this code')
     ```
+
+**output_first**
+Si `output_first` se establece en `true`, la salida se mostrará antes del Code Chunk. Valor predeterminado: `false`
 
 **continue**
 Si se establece `continue=true`, este Code Chunk continuará desde el último Code Chunk.
@@ -118,7 +123,7 @@ Por ejemplo:
 **class**
 Si se establece `class="class1 class2"`, entonces `class1 class2` se añadirá al Code Chunk.
 
-- La clase `line-numbers` mostrará números de línea en el Code Chunk.
+- Las clases `line-numbers` y `numberLines` mostrarán números de línea en el Code Chunk.
 
 **element**
 El elemento que quieres añadir después.
@@ -141,7 +146,7 @@ El `id` del Code Chunk. Esta opción es útil si se usa `continue`.
   Sin embargo, puedes establecer la posición de `input_file` en tu opción `args` usando la macro `$input_file`. Por ejemplo:
 
       ```program {cmd=true args=["-i", "$input_file", "-o", "./output.png"]}
-      ...tu código aquí
+      ...your code here
       ```
 
 ## Matplotlib
@@ -160,7 +165,7 @@ Por ejemplo:
 ## LaTeX
 
 Markdown Preview Enhanced también admite la compilación de `LaTeX`.
-Antes de usar esta función, necesitas tener [pdf2svg](extra.md?id=install-svg2pdf) y el [motor LaTeX](extra.md?id=install-latex-distribution) instalados.
+Antes de usar esta función, necesitas tener [pdf2svg](extra.md?id=instalar-pdf2svg) y el [motor LaTeX](extra.md?id=instalar-distribución-latex) instalados.
 Luego puedes simplemente escribir LaTeX en el Code Chunk de la siguiente forma:
 
     ```latex {cmd=true}
@@ -197,8 +202,7 @@ Markdown Preview Enhanced te permite crear gráficos con [Plotly](https://plot.l
 Por ejemplo:
 ![screen shot 2017-10-20 at 10 41 25 am](https://user-images.githubusercontent.com/1908863/31829580-526a0c06-b583-11e7-82f2-09ea7a0b9672.png)
 
-- La primera línea `@import "https://cdn.plot.ly/plotly-latest.min.js"` usa la función de [importación de archivos](file-imports.md) para importar el archivo `plotly-latest.min.js`.
-  Sin embargo, se recomienda descargar el archivo js al disco local para un mejor rendimiento.
+- La primera línea `@import "plotly.min.js"` usa la función de [importación de archivos](file-imports.md) para importar un archivo JavaScript. Descarga el archivo de [plotly.js](https://github.com/plotly/plotly.js) al espacio de trabajo para ello. La importación de un archivo JavaScript requiere los ajustes `enableScriptExecution` y `enablePreviewScripts`; un script de la web no se carga.
 - Luego se creó un Code Chunk de `javascript`.
 
 ## Demo
