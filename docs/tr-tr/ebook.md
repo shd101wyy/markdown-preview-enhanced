@@ -1,7 +1,7 @@
 # eBook Oluşturma
 
 _GitBook_'tan ilham alınmıştır.  
-**Markdown Preview Enhanced**, içeriği e-kitap (ePub, Mobi, PDF) olarak çıktı alabilir.
+**Markdown Preview Enhanced**, içeriği e-kitap (ePub, Mobi, PDF, HTML) olarak çıktı alabilir.
 
 ![Screen Shot 2016-09-08 at 9.42.43 PM](https://ooo.0o0.ooo/2016/09/09/57d221c0a618a.png)
 
@@ -32,7 +32,7 @@ Markdown dosyanıza `ebook front-matter` ekleyerek e-kitap yapılandırması kur
 ---
 ebook:
   theme: github-light.css
-  title: Benim e-Kitabım
+  title: My eBook
   authors: shd101wyy
 ---
 
@@ -71,7 +71,7 @@ Bağlantının başlığı, bölümün başlığı olarak kullanılır ve bağla
 
 ---
 
-E-kitabı dışa aktarmak için önizleme açıkken `SUMMARY.md`'yi açın. Ardından önizlemede sağ tıklayın, `Export to Disk` seçeneğini ve ardından `EBOOK` seçeneğini seçin. E-kitabınızı dışa aktarabilirsiniz.
+E-kitabı dışa aktarmak için önizleme açıkken `SUMMARY.md`'yi açın. Ardından önizlemede sağ tıklayın, `Export`'u, ardından `eBook`'u ve sonra biçimi seçin. Dışa aktarma, VS Code for the Web'de kullanılamaz.
 
 ### Meta Veriler
 
@@ -108,7 +108,7 @@ E-kitabı dışa aktarmak için önizleme açıkken `SUMMARY.md`'yi açın. Ard�
 
 ```yaml
 ebook:
-  title: Benim e-Kitabım
+  title: My eBook
   author: shd101wyy
   rating: 5
 ```
@@ -156,7 +156,7 @@ ebook:
 
 ```yaml
 ebook:
-  title: Benim e-Kitabım
+  title: My eBook
   base-font-size: 8
   margin: 72
 ```
@@ -238,13 +238,15 @@ Yukarıda açıklanan YAML seçeneklerinde karşılığı olmayan `ebook-convert
 ```yaml
 ---
 ebook:
-  title: Benim e-Kitabım
+  title: My eBook
   args: ["--embed-all-fonts", "--embed-font-family"]
 ---
 
 ```
 
 Argümanların listesini [ebook-convert kılavuzunda](https://manual.calibre-ebook.com/generated/en/ebook-convert.html) bulabilirsiniz.
+
+`args`, yazıldığı gibi `ebook-convert`'e verilir. Bir kaydın başlattığı dışa aktarma bunları yalnızca `enableScriptExecution` ayarı açıkken kullanır.
 
 ## Kayıtta dışa aktar
 
@@ -253,14 +255,11 @@ Aşağıdaki gibi front-matter ekleyin:
 ```yaml
 ---
 export_on_save:
-  ebook: true
-  // veya
-  ebook: "epub"
-  ebook: "pdf"
-  ebook: "mobi"
-  ebook: "html"
-  ebook: ["pdf", ...]
+  ebook: true # kayıtta bir ePub dosyası dışa aktarır
+  # ebook: "pdf" # veya "epub", "mobi", "html"
+  # ebook: ["pdf", "html"] # her birini dışa aktarır
 ---
+
 ```
 
 Böylece markdown kaynak dosyanızı her kaydettiğinizde e-kitaplar oluşturulacaktır.
@@ -268,7 +267,7 @@ Böylece markdown kaynak dosyanızı her kaydettiğinizde e-kitaplar oluşturula
 ## Bilinen Sorunlar ve Sınırlamalar
 
 - eBook oluşturma hâlâ geliştirme aşamasındadır.
-- `mermaid`, `PlantUML` vb. tarafından oluşturulan tüm SVG grafikleri, oluşturulan e-kitapta çalışmayacaktır. Yalnızca `viz` çalışır.
+- Sayfanın bir betiğinin çizdiği diyagramlar — `mermaid`, `pele`, `wavedrom` ve `interactive=true` ile `Vega` ve `Vega-lite` — e-kitapta eksiktir. `PlantUML`, `GraphViz` ve statik `Vega` ve `Vega-lite` diyagramları çizilir. [Diyagramlar](diagrams.md) sayfasına bakın.
 - Matematik Dizgisi için yalnızca **KaTeX** kullanılabilir.  
   Oluşturulan e-kitap dosyası **iBook**'ta matematik ifadelerini düzgün işlemiyor.
 - **PDF** ve **Mobi** oluşturma hatalı davranıyor.

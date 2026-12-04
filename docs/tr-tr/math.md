@@ -11,8 +11,8 @@ Varsayılan olarak:
 
 ![](https://cloud.githubusercontent.com/assets/1908863/14398210/0e408954-fda8-11e5-9eb4-562d7c0ca431.gif)
 
-Matematik işleme yönteminizi seçebilir ve matematik sınırlayıcılarını [paket ayarları panelinden](usages.md?id=package-settings) değiştirebilirsiniz.
+Matematik işleme yönteminizi seçebilir ve matematik sınırlayıcılarını [paket ayarları panelinden](usages.md?id=paket-ayarları) değiştirebilirsiniz.
 
-Ayrıca <kbd>cmd-shift-p</kbd> tuşlarına basıp `Markdown Preview Enhanced: Open Mathjax config` komutunu seçerek MathJax yapılandırmasını değiştirebilirsiniz.
+MathJax'ın ve KaTeX'ın seçenekleri [config.js](config.md) betiğinde değiştirilir: `mathjaxConfig` MathJax'a, `katexConfig` ise KaTeX'a verilir. MathJax, `mathjaxScriptSrc` ayarının adresinden yüklenir.
 
 [➔ Diyagramlar](diagrams.md)

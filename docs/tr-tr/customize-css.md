@@ -101,3 +101,5 @@ class: "my-class1 my-class2"
 ```
 
 > Ancak Google Fonts gibi çevrimiçi yazı tipleri kullanmanız önerilir.
+
+[➔ Markdown Ayrıştırıcıyı Genişletme](extend-parser.md)

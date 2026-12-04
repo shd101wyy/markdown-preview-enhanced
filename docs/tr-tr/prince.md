@@ -8,18 +8,18 @@
 `macOS` için terminali açın ve aşağıdaki komutu çalıştırın:
 
 ```sh
-brew install Caskroom/cask/prince
+brew install --cask prince
 ```
 
 ## Kullanım
 
-Önizlemede sağ tıklayın, ardından `PDF (prince)` seçeneğini seçin.
+Önizlemede sağ tıklayın, ardından `PDF (Prince)` seçeneğini seçin. `<name>.pdf` dosyası, Markdown dosyasının yanına yazılır.
 
 ![screen shot 2017-07-14 at 1 44 23 am](https://user-images.githubusercontent.com/1908863/28201287-fb5ea8d0-6835-11e7-9bdb-2afb458ee5cc.png)
 
 ## CSS Özelleştirme
 
-<kbd>cmd-shift-p</kbd> tuşlarına basın ve `Markdown Preview Enhanced: Customize Css` komutunu çalıştırarak `style.less` dosyasını açın, ardından aşağıdaki satırları ekleyin ve değiştirin:
+<kbd>cmd-shift-p</kbd> tuşlarına basın ve `Markdown Preview Enhanced: Customize CSS (Global)` komutunu çalıştırarak `style.less` dosyasını açın, ardından aşağıdaki satırları ekleyin ve değiştirin:
 
 ```less
 .markdown-preview.markdown-preview {
@@ -29,7 +29,7 @@ brew install Caskroom/cask/prince
 }
 ```
 
-Örneğin, sayfa boyutunu `A4 yatay` olarak değiştirmek için:
+Örneğin, sayfa boyutunu `A4 landscape` (yatay A4) olarak değiştirmek için:
 
 ```less
 .markdown-preview.markdown-preview {
@@ -61,3 +61,4 @@ Böylece markdown kaynak dosyanızı her kaydettiğinizde PDF dosyası oluşturu
 ## Bilinen Sorunlar
 
 - `KaTeX` ve `MathJax` ile çalışmıyor.
+- Bir [sunum](presentation.md) Prince tarafından yazdırılamaz. Bunun için [Chrome (Puppeteer) dışa aktarmasını](puppeteer.md) kullanın.

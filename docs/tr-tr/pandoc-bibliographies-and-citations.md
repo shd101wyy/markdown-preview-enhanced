@@ -8,7 +8,7 @@
 
 ```yaml
 ---
-title: "Örnek Belge"
+title: "Sample Document"
 output: pdf_document
 bibliography: bibliography.bib
 ---
@@ -128,7 +128,7 @@ Varsayılan olarak pandoc, atıflar ve referanslar için Chicago yazar-tarih bi�
 
 ```yaml
 ---
-title: "Örnek Belge"
+title: "Sample Document"
 output: pdf_document
 bibliography: bibliography.bib
 csl: biomed-central.csl
@@ -140,4 +140,4 @@ CSL stilleri oluşturma ve değiştirme hakkında bir rehber [burada](https://ci
 
 ### PDF Çıktısı için Atıflar
 
-Varsayılan olarak, atıflar pandoc-citeproc yardımcı programı tarafından oluşturulur ve tüm çıktı biçimleri için çalışır. Çıktı LaTeX/PDF olduğunda, atıflar oluşturmak için LaTeX paketlerini (örn. natbib) de kullanabilirsiniz; ayrıntılar için [PDF belgelerine](pandoc-pdf.md) bakın.
+Varsayılan olarak, atıflar pandoc'un kendisi tarafından oluşturulur ve tüm çıktı biçimleri için çalışır. Çıktı LaTeX/PDF olduğunda, atıflar oluşturmak için LaTeX paketlerini (örn. natbib) de kullanabilirsiniz; ayrıntılar için [PDF belgelerine](pandoc-pdf.md) bakın.

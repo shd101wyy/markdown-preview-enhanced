@@ -4,9 +4,27 @@
 
 Markdown Preview Enhanced, güzel sunumlar oluşturmak için [reveal.js](https://github.com/hakimel/reveal.js) kullanır.
 
-Tanıtımı görmek için [buraya tıklayın](https://rawgit.com/shd101wyy/markdown-preview-enhanced/master/docs/presentation-intro.html) (**Önerilen**).
+Tanıtımı görmek için [buraya tıklayın](https://shd101wyy.github.io/markdown-preview-enhanced/presentation-intro.html) (**Önerilen**). Bu, HTML'e dışa aktarılmış [`presentation-intro.md`](presentation-intro.md) sunumudur.
 
 ![presentation](https://user-images.githubusercontent.com/1908863/28202176-caf103c4-6839-11e7-8776-942679f3698b.gif)
+
+## Slaytlar
+
+`Markdown Preview Enhanced: Insert New Slide` komutunu çalıştırın ya da işaretçiyi kendiniz yazın: bir `<!-- slide -->` yorumunu izleyen her şey bir slayttır. Dosyanın bir slaytı olduğu anda önizleme sunuma dönüşür.
+
+```markdown
+<!-- slide -->
+
+Slaytlarınız buraya gelir...
+
+<!-- slide -->
+
+## İkinci slayt
+```
+
+- İlk `<!-- slide -->`'dan önce gelen şey gösterilmez.
+- `<!-- slide vertical=true -->`, kendinden önceki slaydın altında yer alan bir slayt oluşturur.
+- Tüm slaytları birden görmek için önizlemede <kbd>esc</kbd>'ye basın.
 
 ## Sunum Front-Matter
 
@@ -30,6 +48,8 @@ Yukarıdaki sunum `800x600` boyutunda olacaktır.
 
 ### Ayarlar
 
+`presentation` bloğunun tamamı reveal.js'e verilir, bu yüzden [reveal.js'in her seçeneği](https://revealjs.com/config/) çalışır. Örneğin:
+
 ```yaml
 ---
 presentation:
@@ -37,7 +57,9 @@ presentation:
   # === mevcut temalar ===
   # "beige.css"
   # "black.css"
+  # "black-contrast.css"
   # "blood.css"
+  # "dracula.css"
   # "league.css"
   # "moon.css"
   # "night.css"
@@ -45,7 +67,9 @@ presentation:
   # "simple.css"
   # "sky.css"
   # "solarized.css"
+  # "vscode.css"
   # "white.css"
+  # "white-contrast.css"
   # "none.css"
   theme: white.css
 
@@ -106,8 +130,8 @@ presentation:
   # gösterilip gösterilmeyeceğini belirtir
   help: true
 
-  # Konuşmacı notlarının tüm izleyicilere görünür olup
-  # olmayacağını belirtir
+  # Konuşmacı notlarını tüm izleyicilere gösterir.
+  # Bir PDF dışa aktarmasında "separate-page", notları kendi sayfalarına yazdırır.
   showNotes: false
 
   # Otomatik olarak bir sonraki slayta geçmeden önce
@@ -122,41 +146,26 @@ presentation:
   # Fare tekerleği aracılığıyla slayt navigasyonunu etkinleştir
   mouseWheel: false
 
-  # Mobil cihazlarda adres çubuğunu gizler
-  hideAddressBar: true
-
   # Bağlantıları iframe önizleme katmanında açar
   previewLinks: false
 
   # Geçiş stili
-  transition: 'default' # none/fade/slide/convex/concave/zoom
+  transition: "slide" # none/fade/slide/convex/concave/zoom
 
   # Geçiş hızı
-  transitionSpeed: 'default' # default/fast/slow
+  transitionSpeed: "default" # default/fast/slow
 
   # Tam sayfa slayt arka planları için geçiş stili
-  backgroundTransition: 'default' # none/fade/slide/convex/concave/zoom
+  backgroundTransition: "fade" # none/fade/slide/convex/concave/zoom
 
-  # Geçerli konumdan görünür slayt sayısı
+  # Geçerli konumdan görünen slayt sayısı
   viewDistance: 3
 
   # Parallax arka plan görseli
-  parallaxBackgroundImage: '' # örn. "'https://s3.amazonaws.com/hakim-static/reveal-js/reveal-parallax-1.jpg'"
+  parallaxBackgroundImage: "" # örn. "https://s3.amazonaws.com/hakim-static/reveal-js/reveal-parallax-1.jpg"
 
   # Parallax arka plan boyutu
-  parallaxBackgroundSize: '' # CSS sözdizimi, örn. "2100px 900px"
-
-  # Slayt başına parallax arka planın taşınacağı piksel sayısı
-  # - Belirtilmediğinde otomatik hesaplanır
-  # - Bir eksen boyunca hareketi devre dışı bırakmak için 0 olarak ayarlayın
-  parallaxBackgroundHorizontal: null
-  parallaxBackgroundVertical: null
-
-  # Parallax arka plan görseli
-  parallaxBackgroundImage: '' # örn. "https://s3.amazonaws.com/hakim-static/reveal-js/reveal-parallax-1.jpg"
-
-  # Parallax arka plan boyutu
-  parallaxBackgroundSize: '' # CSS sözdizimi, örn. "2100px 900px" - şu anda yalnızca piksel desteklenmektedir (% veya auto kullanmayın)
+  parallaxBackgroundSize: "" # CSS sözdizimi, örn. "2100px 900px" - şu anda yalnızca piksel desteklenmektedir (% veya auto kullanmayın)
 
   # Slayt başına parallax arka planın taşınacağı piksel sayısı
   # - Belirtilmediğinde otomatik hesaplanır
@@ -164,10 +173,14 @@ presentation:
   parallaxBackgroundHorizontal: 200
   parallaxBackgroundVertical: 50
 
-  # Konuşmacı Notlarını etkinleştir
+  # Konuşmacı notları eklentisini HTML dışa aktarmasına yükler,
+  # böylece "s" tuşu konuşmacının penceresini açar
   enableSpeakerNotes: false
 ---
+
 ```
+
+Tema ayrıca önizlemenin bağlam menüsünden (`Reveal.js Theme`) de değiştirilebilir; bu, `revealjsTheme` ayarını değiştirir.
 
 ## Slayt Stilini Özelleştirme
 
@@ -175,6 +188,12 @@ Belirli bir slayta şu şekilde `id` ve `class` ekleyebilirsiniz:
 
 ```markdown
 <!-- slide id="my-id" class="my-class1 my-class2" -->
+```
+
+Diğer her öznitelik de slayda yazılır. reveal.js bir slaydın arka planını, geçişini ve konuşmacı notlarını bu tür özniteliklerden okur:
+
+```markdown
+<!-- slide data-background-image="/assets/cover.jpg" data-transition="zoom" -->
 ```
 
 Ya da yalnızca `n.` slaydı özelleştirmek istiyorsanız, `less` dosyanızı şu şekilde değiştirin:
@@ -191,5 +210,40 @@ Ya da yalnızca `n.` slaydı özelleştirmek istiyorsanız, `less` dosyanızı �
   }
 }
 ```
+
+## Parçalar ve Konuşmacı Notları
+
+Öğeleri tek tek beliren bir liste şu şekilde işaretlenir:
+
+```markdown
+- İlk madde <!-- .element: class="fragment" -->
+- İkinci madde
+- Üçüncü madde
+```
+
+Konuşmacının notları, slaydın bir özniteliği olarak ya da slaydın bir `aside` öğesinde Markdown olarak yazılır:
+
+```markdown
+<!-- slide data-notes="Önce selamla." -->
+
+<!-- slide -->
+
+<aside class="notes" data-markdown>
+
+Bu **notlar** yalnızca konuşmacı içindir.
+
+</aside>
+
+## Slayt
+```
+
+Önizleme notları göstermez. Onları dışa aktarmalar kullanır: `enableSpeakerNotes` açıkken bir HTML dışa aktarması onları konuşmacının penceresinde gösterir, `showNotes` ayarlandığında ise bir PDF dışa aktarması onları yazdırır.
+
+## Dışa Aktarma
+
+- `Export` → `HTML (offline)`, tüm sunumu içinde barındıran tek bir dosya yazar. Sunum yapmak için bir tarayıcıda açın.
+- `Export` → `Chrome (Puppeteer)` → `PDF`, her slayt için bir sayfa yazdırır.
+- `PDF (Prince)` bir sunumu yazdıramaz. Bunun yerine bir bağlantı verir: onu Chrome'da açın ve sayfayı oradan yazdırın.
+- [pandoc](pandoc.md) dışa aktarması slayt işaretçilerini dışarıda bırakır, [eBook](ebook.md) dışa aktarması ise dosyadan bir sunum yapmaz.
 
 [➔ Pandoc](pandoc.md)

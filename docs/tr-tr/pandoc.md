@@ -1,16 +1,16 @@
 # Pandoc
 
-**Markdown Preview Enhanced**, `RStudio Markdown`'a benzer şekilde çalışan `pandoc belge dışa aktarma` özelliğini destekler.  
+**Markdown Preview Enhanced**, `RStudio Markdown`'a benzer şekilde çalışan `pandoc document export` özelliğini destekler.  
 Bu özelliği kullanmak için [pandoc](https://pandoc.org/)'un kurulu olması gerekir.  
 Pandoc kurulum talimatları [burada](https://pandoc.org/installing.html) bulunabilir.  
-Önizlemede sağ tıklayarak `pandoc belge dışa aktarma` özelliğini kullanabilir, bağlam menüsünde görebilirsiniz.
+Önizlemede sağ tıklayarak `pandoc document export` özelliğini kullanabilir, bağlam menüsünde görebilirsiniz.
 
 ---
 
 ## Pandoc Ayrıştırıcısı
 
 Varsayılan olarak **Markdown Preview Enhanced**, markdown'ı ayrıştırmak için [markdown-it](https://github.com/markdown-it/markdown-it) kullanır.  
-Paket ayarlarından `pandoc` ayrıştırıcısına da geçebilirsiniz.
+`markdownParser` ayarından `pandoc` ayrıştırıcısına da geçebilirsiniz. `pandoc` ayrıştırıcısı, VS Code for the Web'de kullanılamaz.
 
 ![Screen Shot 2017-03-07 at 10.05.25 PM](https://i.imgur.com/NdCJBgR.png)
 
@@ -22,7 +22,9 @@ pandoc_args: ["--toc", "--toc-depth=2"]
 ---
 ```
 
-Front-matter'da `references` veya `bibliography` varsa `--filter=pandoc-citeproc` otomatik olarak eklenecektir.
+Bir notun `pandoc_args` değeri yalnızca `enableScriptExecution` ayarı açıkken kullanılır; çünkü notun, pandoc'un hangi programları çalıştıracağını seçmesine izin verir. `pandocArguments` ayarı ise her zaman kullanılır.
+
+Front-matter'da `references` veya `bibliography` varsa `--citeproc` otomatik olarak eklenecektir.
 
 **Dikkat**: Bu özellik hâlâ deneyseldir. Sorun veya öneri bildirmekten çekinmeyin.  
 **Bilinen Sorunlar ve Sınırlamalar**:
@@ -32,12 +34,12 @@ Front-matter'da `references` veya `bibliography` varsa `--filter=pandoc-citeproc
 
 ## Front-Matter
 
-`pandoc belge dışa aktarma`, `front-matter` yazılmasını gerektirir.  
+`pandoc document export`, `front-matter` yazılmasını gerektirir.  
 `front-matter` yazımı hakkında daha fazla bilgi ve eğitim [burada](https://jekyllrb.com/docs/frontmatter/) bulunabilir.
 
 ## Dışa Aktarma
 
-Dosyaları dışa aktarmak için yukarıda bahsettiğim `Pandoc Ayrıştırıcısı`'nı kullanmak zorunda değilsiniz.
+Dosyaları dışa aktarmak için yukarıda bahsettiğim `Pandoc Parser`'ı kullanmak zorunda değilsiniz.
 
 Aşağıdaki biçimler şu anda desteklenmektedir; **gelecekte daha fazla biçim desteklenecektir.**  
 (Bazı örnekler [RStudio Markdown](https://rmarkdown.rstudio.com/formats.html)'dan alınmıştır)  
@@ -64,7 +66,7 @@ export_on_save:
 
 ```
 
-Böylece markdown kaynak dosyanızı her kaydettiğinizde pandoc çalışacaktır.
+Böylece markdown kaynak dosyanızı her kaydettiğinizde pandoc çalışacaktır. Bu, `enableScriptExecution` ayarına tabidir: onun olmadan bir kayıt, pandoc dışa aktarmasını başlatmaz.
 
 ## Makaleler
 
@@ -72,5 +74,6 @@ Böylece markdown kaynak dosyanızı her kaydettiğinizde pandoc çalışacaktı
 
 ## Dikkat
 
-`mermaid, wavedrom`, `pandoc belge dışa aktarma` ile çalışmayacaktır.  
-[code chunk](code-chunk.md), `pandoc belge dışa aktarma` ile kısmen uyumludur.
+Önizlemede bir betiğin çizdiği diyagramlar — `mermaid`, `pele`, `wavedrom`, `Vega` ve `Vega-lite` — `PlantUML` ve `GraphViz` gibi PNG görsel olarak dışa aktarılır. `d2`, `tikz` ve diğerleri kod bloğu olarak kalır. [Diyagramlar](diagrams.md) sayfasına bakın.  
+[code chunk](code-chunk.md), `pandoc document export` ile kısmen uyumludur: chunk'lar dışa aktarma tarafından yeniden çalıştırılmaz; önizlemedeki son çıktıları dosyaya yazılır.  
+Bir [sunumun](presentation.md) `<!-- slide -->` işaretçileri dışarıda bırakılır.
