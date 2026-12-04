@@ -32,7 +32,7 @@ Se `path` não for definido, o documento será gerado no mesmo diretório.
 
 ## Índice
 
-Você pode adicionar um índice usando a opção `toc` e especificar a profundidade dos cabeçalhos que ela abrange usando a opção `toc_depth`. Por exemplo:
+Você pode adicionar um índice usando a opção `toc` e especificar a profundidade dos cabeçalhos a que ela se aplica usando a opção `toc_depth`. Por exemplo:
 
 ```yaml
 ---
@@ -80,7 +80,7 @@ output:
 
 ## Opções LaTeX
 
-Muitos aspectos do template LaTeX usado para criar documentos PDF podem ser personalizados usando metadados YAML de nível superior (observe que essas opções não aparecem sob a seção `output`, mas sim no nível superior junto com title, author, etc.). Por exemplo:
+Muitos aspectos do template LaTeX usado para criar documentos PDF podem ser personalizados usando metadados YAML de nível superior (observe que essas opções não aparecem sob a seção `output`, mas sim no nível superior junto com título, autor, etc.). Por exemplo:
 
 ```yaml
 ---

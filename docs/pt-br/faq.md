@@ -14,7 +14,7 @@
    A configuração `previewColorScheme` alterna entre o tema claro e o tema escuro da visualização conforme o tema de cores do VS Code ou do sistema.  
    Você também pode executar o comando `Markdown Preview Enhanced: Customize CSS (Global)` e depois modificar o arquivo `style.less`. Veja [Personalizar CSS](customize-css.md).
 
-5. **A visualização está muito lenta?**  
+5. **A visualização está extremamente lenta?**  
    Isso pode acontecer quando seu arquivo Markdown é muito grande, ou você está escrevendo muitas fórmulas matemáticas ou gráficos.  
    Portanto, recomendo desativar a funcionalidade `Live Update`.  
    Você pode executar `Markdown Preview Enhanced: Toggle Live Update` para desativá-la. Ou aumente a configuração `liveUpdateDebounceMs`.

@@ -11,17 +11,17 @@ Este artigo é uma breve introdução à [escrita em GitHub Flavored Markdown](h
 ### Cabeçalhos
 
 ```markdown
-# Este é um tag <h1>
+# Esta é uma tag <h1>
 
-## Este é um tag <h2>
+## Esta é uma tag <h2>
 
-### Este é um tag <h3>
+### Esta é uma tag <h3>
 
-#### Este é um tag <h4>
+#### Esta é uma tag <h4>
 
-##### Este é um tag <h5>
+##### Esta é uma tag <h5>
 
-###### Este é um tag <h6>
+###### Esta é uma tag <h6>
 ```
 
 Se você quiser adicionar `id` e `class` ao cabeçalho, basta acrescentar `{#id .class1 .class2}`. Por exemplo:
@@ -114,7 +114,7 @@ Asteriscos
 
 ---
 
-Underscores
+Sublinhados
 ```
 
 ### Código inline
@@ -278,11 +278,11 @@ Há cinco tipos de marcas Critic:
 
 > CriticMarkup só funciona com o analisador markdown-it, não com o analisador pandoc.
 
-### Admonição
+### Admoestação
 
 ```
-!!! note Este é o título da admonição
-    Este é o corpo da admonição
+!!! note Este é o título da admoestação
+    Este é o corpo da admoestação
 ```
 
 > Consulte mais informações em https://squidfunk.github.io/mkdocs-material/reference/admonitions/
@@ -294,14 +294,14 @@ Há cinco tipos de marcas Critic:
 ```markdown
 [[Note]] <!-- link para Note (resolve para Note.md por padrão) -->
 [[Note|Texto exibido]] <!-- link com texto de exibição personalizado -->
-[[Note#Heading]] <!-- link para um título específico dentro de Note -->
+[[Note#Heading]] <!-- link para um cabeçalho específico dentro de Note -->
 [[Note^block-id]] <!-- link para um ^block-id específico dentro de Note -->
-[[Note#Heading^block-id]] <!-- combinação título + referência de bloco -->
-[[#Heading]] <!-- link para um título na nota atual -->
+[[Note#Heading^block-id]] <!-- combinação cabeçalho + referência de bloco -->
+[[#Heading]] <!-- link para um cabeçalho na nota atual -->
 [[^block-id]] <!-- link para um bloco na nota atual -->
 ```
 
-Na pré-visualização, clique em qualquer wikilink para navegar. No editor, alt+clique (Ctrl+clique no macOS) para seguir o link. Passe o cursor sobre um wikilink para visualizar o conteúdo do destino (início do arquivo, seção do título, ou corpo do bloco — conforme o que o link aponta).
+Na visualização, clique em qualquer wikilink para navegar. No editor, alt+clique (Ctrl+clique no macOS) para seguir o link. Passe o cursor sobre um wikilink para visualizar o conteúdo do destino (início do arquivo, a seção do cabeçalho, ou o corpo do bloco — conforme o que o link aponta).
 
 Se você clicar em `[[NewNote]]` e `NewNote.md` ainda não existir, o arquivo é criado com um esqueleto `# NewNote` e aberto — mesmo comportamento do fluxo "clicar para criar" do Obsidian.
 
@@ -356,8 +356,8 @@ Este pensamento está marcado com #important e #project/q1.
 ```
 
 - **Tags aninhadas** via `/`: `#parent/child`, e mais profundo (`#a/b/c`).
-- As tags não disparam quando uma linha contém apenas `#` (assim `# Título`, `## Título` etc. continuam funcionando).
-- Clique em uma tag na pré-visualização para abrir um Quick Pick listando todas as notas que a mencionam.
+- As tags não disparam quando uma linha começa apenas com caracteres `#` (assim `# Título`, `## Título` etc. continuam funcionando).
+- Clique em uma tag na visualização para abrir um Quick Pick listando todas as notas que a mencionam.
 - A configuração `enableTagSyntax` (padrão `true`) ativa/desativa a funcionalidade.
 
 ## Referências

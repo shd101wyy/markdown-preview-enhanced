@@ -22,4 +22,4 @@ Clique com o botão direito na visualização, depois escolha `Open in Browser`.
 
 ---
 
-Você também pode gerar arquivo PDF via [puppeteer](puppeteer.md) ou [prince](prince.md), ou através do [pandoc](pandoc-pdf.md).
+Você também pode gerar um arquivo PDF via [puppeteer](puppeteer.md) ou [prince](prince.md), ou através do [pandoc](pandoc-pdf.md).

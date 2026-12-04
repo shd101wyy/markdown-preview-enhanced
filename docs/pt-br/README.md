@@ -45,10 +45,10 @@ Markdown Preview Enhanced é um projeto de código aberto lançado sob a [Licen�
 
 ## Crossnote - O coração deste projeto
 
-[Crossnote](https://github.com/shd101wyy/crossnote) alimenta com orgulho a versão vscode do Markdown Preview Enhanced.
+[Crossnote](https://github.com/shd101wyy/crossnote) alimenta com orgulho as versões vscode do Markdown Preview Enhanced.
 
 ## Ajude na tradução
 
-Se você estiver disposto a ajudar a traduzir esta documentação, entre em contato conosco publicando uma issue [aqui](https://github.com/shd101wyy/vscode-markdown-preview-enhanced/issues).
+Se você estiver disposto a ajudar a traduzir esta documentação, entre em contato comigo publicando uma issue [aqui](https://github.com/shd101wyy/vscode-markdown-preview-enhanced/issues).
 
 [➔ Uso](usages.md)

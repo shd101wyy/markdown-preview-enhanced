@@ -40,7 +40,7 @@ Pode ser útil se você quiser limpar o cache de imagens. [#144](https://github.
 - Arquivos `.plantuml(.puml)` serão renderizados pelo PlantUML.
 - Arquivos `.html` serão incorporados diretamente.
 - Arquivos `.js` serão incluídos como `<script src="your_js"></script>`. Isso depende da configuração `enableScriptExecution`; na visualização a configuração `enablePreviewScripts` também é necessária.
-- Arquivos `.less` e `.css` serão incluídos como estilos. Apenas o arquivo `less` local é suportado atualmente. O arquivo `.css` será incluído como `<link rel="stylesheet" href="your_css">`.
+- Arquivos `.less` e `.css` serão incluídos como estilos. Apenas arquivos `less` locais são suportados atualmente. O arquivo `.css` será incluído como `<link rel="stylesheet" href="your_css">`.
 - Arquivos `.pdf` serão convertidos em arquivos `svg` pelo `pdf2svg` e então incluídos.
 - Arquivos `markdown` serão analisados e incorporados diretamente.
 - Todos os outros arquivos serão renderizados como bloco de código.
@@ -104,14 +104,14 @@ Por exemplo:
 
 ## Importar parte de um arquivo Markdown
 
-Um título ou um bloco de um arquivo Markdown pode ser importado por si só:
+Um cabeçalho ou um bloco de um arquivo Markdown pode ser importado por si só:
 
 ```markdown
 @import "test.md#Heading"
 @import "test.md#^block-id"
 ```
 
-O título é importado com tudo o que pertence a ele, até o próximo título do mesmo nível ou de nível mais alto. O bloco é o parágrafo que contém o `^block-id`; veja [Referências de bloco](markdown-basics.md?id=referências-de-bloco-block-id).
+O cabeçalho é importado com tudo o que pertence a ele, até o próximo cabeçalho do mesmo nível ou de nível mais alto. O bloco é o parágrafo que contém o `^block-id`; veja [Referências de bloco](markdown-basics.md?id=referências-de-bloco-block-id).
 
 ## Importar arquivo como Code Chunk
 

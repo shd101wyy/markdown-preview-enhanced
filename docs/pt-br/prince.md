@@ -29,7 +29,7 @@ Clique com o botão direito na visualização, depois escolha `PDF (Prince)`. O 
 }
 ```
 
-Por exemplo, para alterar o tamanho da página para `A4 paisagem`:
+Por exemplo, para alterar o tamanho da página para `A4 landscape`:
 
 ```less
 .markdown-preview.markdown-preview {
@@ -56,7 +56,7 @@ export_on_save:
 
 ```
 
-Assim o arquivo PDF será gerado toda vez que você salvar seu arquivo Markdown.
+Assim o arquivo PDF será gerado toda vez que você salvar seu arquivo Markdown de origem.
 
 ## Problemas conhecidos
 

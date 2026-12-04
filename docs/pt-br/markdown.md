@@ -1,6 +1,6 @@
 # Salvar como Markdown
 
-**Markdown Preview Enhanced** suporta compilação para **GitHub Flavored Markdown**, de modo que o arquivo Markdown exportado incluirá todos os gráficos (como imagens png), code chunks (oculto e incluindo apenas resultados), composições matemáticas (mostradas como imagem) etc. e pode ser publicado no GitHub.
+**Markdown Preview Enhanced** suporta compilação para **GitHub Flavored Markdown**, de modo que o arquivo Markdown exportado incluirá todos os gráficos (como imagens png), code chunks (ocultos e incluindo apenas os resultados), composições matemáticas (mostradas como imagem) etc. e pode ser publicado no GitHub.
 
 ## Uso
 
@@ -53,7 +53,7 @@ export_on_save:
 
 ```
 
-Assim o arquivo Markdown será gerado toda vez que você salvar seu arquivo Markdown.
+Assim o arquivo Markdown será gerado toda vez que você salvar seu arquivo Markdown de origem.
 
 ## Problemas conhecidos
 

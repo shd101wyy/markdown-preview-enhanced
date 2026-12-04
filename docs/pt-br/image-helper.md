@@ -4,7 +4,7 @@ O auxiliar de imagem ajuda você a copiar e fazer upload de imagens rapidamente.
 
 ## Uso
 
-Para abrir o auxiliar de imagem, você pode executar o comando `Markdown Preview Enhanced: Image Helper`, ou clicar com o botão direito na visualização e escolher a opção `Image Helper`. O auxiliar abre dentro da visualização, então um arquivo Markdown tem que estar aberto com a sua visualização mostrada.
+Para abrir o auxiliar de imagem, você pode executar o comando `Markdown Preview Enhanced: Image Helper`, ou clicar com o botão direito na visualização e escolher a opção `Image Helper`. O auxiliar abre dentro da visualização, então é preciso ter um arquivo Markdown aberto com a sua visualização exibida.
 
 ![Screen Shot 2017-08-06 at 10.06.48 PM](https://i.loli.net/2017/08/07/5987d95bae68b.png)
 

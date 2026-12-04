@@ -24,12 +24,12 @@
 >
 > Nome da opção: `enableScriptExecution`
 >
-> Enquanto a configuração está desativada, o botão `run` de um code chunk não faz nada, e o chunk não mostra saída.
+> Enquanto a configuração estiver desativada, o botão `run` de um code chunk não faz nada, e o chunk não mostra saída.
 
 ## Comandos & Atalhos de Teclado
 
 - `Markdown Preview Enhanced: Run Code Chunk` ou <kbd>shift-enter</kbd>
-  Executa o code chunk único onde seu cursor está posicionado.
+  Executa o code chunk em que seu cursor está.
 - `Markdown Preview Enhanced: Run All Code Chunks` ou <kbd>ctrl-shift-enter</kbd>
   Executa todos os code chunks.
 
@@ -189,7 +189,7 @@ A largura do resultado.
 A altura do resultado.
 
 **latex_engine**
-O mecanismo latex usado para compilar o arquivo `tex`. Por padrão, `pdflatex` é utilizado.
+O mecanismo LaTeX usado para compilar o arquivo `tex`. Por padrão, `pdflatex` é utilizado.
 
 ### Exemplo TikZ
 
@@ -236,7 +236,7 @@ Então podemos clicar no botão `run` na visualização para executar nosso cód
 
 ![erd](https://user-images.githubusercontent.com/1908863/28221395-bcd0bd76-6888-11e7-8c6e-925e228d02cc.gif)
 
-## Demonstrações (desatualizado)
+## Demonstrações (desatualizadas)
 
 **bash**
 ![Screen Shot 2016-09-24 at 1.41.06 AM](https://i.imgur.com/v5Y7juh.png)

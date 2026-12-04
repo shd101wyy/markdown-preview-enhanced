@@ -3,7 +3,7 @@
 **Markdown Preview Enhanced** suporta o recurso de `exportação de documento pandoc` que funciona de forma semelhante ao `RStudio Markdown`.  
 Para usar esse recurso, você precisa ter o [pandoc](https://pandoc.org/) instalado.  
 As instruções de instalação do pandoc podem ser encontradas [aqui](https://pandoc.org/installing.html).  
-Você pode usar a `exportação de documento pandoc` clicando com o botão direito na visualização, onde você a verá no menu de contexto.
+Você pode usar a `exportação de documento pandoc` clicando com o botão direito na visualização, e você a verá no menu de contexto.
 
 ---
 

@@ -22,6 +22,6 @@ Cada nota do workspace é um nó, e cada link entre duas notas é uma linha. Qua
 - **Global**: todo o workspace. **Local**: apenas as notas conectadas ao arquivo atual. O controle deslizante define a quantos links de distância uma nota pode estar, de 1 a 5.
 - A direção dos links: todos eles, apenas os links do arquivo atual, os links do arquivo atual para os outros, ou os links dos outros arquivos para o atual.
 - **Colorir nós por pasta**.
-- Arraste a tela para movê-la e gire a roda do mouse para dar zoom e tirar zoom. Passe o mouse sobre um nó para destacar seus links; clique em um nó para abrir a nota — uma nota que ainda não existe é criada.
+- Arraste a área do grafo para movê-la e gire a roda do mouse para ampliar e reduzir o zoom. Passe o mouse sobre um nó para destacar seus links; clique em um nó para abrir a nota — uma nota que ainda não existe é criada.
 
 [➔ Matemática](math.md)

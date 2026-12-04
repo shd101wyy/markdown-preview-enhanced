@@ -76,7 +76,7 @@ Para exportar o ebook, abra o `SUMMARY.md` com a visualização aberta. Depois c
 ### Metadados
 
 - **theme**
-  O tema a ser usado para o eBook. Por padrão, usará o tema de visualização. A lista de temas disponíveis pode ser encontrada na seção `previewTheme` em [este documento](https://github.com/shd101wyy/crossnote/#notebook-configuration).
+  O tema a ser usado para o eBook. Por padrão, usará o tema da visualização. A lista de temas disponíveis pode ser encontrada na seção `previewTheme` neste [documento](https://github.com/shd101wyy/crossnote/#notebook-configuration).
 - **title**  
   Título do seu livro
 - **authors**  
