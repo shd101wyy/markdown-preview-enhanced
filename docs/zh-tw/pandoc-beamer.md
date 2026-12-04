@@ -59,7 +59,7 @@ output:
 
 如果 `path` 沒有被定義，那麼文檔將會在相同的文件夾下生成。
 
-## Incremental Bullets
+## 增量項目符號
 
 你可以透過新增 `incremental` 選項來逐步渲染項目符號：
 
@@ -79,7 +79,7 @@ output:
 > - Drink coffee
 ```
 
-## Themes
+## 主題
 
 你可以使用 `theme`、`colortheme` 和 `fonttheme` 選項來指定 Beamer 主題：
 
@@ -94,7 +94,7 @@ output:
 
 ```
 
-## Table of Contents
+## 目錄
 
 `toc` 選項指定在簡報開頭包含一個目錄（目錄中只會包含 1 級標題）。例如：
 
@@ -107,7 +107,7 @@ output:
 
 ```
 
-## Slide Level
+## 幻燈片層級
 
 `slide_level` 選項定義用來劃分個別幻燈片的標題層級。預設情況下，這個層級是文檔中某處緊接著內容而不是另一個標題的最高標題層級。可以透過明確指定 `slide_level` 來覆蓋這個預設值：
 
@@ -136,7 +136,7 @@ output:
 
 ```
 
-## Pandoc Arguments
+## Pandoc 參數
 
 如果你想要使用的 pandoc 特性在上面的 YAML 選項中沒有對應的項，你仍然可以透過傳遞自定義的 `pandoc_args` 來使用它們。例如：
 
@@ -150,7 +150,7 @@ output:
 
 ```
 
-## Shared Options
+## 共享選項
 
 如果你想指定一組預設選項，讓同一個目錄中的多個文檔共用，你可以在該目錄中包含一個名為 `_output.yaml` 的文件。請注意，這個文件中不使用 YAML 分隔符，也不使用包裹的 output 物件。例如：
 

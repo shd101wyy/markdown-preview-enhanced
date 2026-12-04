@@ -30,7 +30,7 @@
     - [Word](zh-tw/pandoc-word.md)
     - [RTF](zh-tw/pandoc-rtf.md)
     - [Beamer](zh-tw/pandoc-beamer.md)
-    - [Custom](zh-tw/pandoc-custom.md)
+    - [自定義文檔](zh-tw/pandoc-custom.md)
     - [Bibliographies and Citations](zh-tw/pandoc-bibliographies-and-citations.md)
   - [Markdown (GFM)](zh-tw/markdown.md)
   - [crossnote 伺服器與 wiki](zh-tw/serve-and-wiki.md)

@@ -1,4 +1,4 @@
-# Custom 文檔
+# 自定義文檔
 
 ## 概覽
 
@@ -35,7 +35,7 @@ output:
 
 ```
 
-## Pandoc Arguments
+## Pandoc 參數
 
 如果你想要使用的 pandoc 特性在上面的 YAML 選項中沒有對應的項，你仍然可以透過傳遞自定義的 `pandoc_args` 來使用它們。例如：
 
@@ -50,7 +50,7 @@ output:
 
 ```
 
-## Shared Options
+## 共享選項
 
 如果你想指定一組預設選項，讓同一個目錄中的多個文檔共用，你可以在該目錄中包含一個名為 `_output.yaml` 的文件。請注意，這個文件中不使用 YAML 分隔符，也不使用包裹的 output 物件。例如：
 
