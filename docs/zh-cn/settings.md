@@ -57,7 +57,7 @@
 | 设置                               | 默认值     | 描述                                                                                                                                          |
 | ---------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `enableWikiLinkSyntax`             | `true`     | `[[Note]]` 链接。关闭时，`[[...]]` 保持原样；`![[Note]]` 嵌入仍然有效。参见 [Wiki 链接](zh-cn/markdown-basics.md?id=wiki-链接（wikilinks）)。 |
-| `useGitHubStylePipedLink`          | `false`    | 默认为 `[[Note|Text]]`。开启时是 GitHub 的顺序，`[[Text|Note]]`。                                                                             |
+| `useGitHubStylePipedLink`          | `false`    | 默认为 `[[Note\|Text]]`。开启时是 GitHub 的顺序，`[[Text\|Note]]`。                                                                           |
 | `wikiLinkResolution`               | `relative` | `relative`：在当前笔记旁边查找笔记。`shortest`：按最短路径在工作区的任意位置查找。`absolute`：从工作区根目录解析。                            |
 | `wikiLinkTargetFileExtension`      | `.md`      | Wiki 链接没有指明扩展名时使用的扩展名。                                                                                                       |
 | `wikiLinkTargetFileNameChangeCase` | `none`     | 改变 Wiki 链接所指向的文件名的大小写，例如改为 `kebabCase`。                                                                                  |

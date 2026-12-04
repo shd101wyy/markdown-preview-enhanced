@@ -57,7 +57,7 @@
 | 설정                               | 기본값     | 설명                                                                                                                                                                  |
 | ---------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `enableWikiLinkSyntax`             | `true`     | `[[Note]]` 링크. 꺼져 있으면 `[[...]]` 는 쓰인 그대로 남고, `![[Note]]` 임베드는 계속 동작한다. [위키링크](ko-kr/markdown-basics.md?id=위키링크wikilinks)를 참조한다. |
-| `useGitHubStylePipedLink`          | `false`    | 기본값은 `[[Note|Text]]`. 켜면 GitHub 순서인 `[[Text|Note]]` 가 된다.                                                                                                 |
+| `useGitHubStylePipedLink`          | `false`    | 기본값은 `[[Note\|Text]]`. 켜면 GitHub 순서인 `[[Text\|Note]]` 가 된다.                                                                                               |
 | `wikiLinkResolution`               | `relative` | `relative`: 현재 노트 옆에서 찾는다. `shortest`: 워크스페이스 어디에서든 가장 짧은 경로로 찾는다. `absolute`: 워크스페이스 루트를 기준으로 찾는다.                    |
 | `wikiLinkTargetFileExtension`      | `.md`      | 위키링크가 확장자를 지정하지 않을 때 붙는 확장자.                                                                                                                     |
 | `wikiLinkTargetFileNameChangeCase` | `none`     | 위키링크가 가리키는 파일 이름의 대소문자를 바꾼다. 예: `kebabCase`.                                                                                                   |

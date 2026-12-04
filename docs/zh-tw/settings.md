@@ -57,7 +57,7 @@
 | 設定                               | 預設值     | 描述                                                                                                                                           |
 | ---------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | `enableWikiLinkSyntax`             | `true`     | `[[Note]]` 連結。關閉時，`[[...]]` 保持原樣；`![[Note]]` 嵌入仍然有效。請參見[Wiki 連結](zh-tw/markdown-basics.md?id=wiki-連結（wikilinks）)。 |
-| `useGitHubStylePipedLink`          | `false`    | 預設為 `[[Note|Text]]`。開啟後為 GitHub 的順序 `[[Text|Note]]`。                                                                               |
+| `useGitHubStylePipedLink`          | `false`    | 預設為 `[[Note\|Text]]`。開啟後為 GitHub 的順序 `[[Text\|Note]]`。                                                                             |
 | `wikiLinkResolution`               | `relative` | `relative`：在目前筆記旁邊尋找。`shortest`：在工作區的任何地方以最短路徑尋找。`absolute`：從工作區的根目錄尋找。                               |
 | `wikiLinkTargetFileExtension`      | `.md`      | wikilink 沒有指定副檔名時所取得的副檔名。                                                                                                      |
 | `wikiLinkTargetFileNameChangeCase` | `none`     | 改變 wikilink 所指檔案名稱的大小寫形式，例如 `kebabCase`。                                                                                     |
