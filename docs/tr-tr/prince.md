@@ -29,7 +29,7 @@ brew install --cask prince
 }
 ```
 
-Örneğin, sayfa boyutunu `A4 landscape` (yatay A4) olarak değiştirmek için:
+Örneğin, sayfa boyutunu `A4 landscape` olarak değiştirmek için:
 
 ```less
 .markdown-preview.markdown-preview {

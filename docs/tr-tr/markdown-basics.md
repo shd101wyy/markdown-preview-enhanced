@@ -292,18 +292,18 @@ Beş tür Critic işareti vardır:
 > vscode-mpe 0.8.25 / crossnote 0.9.23 sürümünden itibaren kullanılabilir. Obsidian tarzı not bağlantıları.
 
 ```markdown
-[[Note]] <!-- Note 'a bağlantı (varsayılan olarak Note.md olarak çözülür) -->
+[[Note]] <!-- Note'a bağlantı (varsayılan olarak Note.md olarak çözülür) -->
 [[Note|Görüntülenen metin]] <!-- özel görüntü metni olan bağlantı -->
 [[Note#Heading]] <!-- Note içindeki belirli bir başlığa bağlantı -->
-[[Note^block-id]] <!-- Note içindeki belirli bir ^block-id 'ye bağlantı -->
+[[Note^block-id]] <!-- Note içindeki belirli bir ^block-id'ye bağlantı -->
 [[Note#Heading^block-id]] <!-- başlık + blok referansı birleşimi -->
 [[#Heading]] <!-- mevcut notta bir başlığa bağlantı -->
 [[^block-id]] <!-- mevcut notta bir bloğa bağlantı -->
 ```
 
-Önizlemede gezinmek için herhangi bir wiki bağlantısına tıklayın. Düzenleyicide bağlantıyı takip etmek için alt+tıklayın (macOS'ta Ctrl+tıklayın). Bir wiki bağlantısının üzerine geldiğinizde hedefin içeriği (dosya başı, başlık bölümü veya blok gövdesi — bağlantının işaret ettiği şeye göre) önizlenir.
+Önizlemede gezinmek için herhangi bir wiki bağlantısına tıklayın. Editörde bağlantıyı takip etmek için alt+tıklayın (macOS'ta Ctrl+tıklayın). Bir wiki bağlantısının üzerine geldiğinizde hedefin içeriği (dosya başı, başlık bölümü veya blok gövdesi — bağlantının işaret ettiği şeye göre) önizlenir.
 
-`[[NewNote]]` 'a tıkladığınızda `NewNote.md` henüz mevcut değilse, dosya `# NewNote` iskeletiyle oluşturulup açılır — Obsidian'ın "tıkla ve oluştur" akışıyla aynı davranış.
+`[[NewNote]]`'a tıkladığınızda `NewNote.md` henüz mevcut değilse, dosya `# NewNote` iskeletiyle oluşturulup açılır — Obsidian'ın "tıkla ve oluştur" akışıyla aynı davranış.
 
 Ayarlar:
 
@@ -317,7 +317,7 @@ Hepsi [Ayarlar](settings.md) sayfasında açıklanmıştır.
 
 ### Not Gömme (`![[…]]`)
 
-`!` öneki, hedefin içeriğini olduğu yere gömer:
+`!` öneki, hedefin içeriğini bulunduğu yere gömer:
 
 ```markdown
 ![[Note]] <!-- notun tamamını göm -->
@@ -339,10 +339,10 @@ Bu paragraf referans verilebilir. ^my-block
 - Bir liste öğesi de. ^another-block
 ```
 
-Workspace'in herhangi bir yerinden referans verin:
+Çalışma alanının herhangi bir yerinden referans verin:
 
 ```markdown
-[[Note^my-block]] 'a bakın veya gömün: ![[Note^my-block]]
+[[Note^my-block]]'a bakın veya gömün: ![[Note^my-block]]
 ```
 
 `Markdown Preview Enhanced: Copy Block Reference` komutu (Komut Paleti), imlecin bulunduğu paragraf için bir `^id` üretir (veya mevcut olanı yeniden kullanır) ve panonuza yapıştırmaya hazır bir `[[Note#^id]]` bağlantısı kopyalar.
@@ -356,7 +356,7 @@ Bu düşünce #important ve #project/q1 etiketleriyle işaretlenmiştir.
 ```
 
 - `/` ile **iç içe etiketler**: `#parent/child` ve daha derini (`#a/b/c`).
-- Bir satır yalnızca `#` 'lerden oluştuğunda etiketler tetiklenmez (yani `# Heading`, `## Heading` vb. çalışmaya devam eder).
+- Bir satır yalnızca `#` işaretleriyle başlıyorsa etiketler tetiklenmez (yani `# Heading`, `## Heading` vb. çalışmaya devam eder).
 - Önizlemede bir etikete tıklayarak o etiketten bahseden tüm notları listeleyen bir Quick Pick açılır.
 - `enableTagSyntax` ayarı (varsayılan `true`) özelliği açar/kapar.
 

@@ -10,7 +10,7 @@ Bir başlığı `TOC`'tan hariç tutmak için başlığınızın **sonuna** `{ig
 > TOC, markdown dosyasını kaydettiğinizde güncellenecektir.
 > TOC'un güncellenmesi için önizlemenin açık kalması gerekir.
 
-Komut, imlecin bulunduğu yere şuna benzer bir satır ekler; onun seçenekleri bir sonraki bölümün seçenekleridir:
+Komut, imlecin bulunduğu yere şuna benzer bir satır ekler; seçenekleri bir sonraki bölümde anlatılanlardır:
 
 ```markdown
 <!-- @import "[TOC]" {cmd="toc" depthFrom=1 depthTo=6 orderedList=false} -->

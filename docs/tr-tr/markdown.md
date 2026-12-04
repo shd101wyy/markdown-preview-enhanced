@@ -1,6 +1,6 @@
 # Markdown Olarak Kaydet
 
-**Markdown Preview Enhanced**, **GitHub Flavored Markdown**'a derlemeyi destekler; böylece dışa aktarılan markdown dosyası tüm grafikleri (png görseli olarak), code chunk'ları (gizle ve yalnızca sonuçları dahil et), matematik dizgilerini (görsel olarak göster) vb. içerecek ve GitHub'da yayımlanabilecektir.
+**Markdown Preview Enhanced**, **GitHub Flavored Markdown**'a derlemeyi destekler; böylece dışa aktarılan markdown dosyası tüm grafikleri (png görseli olarak), code chunk'ları (gizle ve yalnızca sonuçları dahil et), matematik dizgilerini (görsel olarak göster) vb. içerir ve GitHub'da yayımlanabilir.
 
 ## Kullanım
 

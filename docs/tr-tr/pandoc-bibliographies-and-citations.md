@@ -83,7 +83,7 @@ Kaynakça bu başlığın ardına eklenecektir.
 
 ### Atıf Sözdizimi
 
-Atıflar köşeli parantezlerin içine girer ve noktalı virgülle ayrılır. Her atıfın veritabanından '@' + atıf tanımlayıcısından oluşan bir anahtarı olmalı ve isteğe bağlı olarak önek, bulucu ve sonek içerebilir. İşte bazı örnekler:
+Atıflar köşeli parantezlerin içine girer ve noktalı virgülle ayrılır. Her atıfın, veritabanındaki atıf tanımlayıcısından ve onun önündeki '@' işaretinden oluşan bir anahtarı olmalı; atıf isteğe bağlı olarak bir önek, bir bulucu ve bir sonek içerebilir. İşte bazı örnekler:
 
 ```
 Blah blah [bkz. @doe99, ss. 33-35; ayrıca @smith04, böl. 1].

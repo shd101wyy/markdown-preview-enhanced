@@ -2,8 +2,8 @@
 
 **Markdown Preview Enhanced**, `RStudio Markdown`'a benzer şekilde çalışan `pandoc document export` özelliğini destekler.  
 Bu özelliği kullanmak için [pandoc](https://pandoc.org/)'un kurulu olması gerekir.  
-Pandoc kurulum talimatları [burada](https://pandoc.org/installing.html) bulunabilir.  
-Önizlemede sağ tıklayarak `pandoc document export` özelliğini kullanabilir, bağlam menüsünde görebilirsiniz.
+Pandoc'un kurulum talimatları [burada](https://pandoc.org/installing.html) bulunabilir.  
+Önizlemede sağ tıklayarak `pandoc document export` özelliğini kullanabilirsiniz; bunu bağlam menüsünde göreceksiniz.
 
 ---
 
@@ -12,7 +12,7 @@ Pandoc kurulum talimatları [burada](https://pandoc.org/installing.html) bulunab
 Varsayılan olarak **Markdown Preview Enhanced**, markdown'ı ayrıştırmak için [markdown-it](https://github.com/markdown-it/markdown-it) kullanır.  
 `markdownParser` ayarından `pandoc` ayrıştırıcısına da geçebilirsiniz. `pandoc` ayrıştırıcısı, VS Code for the Web'de kullanılamaz.
 
-![Screen Shot 2017-03-07 at 10.05.25 PM](https://i.imgur.com/NdCJBgR.png)
+![Screen Shot 2017-03-07 at 10:05.25 PM](https://i.imgur.com/NdCJBgR.png)
 
 Front-matter yazarak bireysel dosyalar için pandoc argümanları da ayarlayabilirsiniz:
 
@@ -22,7 +22,7 @@ pandoc_args: ["--toc", "--toc-depth=2"]
 ---
 ```
 
-Bir notun `pandoc_args` değeri yalnızca `enableScriptExecution` ayarı açıkken kullanılır; çünkü notun, pandoc'un hangi programları çalıştıracağını seçmesine izin verir. `pandocArguments` ayarı ise her zaman kullanılır.
+Bir notun `pandoc_args` değeri yalnızca `enableScriptExecution` ayarı açıkken kullanılır, çünkü notun pandoc'un hangi programları çalıştıracağını seçmesine izin verir. `pandocArguments` ayarı ise her zaman kullanılır.
 
 Front-matter'da `references` veya `bibliography` varsa `--citeproc` otomatik olarak eklenecektir.
 
@@ -66,7 +66,7 @@ export_on_save:
 
 ```
 
-Böylece markdown kaynak dosyanızı her kaydettiğinizde pandoc çalışacaktır. Bu, `enableScriptExecution` ayarına tabidir: onun olmadan bir kayıt, pandoc dışa aktarmasını başlatmaz.
+Böylece markdown kaynak dosyanızı her kaydettiğinizde pandoc çalışacaktır. Bu, `enableScriptExecution` ayarına bağlıdır: bu ayar olmadan bir kayıt pandoc dışa aktarmasını başlatmaz.
 
 ## Makaleler
 

@@ -3,15 +3,15 @@
 1. **Bu uzantıyı bulamıyorum?**  
    Lütfen tam adını arayın: `markdown-preview-enhanced`.
 
-2. **Bir html dosyası dışa aktardım ve kendi uzak sunucumda dağıtmak istiyorum. Ancak matematik dizgisi (MathJax veya KaTeX) çalışmıyor, ne yapmalıyım?**  
-   `HTML (offline)` ile dışa aktarın: betikleri ve stilleri dosyanın içine koyar. O zaman bile MathJax bir CDN'den yüklenir, bu yüzden okuyucunun onun için çevrimiçi olması gerekir. KaTeX ile matematiğin ihtiyaç duyduğu her şey dosyanın içindedir.
+2. **Bir HTML dosyası dışa aktardım ve kendi uzak sunucumda dağıtmak istiyorum. Ancak matematik dizgisi (MathJax veya KaTeX) çalışmıyor, ne yapmalıyım?**  
+   `HTML (offline)` ile dışa aktarın: betikleri ve stilleri dosyanın içine koyar. O zaman bile MathJax bir CDN'den yüklenir, bu yüzden okuyucunun bunun için çevrimiçi olması gerekir. KaTeX ile matematiğin ihtiyaç duyduğu her şey dosyanın içindedir.
 
-3. **Bir sunum html dosyası dışa aktardım ve Github Page'ime koymak veya uzaktan dağıtmak istiyorum?**  
+3. **Bir sunum HTML dosyası dışa aktardım ve GitHub Pages'te yayımlamak veya uzaktan dağıtmak istiyorum?**  
    Lütfen son soruya bakın.
 
 4. **Koyu stil önizlemeyi nasıl alabilirim?**  
    Önizlemeye sağ tıklayın, ardından `Preview Theme`'i ve koyu bir temayı seçin. Ya da `previewTheme` ayarını değiştirin.  
-   `previewColorScheme` ayarı, önizlemenin açık ve koyu teması arasında VS Code'un ya da sistemin renk temasıyla geçiş yapar.  
+   `previewColorScheme` ayarı, önizlemenin açık ve koyu temasını VS Code'un ya da sistemin renk temasına göre değiştirir.  
    Ayrıca `Markdown Preview Enhanced: Customize CSS (Global)` komutunu çalıştırıp `style.less` dosyasını değiştirebilirsiniz. [CSS Özelleştirme](customize-css.md) sayfasına bakın.
 
 5. **Önizleme çok çok yavaş?**  

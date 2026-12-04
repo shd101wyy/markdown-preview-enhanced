@@ -6,7 +6,7 @@ Bu paketi kurmanın birkaç yolu vardır.
 
 **vscode** editörünü açın, ardından `Extensions` bölümünde `markdown-preview-enhanced` arayın ve `Install` düğmesine tıklayın. Uzantı, VS Code `1.82` veya üstünü gerektirir.
 
-Bu uzantıyı Web için VS Code'a da kurabilirsiniz. Sadece [Web için VS Code](https://vscode.dev/)'u açın, ardından `Extensions` bölümünde `markdown-preview-enhanced` arayın ve `Install` düğmesine tıklayın.
+Bu uzantıyı VS Code for the Web'e de kurabilirsiniz. Sadece [VS Code for the Web](https://vscode.dev/)'i açın, ardından `Extensions` bölümünde `markdown-preview-enhanced` arayın ve `Install` düğmesine tıklayın.
 
 ![screen shot 2017-07-14 at 12 23 32 am](https://user-images.githubusercontent.com/1908863/28199365-bb03a570-682a-11e7-8f65-d7d2b258d583.png)
 

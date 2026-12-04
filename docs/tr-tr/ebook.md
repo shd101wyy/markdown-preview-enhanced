@@ -54,7 +54,7 @@ ebook:
 
 # Önsöz
 
-Bu önsözdür, zorunlu değildir.
+Bu bir önsözdür, zorunlu değildir.
 
 # İçindekiler
 
@@ -76,7 +76,7 @@ E-kitabı dışa aktarmak için önizleme açıkken `SUMMARY.md`'yi açın. Ard�
 ### Meta Veriler
 
 - **theme**
-  e-Kitap için kullanılacak tema, varsayılan olarak önizleme teması kullanılır. Mevcut temaların listesi [bu belgede](https://github.com/shd101wyy/crossnote/#notebook-configuration) `previewTheme` bölümünde bulunabilir.
+  e-Kitap için kullanılacak tema; varsayılan olarak önizleme teması kullanılır. Mevcut temaların listesi [bu belgede](https://github.com/shd101wyy/crossnote/#notebook-configuration) `previewTheme` bölümünde bulunabilir.
 - **title**  
   kitabınızın başlığı
 - **authors**  
@@ -115,7 +115,7 @@ ebook:
 
 ### Görünüm ve His
 
-Çıktının görünümünü ve hissini kontrol etmeye yardımcı olmak için aşağıdaki seçenekler sunulmaktadır:
+Çıktının görünümünü ve hissini kontrol etmeye yardımcı olmak için aşağıdaki seçenekler sunulur:
 
 - **asciiize** `[true/false]`  
   `varsayılan: false`, Unicode karakterleri ASCII gösterimine dönüştürür. Dikkatli kullanın çünkü bu unicode karakterleri ASCII ile değiştirecektir.

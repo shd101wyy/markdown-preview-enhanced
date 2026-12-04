@@ -5,7 +5,7 @@ Pull request göndermekten, sorun bildirmekten veya yeni özellik istemekten çe
 ## Bu Paketi VS Code için Geliştirme
 
 - Uzantı [vscode-markdown-preview-enhanced](https://github.com/shd101wyy/vscode-markdown-preview-enhanced)'dir. Klonlayın, `pnpm install` komutunu çalıştırın, klasörü **vscode**'da açın ve hata ayıklamaya başlayın.
-- Markdown'ın işlenmesi — önizlemenin kendisi, diyagramlar, matematik, dışa aktarmalar — motoru [crossnote](https://github.com/shd101wyy/crossnote) tarafından yapılır. Önizlemenin gösterdiği şeydeki bir değişiklik orada yapılan bir değişikliktir; uzantı onu bir bağımlılık olarak yükler.
+- Markdown'ın işlenmesi — önizlemenin kendisi, diyagramlar, matematik, dışa aktarmalar — motoru [crossnote](https://github.com/shd101wyy/crossnote) tarafından yapılır. Önizlemenin gösterdiğinde bir değişiklik, orada yapılan bir değişikliktir; uzantı onu bir bağımlılık olarak yükler.
 
 Her iki depo da nasıl derleneceklerini ve test edileceklerini kendi `AGENTS.md` dosyalarında anlatır.
 

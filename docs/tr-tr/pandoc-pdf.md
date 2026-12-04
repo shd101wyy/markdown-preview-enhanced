@@ -138,7 +138,7 @@ output:
 
 ### Dahil Et
 
-Ek LaTeX yönergeleri ve/veya içerik ekleyerek veya temel pandoc şablonunu tamamen değiştirerek PDF çıktısının daha gelişmiş özelleştirilmesini yapabilirsiniz. Belge başlığına veya belge gövdesinden önce/sonra içerik eklemek için `includes` seçeneğini şu şekilde kullanın:
+Ek LaTeX yönergeleri ve/veya içerik ekleyerek veya temel pandoc şablonunu tamamen değiştirerek PDF çıktısının daha gelişmiş özelleştirilmesini yapabilirsiniz. Belge başlığına ya da belge gövdesinin önüne veya arkasına içerik eklemek için `includes` seçeneğini şu şekilde kullanın:
 
 ```yaml
 ---
@@ -185,7 +185,7 @@ output:
 
 ## Paylaşılan Seçenekler
 
-Bir dizin içindeki birden fazla belge tarafından paylaşılacak varsayılan seçenekler belirtmek istiyorsanız, dizin içine `_output.yaml` adlı bir dosya ekleyebilirsiniz. Bu dosyada YAML sınırlayıcı veya çevreleyici output nesnesi kullanılmadığına dikkat edin. Örneğin:
+Bir dizin içindeki birden fazla belge tarafından paylaşılacak varsayılan seçenekler belirtmek istiyorsanız, dizin içine `_output.yaml` adlı bir dosya ekleyebilirsiniz. Bu dosyada YAML sınırlayıcısı ya da çevreleyen bir output nesnesi kullanılmadığına dikkat edin. Örneğin:
 
 **\_output.yaml**
 

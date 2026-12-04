@@ -10,7 +10,7 @@ Sadece
 
 kolay, değil mi :)
 
-`<!-- @import "your_file" -->` da geçerlidir. Tek bir satıra yazılmak zorundadır.
+`<!-- @import "your_file" -->` da geçerlidir. Tek bir satırda yazılmalıdır.
 
 Ya da
 
@@ -81,17 +81,6 @@ Ancak büyük PDF dosyalarını içe aktarmanız önerilmez.
 - **page_begin**, **page_end**
   Dahil. Örneğin `{page_begin=2 page_end=4}`, 2, 3, 4 numaralı sayfaları görüntüler.
 
-## Bir Markdown Dosyasının Bir Bölümünü İçe Aktarma
-
-Bir Markdown dosyasının bir başlığı ya da bir bloğu kendi başına içe aktarılabilir:
-
-```markdown
-@import "test.md#Heading"
-@import "test.md#^block-id"
-```
-
-Başlık, kendisine ait olan her şeyle birlikte içe aktarılır; aynı ya da daha yüksek düzeydeki bir sonraki başlığa kadar. Blok, `^block-id`'yi taşıyan paragraftır; [Blok Referansları](markdown-basics.md?id=blok-referansları-block-id) sayfasına bakın.
-
 ## Kod Bloğu Olarak Zorla
 
 ```markdown
@@ -112,6 +101,17 @@ Başlık, kendisine ait olan her şeyle birlikte içe aktarılır; aynı ya da d
 @import "test.md" {line_begin=2 line_end=10}
 @import "test.md" {line_end=-4}
 ```
+
+## Bir Markdown Dosyasının Bir Bölümünü İçe Aktarma
+
+Bir Markdown dosyasının bir başlığı ya da bir bloğu kendi başına içe aktarılabilir:
+
+```markdown
+@import "test.md#Heading"
+@import "test.md#^block-id"
+```
+
+Başlık, kendisine ait olan her şeyle birlikte içe aktarılır; aynı ya da daha yüksek düzeydeki bir sonraki başlığa kadar. Blok, `^block-id`'yi taşıyan paragraftır; [Blok Referansları](markdown-basics.md?id=blok-referansları-block-id) sayfasına bakın.
 
 ## Dosyayı Code Chunk Olarak İçe Aktarma
 

@@ -1,6 +1,6 @@
 # AI Çevirisi
 
-Markdown Preview Enhanced, bir notun önizlemesini, seçtiğiniz bir yapay zekâ (AI) sağlayıcısıyla Çince'ye çevrilmiş olarak gösterebilir. Çeviri, önizlemede özgün metnin yerini alır; dosyanın kendisi değişmez.
+Markdown Preview Enhanced, bir notun önizlemesini seçtiğiniz bir yapay zekâ (AI) sağlayıcısının Çince'ye çevirdiği hâliyle gösterebilir. Çeviri, önizlemede özgün metnin yerini alır; dosyanın kendisi değişmez.
 
 ## Kurulum
 
@@ -13,7 +13,7 @@ Bir notu çevirene kadar sağlayıcıya hiçbir şey gönderilmez.
 
 Bir notun önizlemesini açın, ardından `Markdown Preview Enhanced: Translate Current Preview` komutunu çalıştırın ya da önizlemeye sağ tıklayıp `Translate` seçin.
 
-- Bir notun ilk çevirisi, tüm belgeyi tek bir istekte gönderir. Önizleme, çeviri gelirken onu gösterir.
+- Bir notun ilk çevirisi tüm belgeyi tek bir istekte gönderir. Önizleme, çeviri gelirken onu gösterir.
 - Sonraki bir çeviri yalnızca son çeviriden sonra değişen blokları gönderir. Çevrilmiş bloklar, onları çeviren sağlayıcı ve model için [global yapılandırma klasörünün](config.md) `ai-translation-cache/blocks` klasöründe önbelleğe alınır.
 - Önizlemenin içindekiler tablosu, çevrilmiş belgeninkidir. [Dışa aktarmalar](html.md) dosyayı diskteki hâliyle yazar; çeviri dışa aktarılmaz.
 - İstekler `MPE AI Translation` çıkış kanalına (output channel) yazılır.
