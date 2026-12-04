@@ -166,13 +166,13 @@ puts markdown.to_html
 
 例如：
 
-    ```javascript {.line-numbers}
-    function add(x, y) {
-      return x + y
-    }
-    ```
-
-將會得到下面的顯示效果：
+````markdown
+```javascript {.line-numbers}
+function add(x, y) {
+  return x + y;
+}
+```
+````
 
 ![screen shot 2017-07-14 at 1 20 27 am](https://user-images.githubusercontent.com/1908863/28200587-a8582b0a-6832-11e7-83a7-6c3bb011322f.png)
 
@@ -201,6 +201,8 @@ puts markdown.to_html
 ```
 
 ### 表格
+
+你可以把一系列單詞組合起來，用連字符 `-` 分隔（位於第一行的下方），然後用管道符 `|` 分隔每一列，以此建立表格：
 
 <!-- prettier-ignore -->
 ```markdown
@@ -292,37 +294,42 @@ CriticMarkup 缺省是禁用的，你可以通過插件設置來啟動它。
 > 自 vscode-mpe 0.8.25 / crossnote 0.9.23 起支援。Obsidian 風格的筆記連結。
 
 ```markdown
-[[Note]]                       <!-- 連結到 Note（預設解析為 Note.md） -->
-[[Note|顯示文字]]              <!-- 自訂顯示文字的連結 -->
-[[Note#Heading]]               <!-- 連結到 Note 中的某個標題 -->
-[[Note^block-id]]              <!-- 連結到 Note 中的某個 ^block-id -->
-[[Note#Heading^block-id]]      <!-- 同時指定標題 + 區塊引用 -->
-[[#Heading]]                   <!-- 連結到目前筆記中的標題 -->
-[[^block-id]]                  <!-- 連結到目前筆記中的區塊 -->
+[[Note]] <!-- 連結到 Note（預設解析為 Note.md） -->
+[[Note|顯示文字]] <!-- 自訂顯示文字的連結 -->
+[[Note#Heading]] <!-- 連結到 Note 中的某個標題 -->
+[[Note^block-id]] <!-- 連結到 Note 中的某個 ^block-id -->
+[[Note#Heading^block-id]] <!-- 同時指定標題 + 區塊引用 -->
+[[#Heading]] <!-- 連結到目前筆記中的標題 -->
+[[^block-id]] <!-- 連結到目前筆記中的區塊 -->
 ```
 
 在預覽中點擊任一 wiki 連結即可跳轉。在編輯器中按住 alt 點擊（macOS 為 Ctrl+點擊）以跟隨連結。將滑鼠懸停在 wiki 連結上可預覽目標內容（整篇檔案開頭、標題所在小節，或被引用的區塊——視連結所指而定）。
 
 如果點擊 `[[NewNote]]` 而 `NewNote.md` 尚未存在,則會自動建立一個帶有 `# NewNote` 佔位標題的新檔案並開啟它——與 Obsidian 的「點擊建立」一致。
 
-設定項目（位於 notebook config 中）:
+設定：
 
+- `enableWikiLinkSyntax`（預設 `true`）——關閉 `[[...]]` 語法。檔案的嵌入仍然有效。
+- `wikiLinkResolution`（預設 `relative`）——未指名資料夾的連結在哪裡尋找：目前筆記旁邊（`relative`），工作區中任何地方以最短路徑（`shortest`），或從工作區的根目錄（`absolute`）。以 `/` 開頭的連結始終從根目錄開始。
 - `wikiLinkTargetFileExtension`（預設 `.md`）——當連結未指定副檔名時附加的副檔名。對於非 `.md` 的筆記本,可設為 `.markdown` / `.mdx` / `.qmd` 等。
-- `useGitHubStylePipedLink`（預設 `false`）——為 `true` 時,順序為 `[[顯示文字|連結]]`（GitHub 風格）;為 `false` 時為 `[[連結|顯示文字]]`（Obsidian / 維基百科風格）。
+- `useGitHubStylePipedLink`（預設 `false`）——為 `true` 時,順序為 `[[display|link]]`（GitHub 風格）;為 `false` 時為 `[[link|display]]`（Obsidian / 維基百科風格）。
+- `wikiLinkTargetFileNameChangeCase`（預設 `none`）——改變連結所指檔案名稱的大小寫形式，例如設為 `kebabCase`。
+
+所有這些都記錄在[設定](zh-tw/settings.md)中。
 
 ### 筆記嵌入（`![[…]]`）
 
 帶 `!` 前綴的寫法會將目標內容直接嵌入到目前位置:
 
 ```markdown
-![[Note]]                      <!-- 嵌入整篇筆記 -->
-![[Note#Heading]]              <!-- 僅嵌入對應的標題小節 -->
-![[Note^block-id]]             <!-- 僅嵌入對應的區塊 -->
-![[Note|要顯示的標題]]         <!-- 嵌入並自訂顯示標題 -->
-![[image.png]]                 <!-- 一般圖片嵌入（支援各種圖片副檔名） -->
+![[Note]] <!-- 嵌入整篇筆記 -->
+![[Note#Heading]] <!-- 僅嵌入對應的標題小節 -->
+![[Note^block-id]] <!-- 僅嵌入對應的區塊 -->
+![[Note|要顯示的標題]] <!-- 嵌入筆記；對圖片而言，標題是它的 alt 文字 -->
+![[image.png]] <!-- 一般圖片嵌入（支援各種圖片副檔名） -->
 ```
 
-遞迴層級上限為 3 層——即使形成嵌入循環也不會撐爆預覽。
+嵌入最多可以嵌套 3 層——自我嵌入的筆記會在那裡停止，並且預覽會顯示警告。`[[Note]]` 連結和 `![[Note]]` 嵌入同時也是 `Note` 的[反向連結](zh-tw/backlinks-and-graph.md)。
 
 ### 區塊引用（`^block-id`）
 
@@ -351,7 +358,7 @@ CriticMarkup 缺省是禁用的，你可以通過插件設置來啟動它。
 ```
 
 - 透過 `/` 實作**巢狀標籤**:`#parent/child`,可以更深（`#a/b/c`）。
-- 行首僅有 `#` 時不會觸發標籤（所以 `# 標題`、`## 標題` 等正常運作）。
+- 行首僅有 `#` 時不會觸發標籤（所以 `# Heading`、`## Heading` 等正常運作）。
 - 在預覽中點擊某個標籤,會開啟 Quick Pick 列出所有提及該標籤的筆記。
 - 透過 `enableTagSyntax` 設定（預設 `true`）開關此功能。
 
@@ -360,4 +367,4 @@ CriticMarkup 缺省是禁用的，你可以通過插件設置來啟動它。
 - [Mastering Markdown](https://guides.github.com/features/mastering-markdown/)
 - [Daring Fireball: Markdown Basics](https://daringfireball.net/projects/markdown/basics)
 
-[➔ 數學](zh-tw/math.md)
+[➔ 反向連結與圖譜檢視](zh-tw/backlinks-and-graph.md)

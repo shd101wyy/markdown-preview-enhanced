@@ -86,7 +86,7 @@ class: "my-class1 my-class2"
 }
 
 .markdown-preview.markdown-preview {
-  font-family: "your-font-family" sans-serif;
+  font-family: "your-font-family", sans-serif;
 
   h1,
   h2,
@@ -96,9 +96,11 @@ class: "my-class1 my-class2"
   h6,
   pre,
   code {
-    font-family: "your-font-family" sans-serif;
+    font-family: "your-font-family", sans-serif;
   }
 }
 ```
 
 > 推薦使用在線的字體，例如從 google fonts 獲得。
+
+[➔ 擴展 Markdown Parser](zh-tw/extend-parser.md)

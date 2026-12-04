@@ -4,14 +4,32 @@
 
 Markdown Preview Enhanced 使用 [reveal.js](https://github.com/hakimel/reveal.js) 來渲染漂亮的幻燈片。
 
-[點擊這裡](https://rawgit.com/shd101wyy/markdown-preview-enhanced/master/docs/presentation-intro.html) 查看相關的介紹。
+[點擊這裡](https://shd101wyy.github.io/markdown-preview-enhanced/presentation-intro.html)查看相關的介紹（**推薦**）。它是把幻燈片 [`presentation-intro.md`](presentation-intro.md) 導出成 HTML 後的結果。
 
 ![presentation](https://user-images.githubusercontent.com/1908863/28202176-caf103c4-6839-11e7-8776-942679f3698b.gif)
 
+## 幻燈片
+
+執行 `Markdown Preview Enhanced: Insert New Slide`，或者自己寫下標記：`<!-- slide -->` 註釋之後的所有內容就是一張幻燈片。只要檔案中出現了幻燈片，預覽就會變成幻燈片。
+
+```markdown
+<!-- slide -->
+
+在這裡編寫你的幻燈片。。。
+
+<!-- slide -->
+
+## 第二張幻燈片
+```
+
+- 第一個 `<!-- slide -->` 之前的內容不會顯示。
+- `<!-- slide vertical=true -->` 會建立一張位於前一張幻燈片下方的幻燈片。
+- 在預覽中按 <kbd>esc</kbd> 可以一次看到所有幻燈片。
+
 ## Presentation Front-Matter
 
-你可以通過 `front-matter` 來設置你的幻燈片。  
-你需要將你的設置寫在 `presentation` 部分下。  
+你可以通過添加 front-matter 來配置你的幻燈片。  
+你需要把設定寫在 `presentation` 部分之下。  
 例如：
 
 ```markdown
@@ -26,9 +44,11 @@ presentation:
 在這裡編寫你的幻燈片。。。
 ```
 
-這個幻燈片將會擁有 `800x600` 的大小。
+上面的幻燈片將會擁有 `800x600` 的大小。
 
 ### 設置
+
+整個 `presentation` 區塊會被傳給 reveal.js，所以 [reveal.js 的每一個選項](https://revealjs.com/config/)都有效。例如：
 
 ```yaml
 ---
@@ -37,7 +57,9 @@ presentation:
   # === 可選的主題 ===
   # "beige.css"
   # "black.css"
+  # "black-contrast.css"
   # "blood.css"
+  # "dracula.css"
   # "league.css"
   # "moon.css"
   # "night.css"
@@ -45,137 +67,133 @@ presentation:
   # "simple.css"
   # "sky.css"
   # "solarized.css"
+  # "vscode.css"
   # "white.css"
+  # "white-contrast.css"
   # "none.css"
   theme: white.css
 
-  # The "normal" size of the presentation, aspect ratio will be preserved
-  # when the presentation is scaled to fit different resolutions. Can be
-  # specified using percentage units.
+  # presentation 的「正常」大小。當 presentation 被縮放以適應
+  # 不同的解析度時，會保持長寬比。可以使用百分比單位。
   width: 960
   height: 700
 
-  # Factor of the display size that should remain empty around the content
+  # 顯示大小中應該在內容周圍留空的比例
   margin: 0.1
 
-  # Bounds for smallest/largest possible scale to apply to content
+  # 內容可套用的最小／最大縮放範圍
   minScale: 0.2
   maxScale: 1.5
 
-  # Display controls in the bottom right corner
+  # 在右下角顯示控制按鈕
   controls: true
 
-  # Display a presentation progress bar
+  # 顯示 presentation 進度條
   progress: true
 
-  # Display the page number of the current slide
+  # 顯示目前幻燈片的頁碼
   slideNumber: false
 
-  # Push each slide change to the browser history
+  # 把每次幻燈片變更推入瀏覽器歷史
   history: false
 
-  # Enable keyboard shortcuts for navigation
+  # 啟用導航用的鍵盤快捷鍵
   keyboard: true
 
-  # Enable the slide overview mode
+  # 啟用幻燈片總覽模式
   overview: true
 
-  # Vertical centering of slides
+  # 幻燈片垂直置中
   center: true
 
-  # Enables touch navigation on devices with touch input
+  # 在有觸控輸入的裝置上啟用觸控導航
   touch: true
 
-  # Loop the presentation
+  # 循環播放 presentation
   loop: false
 
-  # Change the presentation direction to be RTL
+  # 把 presentation 的方向改為 RTL
   rtl: false
 
-  # Randomizes the order of slides each time the presentation loads
+  # 每次載入 presentation 時隨機排列幻燈片的順序
   shuffle: false
 
-  # Turns fragments on and off globally
+  # 全域開關 fragments
   fragments: true
 
-  # Flags if the presentation is running in an embedded mode,
-  # i.e. contained within a limited portion of the screen
+  # 表示 presentation 是否以嵌入模式執行，
+  # 即包含在螢幕的有限區域內
   embedded: false
 
-  # Flags if we should show a help overlay when the questionmark
-  # key is pressed
+  # 表示按下問號鍵時是否顯示幫助浮層
   help: true
 
-  # Flags if speaker notes should be visible to all viewers
+  # 向所有觀眾顯示演講者備註。
+  # 在 PDF 導出中，"separate-page" 會把備註列印在單獨的頁面上。
   showNotes: false
 
-  # Number of milliseconds between automatically proceeding to the
-  # next slide, disabled when set to 0, this value can be overwritten
-  # by using a data-autoslide attribute on your slides
+  # 自動前進到下一張幻燈片之間的毫秒數，
+  # 設為 0 時停用；可以使用幻燈片上的
+  # data-autoslide 屬性覆寫這個值
   autoSlide: 0
 
-  # Stop auto-sliding after user input
+  # 使用者輸入後停止自動前進
   autoSlideStoppable: true
 
-  # Enable slide navigation via mouse wheel
+  # 啟用透過滑鼠滾輪導航幻燈片
   mouseWheel: false
 
-  # Hides the address bar on mobile devices
-  hideAddressBar: true
-
-  # Opens links in an iframe preview overlay
+  # 在 iframe 預覽浮層中打開連結
   previewLinks: false
 
-  # Transition style
-  transition: 'default' # none/fade/slide/convex/concave/zoom
+  # 轉場樣式
+  transition: "slide" # none/fade/slide/convex/concave/zoom
 
-  # Transition speed
-  transitionSpeed: 'default' # default/fast/slow
+  # 轉場速度
+  transitionSpeed: "default" # default/fast/slow
 
-  # Transition style for full page slide backgrounds
-  backgroundTransition: 'default' # none/fade/slide/convex/concave/zoom
+  # 整頁幻燈片背景的轉場樣式
+  backgroundTransition: "fade" # none/fade/slide/convex/concave/zoom
 
-  # Number of slides away from the current that are visible
+  # 距離目前幻燈片多少張之內是可見的
   viewDistance: 3
 
-  # Parallax background image
-  parallaxBackgroundImage: '' # e.g. "'https://s3.amazonaws.com/hakim-static/reveal-js/reveal-parallax-1.jpg'"
+  # 視差背景圖片
+  parallaxBackgroundImage: "" # e.g. "https://s3.amazonaws.com/hakim-static/reveal-js/reveal-parallax-1.jpg"
 
-  # Parallax background size
-  parallaxBackgroundSize: '' # CSS syntax, e.g. "2100px 900px"
+  # 視差背景大小
+  parallaxBackgroundSize: "" # CSS 語法，例如 "2100px 900px" - 目前只支援像素（不要使用 % 或 auto）
 
-  # Number of pixels to move the parallax background per slide
-  # - Calculated automatically unless specified
-  # - Set to 0 to disable movement along an axis
-  parallaxBackgroundHorizontal: null
-  parallaxBackgroundVertical: null
-
-  # Parallax background image
-  parallaxBackgroundImage: '' # e.g. "https://s3.amazonaws.com/hakim-static/reveal-js/reveal-parallax-1.jpg"
-
-  # Parallax background size
-  parallaxBackgroundSize: '' # CSS syntax, e.g. "2100px 900px" - currently only pixels are supported (don't use % or auto)
-
-  # Number of pixels to move the parallax background per slide
-  # - Calculated automatically unless specified
-  # - Set to 0 to disable movement along an axis
+  # 每張幻燈片視差背景移動的像素數
+  # - 未指定時自動計算
+  # - 設為 0 可停用沿某一軸的移動
   parallaxBackgroundHorizontal: 200
   parallaxBackgroundVertical: 50
 
-  # Enable Speake Notes
+  # 把演講者備註的外掛載入 HTML 導出，
+  # 這樣按 "s" 鍵就能打開演講者的視窗
   enableSpeakerNotes: false
 ---
+
 ```
+
+主題也可以從預覽的右鍵選單（`Reveal.js Theme`）更改；它會更改設定 `revealjsTheme`。
 
 ## 自定義幻燈片樣式
 
-你可以添加 `id` 以及 `class` 到一個特定的幻燈片：
+你可以像這樣給特定的幻燈片添加 `id` 以及 `class`：
 
 ```markdown
 <!-- slide id="my-id" class="my-class1 my-class2" -->
 ```
 
-或者你也可以自定義第 `nth` 個幻燈片，編寫你的 `less` 如下：
+其他屬性也會被寫到幻燈片上。reveal.js 會從這些屬性讀取幻燈片的背景、轉場和演講者備註：
+
+```markdown
+<!-- slide data-background-image="/assets/cover.jpg" data-transition="zoom" -->
+```
+
+或者如果你只想自定義第 `nth` 張幻燈片，可以像這樣修改你的 `less` 文件：
 
 ```less
 .markdown-preview.markdown-preview {
@@ -184,11 +202,45 @@ presentation:
     // 修改所有幻燈片
   }
 
-  // 自定義 presentation 樣式
   .slides > section:nth-child(1) {
     // 修改 `第 1 個幻燈片`
   }
 }
 ```
+
+## Fragments 與演講者備註
+
+若要讓一個清單的項目逐一出現，標記方式如下：
+
+```markdown
+- 第一個要點 <!-- .element: class="fragment" -->
+- 第二個要點
+- 第三個要點
+```
+
+演講者的備註可以寫成幻燈片的屬性，或者寫成幻燈片中 `aside` 裡的 Markdown：
+
+```markdown
+<!-- slide data-notes="先向大家問好。" -->
+
+<!-- slide -->
+
+<aside class="notes" data-markdown>
+
+這些**備註**僅供演講者查看。
+
+</aside>
+
+## 這張幻燈片
+```
+
+預覽不會顯示備註。備註會被各種導出使用：開啟 `enableSpeakerNotes` 時，HTML 導出會在演講者的視窗中顯示它們；設定了 `showNotes` 時，PDF 導出會把它們列印出來。
+
+## 導出
+
+- `Export` → `HTML (offline)` 會寫出一個包含整個幻燈片的檔案。在瀏覽器中打開它即可進行展示。
+- `Export` → `Chrome (Puppeteer)` → `PDF` 每張幻燈片列印一頁。
+- `PDF (Prince)` 無法列印幻燈片。它會給出一個連結代替：在 Chrome 中打開它，再從那裡列印頁面。
+- [pandoc](zh-tw/pandoc.md) 導出會省略幻燈片標記，而 [eBook](zh-tw/ebook.md) 導出不會把檔案做成幻燈片。
 
 [➔ Pandoc](zh-tw/pandoc.md)

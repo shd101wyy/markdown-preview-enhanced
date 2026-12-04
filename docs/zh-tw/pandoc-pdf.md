@@ -45,11 +45,11 @@ output:
 
 ```
 
-如果 `toc_depth` 沒有被定義，那麼默認 3 將會被使用。（意味著等級 1，2，已經 3 的標題將會被列舉在目錄中）。
+如果目錄的深度沒有被明確指定，那麼預設為 3（意味著等級 1，2，和 3 的標題都會被包含在目錄中）。
 
 _注意：_ 這個 TOC 和用 **Markdown Preview Enhanced** `<!-- toc -->` 生成的是不同的。
 
-You can add section numbering to headers using the `number_sections` option:
+你可以使用 `number_sections` 選項為標題添加章節編號：
 
 ```yaml
 ---
@@ -109,7 +109,7 @@ geometry: margin=1in
 
 ### LaTeX Packages for Citations
 
-By default, citations are processed through `pandoc-citeproc`, which works for all output formats. For PDF output, sometimes it is better to use LaTeX packages to process citations, such as `natbib` or `biblatex`. To use one of these packages, just set the option `citation_package` to be `natbib` or `biblatex`, e.g.
+預設情況下，引用由 pandoc 本身（`--citeproc`）處理，適用於所有輸出格式。對於 PDF 輸出，有時使用 LaTeX 套件來處理引用會更好，例如 `natbib` 或 `biblatex`。要使用其中一個套件，只需把選項 `citation_package` 設為 `natbib` 或 `biblatex`，例如
 
 ```yaml
 ---
@@ -124,7 +124,7 @@ output:
 
 ### LaTeX Engine
 
-默認情況下 PDF 文檔由 `pdflatex` 生成。你可以用 `latex_engine` 選項來定義你想用的引擎。支持的引擎有 `pdflatex`，`xelatex`，以及 `lualatex`。例如：
+預設情況下 PDF 文檔由 `pdflatex` 生成。你可以用 `latex_engine` 選項來指定你想用的引擎。可用的引擎有 "pdflatex"、"xelatex" 以及 "lualatex"。例如：
 
 ```yaml
 ---
@@ -138,7 +138,7 @@ output:
 
 ### Include
 
-You can do more advanced customization of PDF output by including additional LaTeX directives and/or content or by replacing the core pandoc template entirely. To include content in the document header or before/after the document body you use the `includes` option as follows:
+你可以通過包含額外的 LaTeX 指令和／或內容，或者完全替換 pandoc 的核心模板，來對 PDF 輸出做更高級的自定義。要在文檔的 header 中或文檔主體的前面／後面包含內容，可以如下使用 `includes` 選項：
 
 ```yaml
 ---
@@ -171,7 +171,7 @@ output:
 
 ### Pandoc Arguments
 
-If there are pandoc features you want to use that lack equivalents in the YAML options described above you can still use them by passing custom `pandoc_args`. For example:
+如果有一些 pandoc 的特性你想要使用，但上面的 YAML 選項中沒有對應的項，你仍然可以通過傳遞自定義的 `pandoc_args` 來使用它們。例如：
 
 ```yaml
 ---

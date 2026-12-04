@@ -6,11 +6,11 @@
 
 僅僅
 
-`@import "你的文件"`
+`@import "your_file"`
 
-就可以了，很簡單對吧～ <code>d(\`･∀･)b</code>
+就可以了，很簡單對吧～ <code>d(`･∀･)b</code>
 
-`<!-- @import "your_file" -->` 的寫法也是支持的。
+`<!-- @import "your_file" -->` 的寫法也是支持的。它必須寫在一行內。
 
 或者
 
@@ -33,14 +33,14 @@
 
 ## 支持的文件類型
 
-- `.jpeg(.jpg), .gif, .png, .apng, .svg, .bmp` 文件將會直接被當作 markdown 圖片被引用。
+- `.jpeg(.jpg), .gif, .png, .apng, .svg, .bmp, .webp, .avif` 文件將會直接被當作 markdown 圖片被引用。
 - `.csv` 文件將會被轉換成 markdown 表格。
-- `.mermaid` 將會被 mermaid 渲染。
+- `.mermaid` 和 `.pele` 將會被 mermaid 和 [pele](zh-tw/diagrams.md?id=pele) 渲染。
 - `.dot` 文件將會被 viz.js (graphviz) 渲染。
 - `.plantuml(.puml)` 文件將會被 PlantUML 渲染。
 - `.html` 將會直接被引入。
-- `.js` 將會被引用為 `<script src="你的 js 文件"></script>`。
-- `.less` 和 `.css` 將會被引用為 style。目前 `less` 只支持本地文件。`.css` 文件將會被引用為 `<link rel="stylesheet" href="你的 css 文件">`。
+- `.js` 將會被引用為 `<script src="your_js"></script>`。這需要設定 `enableScriptExecution`；在預覽中還需要設定 `enablePreviewScripts`。
+- `.less` 和 `.css` 將會被引用為 style。目前 `less` 只支持本地文件。`.css` 文件將會被引用為 `<link rel="stylesheet" href="your_css">`。
 - `.pdf` 文件將會被 `pdf2svg` 轉換為 `svg` 然後被引用。
 - `markdown` 將會被分析處理然後被引用。
 - 其他所有的文件都將被視為代碼塊。
@@ -102,6 +102,17 @@ Markdown Preview Enhanced 支持引用本地或者在線的 PDF 文件。
 @import "test.md" {line_begin=2 line_end=10}
 @import "test.md" {line_end=-4}
 ```
+
+## 導入 Markdown 檔案的一部分
+
+一個 Markdown 檔案的標題或一個區塊可以被單獨導入：
+
+```markdown
+@import "test.md#Heading"
+@import "test.md#^block-id"
+```
+
+標題會連同屬於它的所有內容一起被導入，直到下一個相同或更高層級的標題為止。區塊是帶有 `^block-id` 的那個段落；請參見[區塊引用](zh-tw/markdown-basics.md?id=區塊引用（block-id）)。
 
 ## 引用文件作為 Code Chunk
 

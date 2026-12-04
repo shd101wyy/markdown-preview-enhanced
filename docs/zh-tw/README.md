@@ -3,7 +3,7 @@
 **Markdown Preview Enhanced** 是一款為 [**Visual Studio Code**](https://marketplace.visualstudio.com/items?itemName=shd101wyy.markdown-preview-enhanced) 編輯器編寫的**超級強大的** Markdown 插件。
 這款插件意在讓你擁有飄逸的 Markdown 寫作體驗。
 
-如果妳感興趣的話，請同時嘗試壹下我們新的原型項目：[0xGG/crossnote](https://github.com/0xGG/crossnote)
+如果你想要請求新功能或回報 bug，請[在這裡](https://github.com/shd101wyy/vscode-markdown-preview-enhanced/issues)留言 ;)
 
 ![intro](https://user-images.githubusercontent.com/1908863/28227953-eb6eefa4-68a1-11e7-8769-96ea83facf3b.png)
 
@@ -15,6 +15,8 @@
 ## 特性
 
 - **自動編輯器及預覽滑動同步**
+- **[Wiki 連結、反向連結與圖譜檢視](zh-tw/backlinks-and-graph.md)**
+- 預覽的**[AI 翻譯](zh-tw/ai-translation.md)**
 - **[導入外部文件](zh-tw/file-imports.md)**
 - **[Code Chunk](zh-tw/code-chunk.md)**
 - **[Pandoc](zh-tw/pandoc.md)**
@@ -23,17 +25,18 @@
 - **[幻燈片](zh-tw/presentation.md)**
 - **[可擴展性](zh-tw/extend-parser.md)**
 - **[LaTeX 數學](zh-tw/math.md)**
-- 導出 **PDF**, **PNG**, 以及 **JPEG** 憑借 [Puppeteer](zh-tw/puppeteer.md)
-- 導出漂亮的 **HTML**（移動端支持）
+- 憑藉 [Puppeteer](zh-tw/puppeteer.md) 導出 **PDF**、**PNG** 和 **JPEG**
+- 導出漂亮的 **HTML**（支援行動裝置）
 - [編譯到 GitHub Flavored Markdown](zh-tw/markdown.md)
+- **[crossnote 伺服器與獨立 wiki](zh-tw/serve-and-wiki.md)**
 - [自定義預覽 CSS](zh-tw/customize-css.md)
 - [TOC](zh-tw/toc.md) 生成
-- [流程圖 / 時序圖 以及各種其他種類的圖形](zh-tw/diagrams.md)
+- [圖像](zh-tw/diagrams.md)：Mermaid、Pele、PlantUML、WaveDrom、GraphViz、Vega、D2、TikZ 等等
 - [嵌入 LaTeX, 渲染 TikZ, Chemfig 等圖形](zh-tw/code-chunk.md?id=latex)
 - Task List _(Github Flavored)_
-- 圖片助手
-- 腳注
-- Front Matter
+- [圖片助手](zh-tw/image-helper.md)
+- 在 VS Code 和 **VS Code for the Web** 中運行
+- 腳注、[Front Matter](zh-tw/markdown-basics.md) 以及許多[設定](zh-tw/settings.md)
 - 以及更多。。。
 
 ## 支持這個項目

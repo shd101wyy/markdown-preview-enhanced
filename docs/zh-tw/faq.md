@@ -1,16 +1,32 @@
 # FAQ
 
-1. **在 atom 的插件市場中找不到這個插件啊？**  
-   請搜索全稱 `markdown-preview-enhanced`。[#269](https://github.com/shd101wyy/markdown-preview-enhanced/issues/269)。
-1. **我導出了一個 html 文件，想把它放到我的服務器上。但是數學符號等不能正確顯示，該怎麼辦？**  
-   請確定導出 html 文件的時候，`Use CDN hosted resources` 這一選項勾上了。
-1. **我導出了一個 presentation 的 html 文件，想把它放到我的服務器上，但是無法正確顯示？**  
+1. **找不到這個擴充功能？**  
+   請搜尋它的全名：`markdown-preview-enhanced`。
+
+2. **我導出了一個 html 檔案，想把它部署到自己的遠端伺服器上，但是數學排版（MathJax 或 KaTeX）不能正常顯示，該怎麼辦？**  
+   用 `HTML (offline)` 導出：它會把腳本和樣式放進檔案裡。即使這樣，MathJax 仍然是從 CDN 載入的，所以讀者必須在線。KaTeX 所需的一切都在檔案裡。
+
+3. **我導出了一個 presentation 的 html 檔案，想把它放到我的 GitHub Page 上或遠端部署？**  
    請參考上一個問題。
-1. **我想用黑色的預覽主題，該怎麼做？**  
-   如果你想要你的預覽和你的 atom 編輯器風格顏色一致，你可以到該插件的設置中，更改 `Preview Theme` 項。  
-   還有一種方法是運行 `Markdown Preview Enhanced: Customize Css` 命令，然後修改 `style.less` 文件。[#68](https://github.com/shd101wyy/markdown-preview-enhanced/issues/68)，[#89](https://github.com/shd101wyy/markdown-preview-enhanced/issues/89)。
-1. **預覽特別特別卡，該怎麼做？**  
-   如果你的預覽特別卡，那麼可能是你的文件太大了，或者用到的數學式，畫的圖過多。  
-   這裡我建議關閉 `Live Update` 的功能。可以運行 `Markdown Preview Enhanced: Toggle Live Update` 來關閉（disable）。然後預覽就只會在你保存文件的時候刷新了，這樣就不會卡了。
-1. **快捷鍵沒用啊？**  
-   <kbd>cmd-shift-p</kbd> 然後選擇 `Key Binding Resolver: Toggle`。查看一下有沒有快捷鍵沖突，或者直接給我發個 issue。
+
+4. **我想要深色風格的預覽，該怎麼做？**  
+   右鍵點擊預覽，選擇 `Preview Theme` 和一個深色主題。或者更改設定 `previewTheme`。  
+   設定 `previewColorScheme` 會跟隨 VS Code 或系統的色彩主題，在預覽的淺色與深色主題之間切換。  
+   你也可以執行 `Markdown Preview Enhanced: Customize CSS (Global)` 命令，然後修改 `style.less` 檔案。請參見[自定義 CSS](zh-tw/customize-css.md)。
+
+5. **預覽特別特別卡，該怎麼做？**  
+   當你的 Markdown 檔案太大，或者寫了太多數學式或圖形時，可能會出現這種情況。  
+   所以我建議你關閉 `Live Update` 功能。  
+   可以執行 `Markdown Preview Enhanced: Toggle Live Update` 來關閉它。或者調高設定 `liveUpdateDebounceMs`。
+
+6. **快捷鍵沒用啊？**  
+   執行 `Preferences: Open Keyboard Shortcuts` 並搜尋該命令，看看是否有另一個命令占用了相同的按鍵。如果找不到原因，請在 GitHub 上發個 issue。
+
+7. **code chunk 運行不了？**  
+   只有當設定 `enableScriptExecution` 開啟時，code chunk 才會運行。請參見 [Code Chunk](zh-tw/code-chunk.md)。
+
+8. **PlantUML 圖像畫不出來？**  
+   擴充功能本身不附帶 `plantuml.jar`。請設定 `plantumlJarPath` 或 `plantumlServer`。請參見[圖像](zh-tw/diagrams.md)。
+
+9. **VS Code for the Web 中沒有提供某個導出？**  
+   Web 擴充功能無法運行程式，所以那裡沒有導出。請參見[VS Code 版安裝](zh-tw/vscode-installation.md)。

@@ -1,7 +1,7 @@
 # eBook 導出
 
 Inspired by _GitBook_  
-**Markdown Preview Enhanced** 可以導出 ePub，Mobi，PDF 的電子書。
+**Markdown Preview Enhanced** 可以導出 ePub，Mobi，PDF，HTML 的電子書。
 
 ![Screen Shot 2016-09-08 at 9.42.43 PM](https://ooo.0o0.ooo/2016/09/09/57d221c0a618a.png)
 
@@ -19,7 +19,7 @@ $ sudo ln -s ~/Applications/calibre.app/Contents/MacOS/ebook-convert /usr/local/
 
 **Windows**  
 下載並安裝 [Calibre Application](https://calibre-ebook.com/download)。  
-添加 `ebook-convert` 到你的系統路徑。
+把 `ebook-convert` 添加到你的 `$PATH`。
 
 ## eBook 例子
 
@@ -68,14 +68,16 @@ ebook:
 
 一般來講，最後一個列表會被視為目錄（TOC）。
 
+連結的標題會被用作章節的標題，連結的目標則是指向該章節檔案的路徑。
+
 ---
 
-如果你要導出一個電子書，打開你的主文件預覽，例如上面提到的 `SUMMARY.md`。然後右鍵點擊預覽，選擇 `Export to Disk`，然後選擇 `EBOOK` 選項。接著你就可以導出你的電子書了。
+如果你要導出一個電子書，在打開預覽的狀態下打開 `SUMMARY.md`。然後右鍵點擊預覽，選擇 `Export`，再選擇 `eBook`，然後選擇格式。此導出在 VS Code for the Web 中不可用。
 
 ### Metadata
 
 - **theme**
-  電子書的渲染主題。默認是使用預覽的主題。主題列表可以在[這個文檔](https://github.com/shd101wyy/crossnote/#notebook-configuration)中的 `previewTheme` 部分找到。
+  電子書的渲染主題。預設是使用預覽的主題。主題列表可以在[這個文檔](https://github.com/shd101wyy/crossnote/#notebook-configuration)中的 `previewTheme` 部分找到。
 - **title**  
   你的書的標題
 - **authors**  
@@ -95,13 +97,13 @@ ebook:
 - **isbn**  
   書的 ISBN
 - **tags**  
-  輸的標簽。應該用英文 `,` 隔開。
+  書的標籤。應該用英文逗號隔開。
 - **series**  
   書的系列。
 - **rating**  
   書的評價。應該是 1 到 5 之間的數字。
 - **include_toc**  
-  `默認：true` 是否包含主文件中所寫的目錄（TOC）。
+  `預設：true` 是否包含主文件中所寫的目錄（TOC）。
 
 例如：
 
@@ -117,23 +119,23 @@ ebook:
 下面的選項幫助你設置輸出的電子書的外觀：
 
 - **asciiize** `[true/false]`  
-  `默認：false`, 是否將 unicode 字符轉化為 ASCII 。請小心使用這一選項因為這將會將 unicode 字符轉化為 ASCII。
+  `預設：false`, 是否將 unicode 字符轉化為 ASCII 。請小心使用這一選項因為這將會將 unicode 字符轉化為 ASCII。
 - **base-font-size** `[number]`  
-  基本字體大小，單位 pts。所有的字體大小將會根據這個基本字體大小進行縮放。選擇大的字體意味著你輸出的內容的字體會更大。默認下，基本字體大小和你的 profile 設置中的相同。
+  基本字體大小，單位 pts。所有的字體大小將會根據這個基本字體大小進行縮放。選擇大的字體意味著你輸出的內容的字體會更大。預設下，基本字體大小和你的 profile 設置中的相同。
 - **disable-font-rescaling** `[true/false]`  
-  `默認：false` 禁掉所有字體的縮放。
+  `預設：false` 禁掉所有字體的縮放。
 - **line-height** `[number]`  
-  行間距，單位 pts。用於控制行與行之間的空隙大小。這個選項僅僅作用於沒有定義自己行間距的元素。在普遍情況下，小的行間距是最有用的。默認下，沒有行間距的操作。
+  行間距，單位 pts。用於控制行與行之間的空隙大小。這個選項僅僅作用於沒有定義自己行間距的元素。在普遍情況下，小的行間距是最有用的。預設下，沒有行間距的操作。
 - **margin-top** `[number]`  
-  `默認：72.0` Set the top margin in pts. Default is 72. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: 72 pts equals 1 inch
+  `預設：72.0` 設定上邊距，單位 pts。預設為 72。把它設為小於零的值將不會設定邊距（原文檔中的邊距設定將被保留）。註：72 pts 等於 1 inch
 - **margin-right** `[number]`  
-  `默認：72.0`
+  `預設：72.0`
 - **margin-bottom** `[number]`  
-  `默認：72.0`
+  `預設：72.0`
 - **margin-left** `[number]`  
-  `默認：72.0`
+  `預設：72.0`
 - **margin** `[number/array]`  
-  `默認：72.0`  
+  `預設：72.0`  
   你也可以同時定義 **margin top/right/bottom/left**。例如：
 
 ```yaml
@@ -184,7 +186,7 @@ ebook:
 - **no-default-epub-cover** `[true/false]`  
   通常情況下，如果你沒有提供書籍的封面 `(cover)`，那麼我們會自動為你生成一個包含書名，作者名等的封面。禁用這個選項將會禁止自動生成封面。
 - **no-svg-cover** `[true/false]`  
-  不使用 SVG 作為書籍封面。啟用這個選項如果你的 EPUB 將會被用於不支持 SVG 的設備，例如 iPhone 或者 JetBook Lite。沒有這個選項，上述的設備將會顯示空白頁。
+  不使用 SVG 作為書籍封面。啟用這個選項如果你的 EPUB 將會被用於不支援 SVG 的設備，例如 iPhone 或者 JetBook Lite。沒有這個選項，上述的設備將會顯示空白頁。
 - **pretty-print** `[true/false]`  
   如果啟用了這個選項，那麼輸出插件將會盡可能的生成人類可讀的文檔。可能對其他一些插件沒作用。
 
@@ -203,15 +205,15 @@ ebook:
 可進行的設置如下：
 
 - **paper-size**  
-  紙張的大小。這個選項將會覆蓋掉默認 profile 中的大小。默認是 letter。可選的選項有：`a0`，`a1`，`a2`，`a3`，`a4`，`a5`，`a6`，`b0`，`b1`，`b2`，`b3`，`b4`，`b5`，`b6`，`legal`，`letter`
+  紙張的大小。這個選項將會覆蓋掉預設 profile 中的大小。預設是 letter。可選的選項有：`a0`，`a1`，`a2`，`a3`，`a4`，`a5`，`a6`，`b0`，`b1`，`b2`，`b3`，`b4`，`b5`，`b6`，`legal`，`letter`
 - **default-font-size** `[number]`  
-  默認字體大小
+  預設字體大小
 - **footer-template**  
   為每個頁面的 footer 的模版。字符串 `_PAGENUM_`，`_TITLE_`，`_AUTHOR_` 已經 `_SECTION_` 將會被相應的值替代。
 - **header-template**  
   為每個頁面的 header 的模版。字符串 `_PAGENUM_`，`_TITLE_`，`_AUTHOR_` 已經 `_SECTION_` 將會被相應的值替代。
 - **page-numbers** `[true/false]`  
-  `默認：false`  
+  `預設：false`  
   添加頁碼到每一頁的底部。如果你定義了 `footer-template`，那麼 `footer-template` 會先被處理。
 - **pretty-print** `[true/false]`  
   如果啟用了這個選項，那麼輸出插件將會盡可能的生成人類可讀的文檔。可能對其他一些插件沒作用。
@@ -247,21 +249,20 @@ ebook:
 
 你可以在 [ebook-convert 手冊](https://manual.calibre-ebook.com/generated/en/ebook-convert.html) 中找到一系列的參數。
 
+`args` 會按它們書寫的原樣被傳給 `ebook-convert`。由保存啟動的導出只有在設定 `enableScriptExecution` 開啟時才會使用它們。
+
 ## 保存時自動導出
 
-Add the front-matter like below:
+添加 front-matter 如下：
 
 ```yaml
 ---
 export_on_save:
-  ebook: true
-  // or
-  ebook: "epub"
-  ebook: "pdf"
-  ebook: "mobi"
-  ebook: "html"
-  ebook: ["pdf", ...]
+  ebook: true # 保存時導出 ePub 檔案
+  # ebook: "pdf" # 或者 "epub"，"mobi"，"html"
+  # ebook: ["pdf", "html"] # 導出其中每一個
 ---
+
 ```
 
 這樣當你保存你的 markdown 文件時，電子書將會被自動導出。
@@ -269,7 +270,7 @@ export_on_save:
 ## 已知問題 & 局限
 
 - 這個特性還在開發中。
-- 所有由 `mermaid`，`PlantUML`，等 生成的 SVG 圖像將不會在電子書中工作。只有 `viz` 沒問題。
+- 由頁面腳本繪製的圖像——`mermaid`、`pele`、`wavedrom`，以及帶有 `interactive=true` 的 `Vega` 和 `Vega-lite`——在電子書中缺失。`PlantUML`、`GraphViz` 和靜態的 `Vega`、`Vega-lite` 圖像會被繪製。請參見[圖像](zh-tw/diagrams.md)。
 - 只有 **KaTeX** 可以在電子書中使用。  
   生成的電子書中的數學表達式無法在 **iBook** 顯示。
 - **PDF** 以及 **Mobi** 導出有些問題。

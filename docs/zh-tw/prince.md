@@ -5,21 +5,21 @@
 ## 安裝
 
 你需要事先安裝好 [prince](https://www.princexml.com/)。  
-對於 `macOS`，打開 terminal 終端然後運行一下命令：
+對於 `macOS`，打開 terminal 終端然後運行以下命令：
 
 ```sh
-brew install Caskroom/cask/prince
+brew install --cask prince
 ```
 
 ## 使用
 
-右鍵點擊預覽，然後選擇 `PDF (prince)`。
+右鍵點擊預覽，然後選擇 `PDF (Prince)`。檔案 `<name>.pdf` 會被寫在 Markdown 檔案的旁邊。
 
 ![screen shot 2017-07-14 at 1 44 23 am](https://user-images.githubusercontent.com/1908863/28201287-fb5ea8d0-6835-11e7-9bdb-2afb458ee5cc.png)
 
 ## 自定義 CSS
 
-<kbd>cmd-shift-p</kbd> 然後運行 `Markdown Preview Enhanced: Customize Css` 命令，添加以下的代碼：
+<kbd>cmd-shift-p</kbd> 然後運行 `Markdown Preview Enhanced: Customize CSS (Global)` 命令打開 `style.less` 文件後，添加並修改以下的代碼：
 
 ```less
 .markdown-preview.markdown-preview {
@@ -61,3 +61,4 @@ export_on_save:
 ## 已知問題
 
 - `KaTeX` 和 `MathJax` 無法工作。
+- [幻燈片](zh-tw/presentation.md)無法由 Prince 列印。請使用 [Chrome (Puppeteer) 導出](zh-tw/puppeteer.md)。
