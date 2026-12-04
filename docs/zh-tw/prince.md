@@ -1,6 +1,6 @@
 # Prince PDF 導出
 
-**Markdown Preview Enhanced** 支持 [prince](https://www.princexml.com/) pdf 文檔導出。
+**Markdown Preview Enhanced** 支援 [prince](https://www.princexml.com/) PDF 導出。
 
 ## 安裝
 
@@ -19,7 +19,7 @@ brew install --cask prince
 
 ## 自定義 CSS
 
-<kbd>cmd-shift-p</kbd> 然後運行 `Markdown Preview Enhanced: Customize CSS (Global)` 命令打開 `style.less` 文件後，添加並修改以下的代碼：
+<kbd>cmd-shift-p</kbd> 然後運行 `Markdown Preview Enhanced: Customize CSS (Global)` 命令打開 `style.less` 檔案後，添加並修改以下的代碼：
 
 ```less
 .markdown-preview.markdown-preview {
@@ -41,7 +41,7 @@ brew install --cask prince
 }
 ```
 
-更多信息請查看 [prince 用戶指南](https://www.princexml.com/doc/)。  
+更多資訊請查看 [prince 用戶指南](https://www.princexml.com/doc/)。  
 特別是 [page 樣式](https://www.princexml.com/doc/paged/#page-styles)。
 
 ## 保存時自動導出
@@ -56,7 +56,7 @@ export_on_save:
 
 ```
 
-這樣每次當你保存你的 markdown 文件時，Prince 將會自動運行生成 PDF 文件。
+這樣每次你保存 markdown 原始檔案時，都會生成 PDF 檔案。
 
 ## 已知問題
 

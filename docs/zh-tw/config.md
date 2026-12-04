@@ -4,14 +4,14 @@
 
 ## 全域
 
-有一個全域的 `config.js` 腳本，可用於配置 Markdown Preview Enhanced 擴充功能。您可以執行 `Markdown Preview Enhanced: Open Config Script (Global)` 命令來打開它。
+有一個全域的 `config.js` 腳本，可用於配置 Markdown Preview Enhanced 擴充功能。你可以執行 `Markdown Preview Enhanced: Open Config Script (Global)` 命令來打開它。
 
 - 對於 Windows，它位於 `%USERPROFILE%\.crossnote\config.js`。
 - 對於 macOS 和 Linux，如果設定了變數 `XDG_CONFIG_HOME`，它位於 `$XDG_CONFIG_HOME/crossnote/config.js`，否則位於 `$HOME/.local/state/crossnote/config.js`。
 
 設定 `configPath` 可以讓擴充功能指向另一個資料夾。
 
-以下是 `config.js` 腳本的示例：
+以下是 `config.js` 腳本的範例：
 
 ```javascript
 ({
@@ -33,11 +33,11 @@
 
 這個腳本必須求值為一個物件，所以它被寫在括號中。它在沙盒中執行：它既不能讀取檔案也不能執行程式，只有它返回的物件會被使用。
 
-您可以在此腳本中添加更多配置項。可用配置項的列表可以在[此處](https://github.com/shd101wyy/crossnote#notebook-configuration)找到。
+你可以在此腳本中添加更多配置項。可用配置項的列表可以在[此處](https://github.com/shd101wyy/crossnote#notebook-configuration)找到。
 
 ## 工作區
 
-您還可以為每個工作區配置 Markdown Preview Enhanced 擴充功能。您可以執行 `Markdown Preview Enhanced: Open Config Script (Workspace)` 命令來打開它。該檔案是工作區資料夾中的 `.crossnote/config.js`。它的值排在全域腳本的值之後。
+你還可以為每個工作區配置 Markdown Preview Enhanced 擴充功能。你可以執行 `Markdown Preview Enhanced: Open Config Script (Workspace)` 命令來打開它。該檔案是工作區資料夾中的 `.crossnote/config.js`。它的值排在全域腳本的值之後。
 
 工作區的其他檔案也在同一個 `.crossnote` 資料夾中。每個檔案都由一個 `Global` 和一個 `Workspace` 命令打開：
 
@@ -51,7 +51,7 @@
 
 ## `config.js` 不能設定的內容
 
-工作區的 `config.js` 屬於儲存庫的一部分，所以它不被信任可以在你的電腦上決定執行什麼。這些鍵只會從 VS Code 的[設定](zh-tw/settings.md)中讀取。設定了它們的 `config.js`（包括全域的）會被忽略：
+工作區的 `config.js` 屬於儲存庫的一部分，所以無法信任它來決定你的電腦上執行什麼。這些鍵只會從 VS Code 的[設定](zh-tw/settings.md)中讀取。設定了它們的 `config.js`（包括全域的）會被忽略：
 
 ```text
 enableScriptExecution, chromePath, pandocPath, imageMagickPath, markdownYoBinaryPath,

@@ -1,6 +1,6 @@
 # 保存為 Markdown
 
-**Markdown Preview Enhanced** 支援編譯到 **GitHub Flavored Markdown**。這麼做是為了使導出的 markdown 文件可以包含所有的繪制的圖形（為 png 圖片），code chunks，以及數學表達式（圖片形式）等等以方便於發布到 GitHub。
+**Markdown Preview Enhanced** 支援編譯成 **GitHub Flavored Markdown**，讓導出的 markdown 檔案可以包含所有圖表（以 png 圖片呈現）、code chunks（隱藏起來，只包含結果）、數學排版（以圖片呈現）等等，以便發布到 GitHub。
 
 ## 使用
 
@@ -24,22 +24,22 @@ markdown:
 ```
 
 **image_dir** `可選`  
-定義了哪裡將保存你的圖片。例如，`/assets` 意味著所有的圖片將會被保存到項目目錄下的 `assets` 文件夾內。如果 **image_dir** 沒有被定義，那麼設定 `imageFolderPath` 將會被使用。預設為 `/assets`。
+指定要把生成的圖片保存在哪裡。例如，`/assets` 表示所有圖片都會存到專案資料夾下的 `assets` 目錄中。如果沒有提供 **image_dir**，就會使用設定 `imageFolderPath`。預設為 `/assets`。
 
 **path** `可選`  
-定義了哪裡輸出你的 markdown 文件。如果 **path** 沒有被定義，`filename_.md` 將會被使用。
+指定要把你的 markdown 檔案輸出到哪裡。如果沒有指定 **path**，就會以 `filename_.md` 作為輸出檔案。
 
 **ignore_from_front_matter** `可選`  
-如果設置為 `false`，那麼 `markdown` 將會被包含於導出的文件中的 front-matter 中。
+如果設為 `false`，`markdown` 欄位就會被包含在 front-matter 中。
 
 **absolute_image_path** `可選`  
-是否使用絕對（相對於項目文件夾）圖片路徑。
+決定使用絕對還是相對的圖片路徑。
 
 數學表達式會變成來自設定 `mathRenderingOnlineService` 之服務的圖片。
 
-## 圖像
+## 圖表
 
-在預覽中由腳本繪製的圖像會被存成 PNG 圖片：`mermaid`、`pele`、`wavedrom`、`puml` 和 `plantuml`、`viz` 和 `dot`、`vega`、`vega-lite`。`d2`、`tikz`、`bitfield`、`wsd` 和 Kroki 圖像則保持為程式碼區塊。請參見[圖像](zh-tw/diagrams.md)。
+在預覽中由腳本繪製的圖表會被存成 PNG 圖片：`mermaid`、`pele`、`wavedrom`、`puml` 和 `plantuml`、`viz` 和 `dot`、`vega`、`vega-lite`。`d2`、`tikz`、`bitfield`、`wsd` 和 Kroki 圖表則保持為程式碼區塊。請參見[圖表](zh-tw/diagrams.md)。
 
 ## 保存時自動導出
 
@@ -53,7 +53,7 @@ export_on_save:
 
 ```
 
-這樣每次當你保存你的 markdown 文件時，目標 markdown 將會自動被導出。
+這樣每次你保存 markdown 原始檔案時，都會生成 markdown 檔案。
 
 ## 已知問題
 

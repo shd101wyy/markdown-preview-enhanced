@@ -38,7 +38,7 @@
 
 ![screen shot 2017-07-14 at 1 04 19 am](https://user-images.githubusercontent.com/1908863/28200243-78e1a10a-6830-11e7-836b-2defc528ee07.png)
 
-再例如，你想要使用 `<div class="mermaid"></div>` 的寫法來渲染 mermaid 圖形。
+再例如，你想要使用 `<div class="mermaid"></div>` 的寫法來渲染 mermaid 圖表。
 
 ```javascript
   onWillParseMarkdown: async function(markdown) {

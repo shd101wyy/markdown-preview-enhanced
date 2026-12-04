@@ -2,9 +2,9 @@
 
 ## 概覽
 
-創建 Word 文檔，你需要在 markdown 文件中的 front-matter 裡聲明 `beamer_presentation` 的輸出類型：  
-你可以用 `#` 以及 `##` 來分隔幻燈片（你還可以通過使用分隔符 (`---`) 來插入新的幻燈片）。
-例如，下面是一個簡單的例子：
+要從 **Markdown Preview Enhanced** 建立 Beamer 簡報，你需要在 markdown 文件中的 front-matter 裡聲明 `beamer_presentation` 的輸出類型。  
+你可以使用 `#` 和 `##` 標題標籤來建立按章節劃分的幻燈片（你也可以使用分割線 (`----`) 建立一張沒有標題的新幻燈片）。
+例如，下面是一個簡單的幻燈片範例：
 
 ```markdown
 ---
@@ -61,7 +61,7 @@ output:
 
 ## Incremental Bullets
 
-You can render bullets incrementally by adding the `incremental` option:
+你可以透過新增 `incremental` 選項來逐步渲染項目符號：
 
 ```yaml
 ---
@@ -72,7 +72,7 @@ output:
 
 ```
 
-If you want to render bullets incrementally for some slides but not others you can use this syntax:
+如果你只想讓某些幻燈片逐步渲染項目符號，而其他幻燈片不這樣，可以使用以下語法：
 
 ```markdown
 > - Eat eggs
@@ -81,7 +81,7 @@ If you want to render bullets incrementally for some slides but not others you c
 
 ## Themes
 
-You can specify Beamer themes using the `theme`, `colortheme`, and `fonttheme` options:
+你可以使用 `theme`、`colortheme` 和 `fonttheme` 選項來指定 Beamer 主題：
 
 ```yaml
 ---
@@ -96,7 +96,7 @@ output:
 
 ## Table of Contents
 
-The `toc` option specifies that a table of contents should be included at the beginning of the presentation (only level 1 headers will be included in the table of contents). For example:
+`toc` 選項指定在簡報開頭包含一個目錄（目錄中只會包含 1 級標題）。例如：
 
 ```yaml
 ---
@@ -109,7 +109,7 @@ output:
 
 ## Slide Level
 
-The `slide_level` option defines the heading level that defines individual slides. By default this is the highest header level in the hierarchy that is followed immediately by content, and not another header, somewhere in the document. This default can be overridden by specifying an explicit `slide_level`:
+`slide_level` 選項定義用來劃分個別幻燈片的標題層級。預設情況下，這個層級是文檔中某處緊接著內容而不是另一個標題的最高標題層級。可以透過明確指定 `slide_level` 來覆蓋這個預設值：
 
 ```yaml
 ---
@@ -138,7 +138,7 @@ output:
 
 ## Pandoc Arguments
 
-If there are pandoc features you want to use that lack equivalents in the YAML options described above you can still use them by passing custom `pandoc_args`. For example:
+如果你想要使用的 pandoc 特性在上面的 YAML 選項中沒有對應的項，你仍然可以透過傳遞自定義的 `pandoc_args` 來使用它們。例如：
 
 ```yaml
 ---
@@ -152,7 +152,7 @@ output:
 
 ## Shared Options
 
-If you want to specify a set of default options to be shared by multiple documents within a directory you can include a file named `_output.yaml` within the directory. Note that no YAML delimeters or enclosing output object are used in this file. For example:
+如果你想指定一組預設選項，讓同一個目錄中的多個文檔共用，你可以在該目錄中包含一個名為 `_output.yaml` 的文件。請注意，這個文件中不使用 YAML 分隔符，也不使用包裹的 output 物件。例如：
 
 **\_output.yaml**
 
@@ -161,4 +161,4 @@ beamer_presentation:
   toc: true
 ```
 
-All documents located in the same directory as `_output.yaml` will inherit it』s options. Options defined explicitly within documents will override those specified in the shared options file.
+位於與 `_output.yaml` 相同目錄中的所有文檔都會繼承它的選項。文檔中明確定義的選項會覆蓋共享選項文件中指定的選項。

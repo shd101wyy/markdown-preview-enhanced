@@ -2,13 +2,13 @@
 
 ## 使用
 
-右鍵點擊預覽，然後點擊 `HTML` 標籤。  
-接著選擇：
+在預覽上按右鍵，點擊 `HTML` 分頁。  
+然後選擇：
 
 - `HTML (offline)`
-  選擇這個選項如果你要離線使用這個 html 文件。
+  如果你只打算在本地使用這個 html 檔案，就選擇這個選項。
 - `HTML (cdn hosted)`
-  選擇這個選項如果你要遠端或在伺服器上使用這個 html 文件。
+  如果你想遠端部署你的 html 檔案，就選擇這個選項。
 
 ![screen shot 2017-07-14 at 1 14 28 am](https://user-images.githubusercontent.com/1908863/28200455-d5a12d60-6831-11e7-8572-91d3845ce8cf.png)
 
@@ -32,11 +32,11 @@ print_background: false
 
 ```
 
-如果 `embed_local_images` 被設置為 `true`，那麼所有的本地圖片將會被嵌入為 `base64` 格式。
+如果 `embed_local_images` 設為 `true`，所有本地圖片都會以 `base64` 格式嵌入。
 
-要在側邊顯示目錄，你需要在擴充功能的設定中設定 [enableScriptExecution](zh-tw/settings.md)。
+要生成側邊目錄，你需要在擴充功能的設定中設定 [enableScriptExecution](zh-tw/settings.md)。
 
-如果 `toc` 被設置為 `false`，那麼邊欄目錄將會被隱藏。如果 `toc` 被設置為 `true`，那麼邊欄目錄將會被缺省啟動並顯示。如果 `toc` 沒有被設置，那麼缺省邊欄目錄將會被啟動，但是並不顯示。
+如果 `toc` 設為 `false`，側邊目錄就會停用。如果 `toc` 設為 `true`，側邊目錄就會啟用並顯示。如果沒有指定 `toc`，側邊目錄就會啟用，但不顯示。
 
 `export_color_scheme` 是 `theme` 或 `auto`，如同設定 [exportColorScheme](zh-tw/settings.md)。`auto` 讓檔案跟隨讀者系統的色彩配置。
 
@@ -54,4 +54,4 @@ export_on_save:
 
 ```
 
-這樣當你保存你的 markdown 文件時，html 文件將會被自動導出。
+這樣每次你保存 markdown 檔案時，就會自動生成 html 檔案。

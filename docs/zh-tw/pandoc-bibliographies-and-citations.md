@@ -4,7 +4,7 @@
 
 ### 定義一個 Bibliography
 
-[Pandoc](https://pandoc.org/MANUAL.html#citations) 可以自動生成不同樣式的引用。為了使用這一特性，你需要通過在 YAML metadata 部分中的 `bibliography` 定義裡面制定一個 bibliography 文件。例如：
+[Pandoc](https://pandoc.org/MANUAL.html#citations) 可以自動生成不同樣式的引用和參考文獻。為了使用這一特性，你需要通過在 YAML metadata 部分中的 `bibliography` 欄位指定一個 bibliography 檔案。例如：
 
 ```yaml
 ---
@@ -15,7 +15,7 @@ bibliography: bibliography.bib
 
 ```
 
-如果你想要包含多個 bibliography 文件，那麼你也可以如下定義：
+如果你想要包含多個 bibliography 檔案，那麼你也可以如下定義：
 
 ```yaml
 ---
@@ -24,7 +24,7 @@ bibliography: [bibliography1.bib, bibliography2.bib]
 
 ```
 
-bibliography 文件可以有以下類型：
+bibliography 檔案可以有以下類型：
 
 | Format      | File extension |
 | ----------- | -------------- |
@@ -42,7 +42,7 @@ bibliography 文件可以有以下類型：
 
 ### 行內引用
 
-你還可以直接在 YAML metadata 裡使用 `references` 項。這個應該包含了一數組的 YAML-encoded 引用，例如：
+你還可以直接在 YAML metadata 裡使用 `references` 欄位。這個欄位應該包含一個 YAML 編碼的引用陣列，例如：
 
 ```yaml
 ---
@@ -69,7 +69,7 @@ references:
 
 ### Bibliography 放置
 
-Bibliographies 將會被放在文檔的最後面。通常情況下愛，你會想要在文檔的最後添上一個合適的標題：
+Bibliographies 會放在文檔的最後面。通常情況下，你會想要在文檔的最後添上一個合適的標題：
 
 ```markdown
 last paragraph...
@@ -83,7 +83,7 @@ Bibliography 將會被插入在這個標題之後。
 
 ### Citation 語法
 
-Citations go inside square brackets and are separated by semicolons. Each citation must have a key, composed of 『@』 + the citation identifier from the database, and may optionally have a prefix, a locator, and a suffix. Here are some examples:
+引用寫在方括號內，並以分號分隔。每個引用都必須有一個 key，由「@」加上資料庫中的引用識別符組成，並可選擇性地帶有一個前綴、一個定位符（locator）和一個後綴。以下是一些例子：
 
 ```
 Blah blah [see @doe99, pp. 33-35; also @smith04, ch. 1].
@@ -99,7 +99,7 @@ Blah blah [@smith04; @doe99].
 Smith says blah [-@smith04].
 ```
 
-You can also write an in-text citation, as follows:
+你也可以如下這樣寫行內引用（in-text citation）：
 
 ```
 @smith04 says blah.
@@ -109,7 +109,7 @@ You can also write an in-text citation, as follows:
 
 ### Unused References (nocite)
 
-如果你想把一些條目包含在 bibliography 中但實際上不在正文中引用它們，你可以定義一個虛擬的 `nocite` metadata 項，並把引用放在那裡：
+如果你想把一些條目包含在 bibliography 中，但實際上不在正文中引用它們，你可以定義一個虛擬的 `nocite` metadata 欄位，並把引用放在那裡：
 
 ```
 ---
@@ -136,7 +136,7 @@ csl: biomed-central.csl
 
 ```
 
-A primer on creating and modifying CSL styles can be found [here](https://citationstyles.org/downloads/primer.html). A repository of CSL styles can be found [here](https://github.com/citation-style-language/styles). See also https://zotero.org/styles for easy browsing.
+關於建立和修改 CSL 樣式的入門指南可以在[這裡](https://citationstyles.org/downloads/primer.html)找到。CSL 樣式的倉庫可以在[這裡](https://github.com/citation-style-language/styles)找到。也可以瀏覽 https://zotero.org/styles 來輕鬆尋找樣式。
 
 ### Citations for PDF Output
 

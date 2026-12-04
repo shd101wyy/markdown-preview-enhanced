@@ -10,7 +10,7 @@
 
 ## 自定義 CSS
 
-<kbd>cmd-shift-p</kbd> 然後運行 `Markdown Preview Enhanced: Customize CSS (Global)` 命令打開 `style.less` 文件後，添加並修改以下的代碼：
+<kbd>cmd-shift-p</kbd> 然後運行 `Markdown Preview Enhanced: Customize CSS (Global)` 命令打開 `style.less` 檔案後，添加並修改以下的代碼：
 
 ```less
 .markdown-preview.markdown-preview {
@@ -22,4 +22,4 @@
 
 ---
 
-你也可以通過 [puppeteer](zh-tw/puppeteer.md) 或者 [prince](zh-tw/prince.md) 來生成 PDF 文件，或者通過 [pandoc](zh-tw/pandoc-pdf.md)。
+你也可以透過 [puppeteer](zh-tw/puppeteer.md) 或 [prince](zh-tw/prince.md) 生成 PDF 檔案，或透過 [pandoc](zh-tw/pandoc-pdf.md) 生成。

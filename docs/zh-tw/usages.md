@@ -1,6 +1,6 @@
 # 使用
 
-打開 **Command Palette**（命令面板）(<kbd>ctrl-shift-p</kbd>，macOS 上為 <kbd>cmd-shift-p</kbd>)，輸入 `Markdown Preview Enhanced` 即可列出擴充功能的命令。在以其他語言執行的 VS Code 中，這些命令的名字已被翻譯，並以 `MPE:` 開頭。
+打開 **Command Palette** 命令面板（<kbd>ctrl-shift-p</kbd>，macOS 上為 <kbd>cmd-shift-p</kbd>），然後輸入 `Markdown Preview Enhanced`，即可列出擴充功能的命令。在以其他語言執行的 VS Code 中，這些命令的名字已被翻譯，並以 `MPE:` 開頭。
 
 > 本頁面介紹的是 VS Code 擴充功能。Atom 套件已[不再維護](zh-tw/installation.md)。
 
@@ -37,7 +37,7 @@
 
 更改設定後請重新啟動 VS Code。
 
-### 操作筆記
+### 使用筆記
 
 - **Markdown Preview Enhanced: Open Graph View**  
   以圖譜的形式顯示工作區的筆記。請參見[反向連結與圖譜檢視](zh-tw/backlinks-and-graph.md)。
@@ -73,7 +73,7 @@
 
 ### 自定義
 
-每一個命令都會打開一個檔案；每個檔案都有全域版本和工作區版本。請參見[設定](zh-tw/config.md)。
+每一個命令都會打開一個檔案；每個檔案都有全域版本和工作區版本。請參見[配置](zh-tw/config.md)。
 
 - **Markdown Preview Enhanced: Customize CSS (Global)**、**(Workspace)**  
   預覽的樣式。這裡有一個[快速教程](zh-tw/customize-css.md)。
@@ -126,7 +126,7 @@
 - **Markdown Preview Enhanced: Show Original Translation**  
   使用你選擇的 AI 供應商把預覽翻譯成中文。[文檔在這裡](zh-tw/ai-translation.md)。
 
-### 架設與導出 wiki
+### 提供與導出 wiki
 
 - **Markdown Preview Enhanced: Start Crossnote Server**、**Stop Crossnote Server**  
   在瀏覽器中瀏覽工作區的筆記。
@@ -161,7 +161,7 @@
 
 ## 快捷鍵
 
-| Shortcuts                             | Functionality                                  |
+| 快捷鍵                                | 功能                                           |
 | ------------------------------------- | ---------------------------------------------- |
 | <kbd>ctrl-shift-v</kbd>               | 打開預覽                                       |
 | <kbd>ctrl-k v</kbd>                   | 在旁邊打開預覽                                 |
@@ -187,7 +187,7 @@
 
 要打開插件設置，請按 <kbd>cmd-shift-p</kbd>，然後選擇 `Settings View: Open`，再點擊 `Packages`。
 
-在 `Installed Packages` 下面搜索 `markdown-preview-enhanced`：  
+在 `Installed Packages` 下面搜尋 `markdown-preview-enhanced`：  
 ![screen shot 2017-06-06 at 3 57 22 pm](https://user-images.githubusercontent.com/1908863/26851561-d6b1ca30-4ad0-11e7-96fd-6e436b5de45b.png)
 
 點擊 `Settings` 按鈕：

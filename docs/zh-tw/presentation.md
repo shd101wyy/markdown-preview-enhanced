@@ -10,12 +10,12 @@ Markdown Preview Enhanced 使用 [reveal.js](https://github.com/hakimel/reveal.j
 
 ## 幻燈片
 
-執行 `Markdown Preview Enhanced: Insert New Slide`，或者自己寫下標記：`<!-- slide -->` 註釋之後的所有內容就是一張幻燈片。只要檔案中出現了幻燈片，預覽就會變成幻燈片。
+執行 `Markdown Preview Enhanced: Insert New Slide`，或者自己寫下標記：`<!-- slide -->` 註解之後的所有內容就是一張幻燈片。檔案中一旦有了幻燈片，預覽就會變成幻燈片。
 
 ```markdown
 <!-- slide -->
 
-在這裡編寫你的幻燈片。。。
+在這裡編寫你的幻燈片……
 
 <!-- slide -->
 
@@ -28,7 +28,7 @@ Markdown Preview Enhanced 使用 [reveal.js](https://github.com/hakimel/reveal.j
 
 ## Presentation Front-Matter
 
-你可以通過添加 front-matter 來配置你的幻燈片。  
+你可以透過在 markdown 檔案中添加 front-matter 來配置你的幻燈片。  
 你需要把設定寫在 `presentation` 部分之下。  
 例如：
 
@@ -41,10 +41,10 @@ presentation:
 
 <!-- slide -->
 
-在這裡編寫你的幻燈片。。。
+在這裡編寫你的幻燈片……
 ```
 
-上面的幻燈片將會擁有 `800x600` 的大小。
+上面的幻燈片會有 `800x600` 的大小。
 
 ### 設置
 
@@ -193,7 +193,7 @@ presentation:
 <!-- slide data-background-image="/assets/cover.jpg" data-transition="zoom" -->
 ```
 
-或者如果你只想自定義第 `nth` 張幻燈片，可以像這樣修改你的 `less` 文件：
+或者如果你只想自定義第 `nth` 張幻燈片，可以像這樣修改你的 `less` 檔案：
 
 ```less
 .markdown-preview.markdown-preview {
