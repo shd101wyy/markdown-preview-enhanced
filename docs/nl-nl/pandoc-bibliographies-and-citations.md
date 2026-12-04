@@ -8,7 +8,7 @@
 
 ```yaml
 ---
-title: "Voorbeelddocument"
+title: "Sample Document"
 output: pdf_document
 bibliography: bibliography.bib
 ---
@@ -128,7 +128,7 @@ Standaard gebruikt pandoc de Chicago-auteur-datum-indeling voor citaten en verwi
 
 ```yaml
 ---
-title: "Voorbeelddocument"
+title: "Sample Document"
 output: pdf_document
 bibliography: bibliography.bib
 csl: biomed-central.csl
@@ -140,4 +140,4 @@ Een inleiding tot het maken en wijzigen van CSL-stijlen is [hier](https://citati
 
 ### Citaten voor PDF-uitvoer
 
-Standaard worden citaten gegenereerd door het hulpprogramma pandoc-citeproc, en het werkt voor alle uitvoerformaten. Wanneer de uitvoer LaTeX/PDF is, kunt u ook LaTeX-pakketten gebruiken (bijv. natbib) om citaten te genereren; zie [PDF-documenten](pandoc-pdf.md) voor details.
+Standaard worden citaten door pandoc zelf gegenereerd, en het werkt voor alle uitvoerformaten. Wanneer de uitvoer LaTeX/PDF is, kunt u ook LaTeX-pakketten gebruiken (bijv. natbib) om citaten te genereren; zie [PDF-documenten](pandoc-pdf.md) voor details.

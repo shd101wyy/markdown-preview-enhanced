@@ -101,3 +101,5 @@ Om het lettertype van de voorbeeldweergave te wijzigen, moet u eerst het lettert
 ```
 
 > Het wordt echter aanbevolen om online lettertypen zoals Google Fonts te gebruiken.
+
+[➔ Markdown-parser uitbreiden](extend-parser.md)

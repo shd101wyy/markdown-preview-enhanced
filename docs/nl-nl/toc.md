@@ -1,7 +1,7 @@
 # Inhoudsopgave
 
 **Markdown Preview Enhanced** kan een `TOC` genereren voor uw markdown-bestand.
-U kunt op <kbd>cmd-shift-p</kbd> drukken en vervolgens `Markdown Preview Enhanced: Create Toc` kiezen om een `TOC` te maken.
+U kunt op <kbd>cmd-shift-p</kbd> drukken en vervolgens `Markdown Preview Enhanced: Create TOC` kiezen om een `TOC` te maken.
 Er kunnen meerdere TOC's worden aangemaakt.
 Om een kop uit te sluiten van de `TOC`, voegt u `{ignore=true}` **na** uw kop toe.
 
@@ -9,6 +9,12 @@ Om een kop uit te sluiten van de `TOC`, voegt u `{ignore=true}` **na** uw kop to
 
 > De TOC wordt bijgewerkt wanneer u het markdown-bestand opslaat.
 > U moet de voorbeeldweergave open houden om de TOC bijgewerkt te krijgen.
+
+De opdracht voegt op de cursorpositie een regel zoals deze in; zijn opties zijn die van de volgende sectie:
+
+```markdown
+<!-- @import "[TOC]" {cmd="toc" depthFrom=1 depthTo=6 orderedList=false} -->
+```
 
 ## Configuratie
 
@@ -18,6 +24,8 @@ Om een kop uit te sluiten van de `TOC`, voegt u `{ignore=true}` **na** uw kop to
   `[1~6]` inclusief.
 - **ignoreLink**
   Als ingesteld op `true`, zijn TOC-vermeldingen geen hyperlinks.
+- **tab**
+  De inspringing van een niveau van de `TOC`.
 
 ## [TOC]
 

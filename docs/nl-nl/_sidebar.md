@@ -9,6 +9,7 @@
 - Schrijven in Markdown
 
   - [Markdown-basisprincipes](nl-nl/markdown-basics.md)
+  - [Backlinks en graafweergave](nl-nl/backlinks-and-graph.md)
   - [Wiskunde](nl-nl/math.md)
   - [Diagrammen](nl-nl/diagrams.md)
   - [TOC](nl-nl/toc.md)
@@ -32,14 +33,17 @@
     - [Aangepast](nl-nl/pandoc-custom.md)
     - [Bibliografieën en citaten](nl-nl/pandoc-bibliographies-and-citations.md)
   - [Markdown (GFM)](nl-nl/markdown.md)
+  - [Crossnote-server en standalone wiki](nl-nl/serve-and-wiki.md)
 
 - Aanpassing & Uitbreiding
 
+  - [Instellingen](nl-nl/settings.md)
   - [Configuratie](nl-nl/config.md)
   - [CSS aanpassen](nl-nl/customize-css.md)
   - [Markdown-parser uitbreiden](nl-nl/extend-parser.md)
   - [Afbeeldingshulp](nl-nl/image-helper.md)
-  - [Ontwikkelaarsdocumentatie](developer.md)
+  - [AI-vertaling](nl-nl/ai-translation.md)
+  - [Ontwikkelaarsdocumentatie](nl-nl/developer.md)
 
 - Credits
 

@@ -17,12 +17,14 @@
     console.log(date.toString())
     ```
 
-> ⚠️ **Scriptuitvoering is standaard uitgeschakeld en moet expliciet worden ingeschakeld in de Atom-pakket- / VSCode-extensieinstellingen**
+> ⚠️ **Scriptuitvoering is standaard uitgeschakeld en moet expliciet worden ingeschakeld in de instellingen van de VS Code-extensie**
 >
 > Gebruik deze functie voorzichtig omdat het uw beveiliging in gevaar kan brengen!
 > Uw computer kan worden gehackt als iemand u een markdown-bestand met kwaadaardige code laat openen terwijl scriptuitvoering is ingeschakeld.
 >
 > Optienaam: `enableScriptExecution`
+>
+> Terwijl de instelling uit staat, doet de `run`-knop van een Code Chunk niets, en de chunk toont geen uitvoer.
 
 ## Opdrachten & Sneltoetsen
 
@@ -49,7 +51,7 @@ Als `cmd` niet is opgegeven, wordt `lang` beschouwd als opdracht.
 bijv.:
 
     ```python {cmd="/usr/local/bin/python3"}
-    print("Dit zal het python3-programma uitvoeren")
+    print("This will run python3 program")
     ```
 
 **output**
@@ -80,7 +82,7 @@ bijv.:
 Argumenten die aan de opdracht worden toegevoegd. bijv.:
 
     ```python {cmd=true args=["-v"]}
-    print("Verbose wordt eerst afgedrukt")
+    print("Verbose will be printed first")
     ```
 
     ```erd {cmd=true args=["-i", "$input_file", "-f", "svg"] output="html"}
@@ -95,8 +97,11 @@ Als `stdin` is ingesteld op true, wordt de code doorgegeven als stdin in plaats 
 bijv.:
 
     ```python {hide=true}
-    print('u kunt dit uitvoerbericht zien, maar niet deze code')
+    print('you can see this output message, but not this code')
     ```
+
+**output_first**
+Als `output_first` op `true` is ingesteld, wordt de uitvoer vóór het codeblok getoond. standaard: `false`
 
 **continue**
 Als `continue=true` is ingesteld, gaat dit codeblok door vanuit het laatste codeblok.
@@ -118,10 +123,10 @@ bijv.:
 **class**
 Als `class="class1 class2"` is ingesteld, worden `class1 class2` toegevoegd aan het codeblok.
 
-- De klasse `line-numbers` toont regelnummers voor het codeblok.
+- De klassen `line-numbers` en `numberLines` tonen regelnummers voor het codeblok.
 
 **element**
-Het element dat u wilt toevoegen na.
+Het element waarachter u wilt toevoegen.
 Zie het **Plotly**-voorbeeld hieronder.
 
 **run_on_save** `boolean`
@@ -141,7 +146,7 @@ De `id` van het codeblok. Deze optie is nuttig als `continue` wordt gebruikt.
   U kunt de positie van `input_file` in uw `args`-optie instellen met de macro `$input_file`. bijv.:
 
       ```program {cmd=true args=["-i", "$input_file", "-o", "./output.png"]}
-      ...uw code hier
+      ...your code here
       ```
 
 ## Matplotlib
@@ -160,7 +165,7 @@ bijv.:
 ## LaTeX
 
 Markdown Preview Enhanced ondersteunt ook `LaTeX`-compilatie.
-Voordat u deze functie gebruikt, moet u [pdf2svg](extra.md?id=install-svg2pdf) en een [LaTeX-engine](extra.md?id=install-latex-distribution) hebben geïnstalleerd.
+Voordat u deze functie gebruikt, moet u [pdf2svg](extra.md?id=pdf2svg-installeren) en een [LaTeX-engine](extra.md?id=latex-distributie-installeren) hebben geïnstalleerd.
 Vervolgens kunt u eenvoudig LaTeX in een codeblok schrijven zoals dit:
 
     ```latex {cmd=true}
@@ -197,8 +202,7 @@ Markdown Preview Enhanced stelt u in staat om eenvoudig [Plotly](https://plot.ly
 Bijvoorbeeld:
 ![screen shot 2017-10-20 at 10 41 25 am](https://user-images.githubusercontent.com/1908863/31829580-526a0c06-b583-11e7-82f2-09ea7a0b9672.png)
 
-- De eerste regel `@import "https://cdn.plot.ly/plotly-latest.min.js"` gebruikt de functionaliteit [bestandsimport](file-imports.md) om het bestand `plotly-latest.min.js` te importeren.
-  Het wordt echter aanbevolen om het js-bestand naar de lokale schijf te downloaden voor betere prestaties.
+- De eerste regel `@import "plotly.min.js"` gebruikt de functionaliteit [bestandsimport](file-imports.md) om een JavaScript-bestand te importeren. Download het bestand daarvoor van [plotly.js](https://github.com/plotly/plotly.js) in de werkruimte. Het importeren van een JavaScript-bestand vereist de instellingen `enableScriptExecution` en `enablePreviewScripts`; een script van het web wordt niet geladen.
 - Vervolgens hebben we een `javascript`-codeblok aangemaakt.
 
 ## Demo
@@ -228,7 +232,7 @@ Deze demo laat zien hoe u een entiteitsrelatiediagram rendert met behulp van de 
 - `output="html"` we voegen het uitvoerresultaat toe als `html`.
 - Het veld `args` toont de argumenten die we zullen gebruiken.
 
-Vervolgens kunnen we op de knop `uitvoeren` in de voorbeeldweergave klikken om onze code uit te voeren.
+Vervolgens kunnen we op de knop `run` in de voorbeeldweergave klikken om onze code uit te voeren.
 
 ![erd](https://user-images.githubusercontent.com/1908863/28221395-bcd0bd76-6888-11e7-8c6e-925e228d02cc.gif)
 

@@ -292,37 +292,42 @@ Er zijn vijf soorten Critic-markeringen:
 > Beschikbaar vanaf vscode-mpe 0.8.25 / crossnote 0.9.23. Notitielinks in Obsidian-stijl.
 
 ```markdown
-[[Note]]                       <!-- link naar Note (standaard naar Note.md) -->
-[[Note|Weergavetekst]]         <!-- link met aangepaste weergavetekst -->
-[[Note#Heading]]               <!-- link naar een specifieke kop in Note -->
-[[Note^block-id]]              <!-- link naar een specifiek ^block-id in Note -->
-[[Note#Heading^block-id]]      <!-- combinatie van kop + blokverwijzing -->
-[[#Heading]]                   <!-- link naar een kop in de huidige notitie -->
-[[^block-id]]                  <!-- link naar een blok in de huidige notitie -->
+[[Note]] <!-- link naar Note (standaard naar Note.md) -->
+[[Note|Weergavetekst]] <!-- link met aangepaste weergavetekst -->
+[[Note#Heading]] <!-- link naar een specifieke kop in Note -->
+[[Note^block-id]] <!-- link naar een specifiek ^block-id in Note -->
+[[Note#Heading^block-id]] <!-- combinatie van kop + blokverwijzing -->
+[[#Heading]] <!-- link naar een kop in de huidige notitie -->
+[[^block-id]] <!-- link naar een blok in de huidige notitie -->
 ```
 
-Klik in de preview op een wikilink om te navigeren. In de editor: alt+klik (Ctrl+klik op macOS) om de link te volgen. Beweeg de muis over een wikilink voor een voorbeeld van de doelinhoud (begin van het bestand, kop-sectie of blokinhoud — afhankelijk van waar de link naar verwijst).
+Klik in de voorbeeldweergave op een wikilink om te navigeren. In de editor: alt+klik (Ctrl+klik op macOS) om de link te volgen. Beweeg de muis over een wikilink voor een voorbeeld van de doelinhoud (begin van het bestand, kop-sectie of blokinhoud — afhankelijk van waar de link naar verwijst).
 
-Als je op `[[NewNote]]` klikt en `NewNote.md` nog niet bestaat, wordt het bestand aangemaakt met een `# NewNote` skelet en geopend — hetzelfde gedrag als de "klikken om te maken"-flow van Obsidian.
+Als u op `[[NewNote]]` klikt en `NewNote.md` nog niet bestaat, wordt het bestand aangemaakt met een `# NewNote` skelet en geopend — hetzelfde gedrag als de "klikken om te maken"-flow van Obsidian.
 
-Configuratiesleutels (notebook config):
+Instellingen:
 
+- `enableWikiLinkSyntax` (standaard `true`) — zet de `[[...]]`-syntaxis uit. Inbeddingen van bestanden blijven werken.
+- `wikiLinkResolution` (standaard `relative`) — waar een koppeling die geen map noemt wordt gezocht: naast de huidige notitie (`relative`), ergens in de werkruimte via het kortste pad (`shortest`), of vanaf de root van de werkruimte (`absolute`). Een koppeling die met `/` begint begint altijd vanaf de root.
 - `wikiLinkTargetFileExtension` (standaard `.md`) — de extensie die wordt toegevoegd als de link er geen heeft. Stel in op `.markdown` / `.mdx` / `.qmd` voor notebooks die geen `.md` gebruiken.
-- `useGitHubStylePipedLink` (standaard `false`) — bij `true` is de volgorde `[[weergave|link]]` (GitHub-stijl); bij `false` is het `[[link|weergave]]` (Obsidian / Wikipedia-stijl).
+- `useGitHubStylePipedLink` (standaard `false`) — bij `true` is de volgorde `[[display|link]]` (GitHub-stijl); bij `false` is het `[[link|display]]` (Obsidian / Wikipedia-stijl).
+- `wikiLinkTargetFileNameChangeCase` (standaard `none`) — wijzigt het hoofdlettergebruik van de bestandsnaam die een koppeling noemt, bijvoorbeeld naar `kebabCase`.
+
+Ze worden alle beschreven bij [Instellingen](settings.md).
 
 ### Notitie-inbedding (`![[…]]`)
 
 Het `!` voorvoegsel bedt de doelinhoud direct in:
 
 ```markdown
-![[Note]]                      <!-- bedt de hele notitie in -->
-![[Note#Heading]]              <!-- bedt alleen die kop-sectie in -->
-![[Note^block-id]]             <!-- bedt alleen dat blok in -->
-![[Note|Weer te geven titel]]  <!-- bedt in met een aangepaste titel -->
-![[image.png]]                 <!-- standaard afbeelding inbedden (elke afbeeldingsextensie) -->
+![[Note]] <!-- bedt de hele notitie in -->
+![[Note#Heading]] <!-- bedt alleen die kop-sectie in -->
+![[Note^block-id]] <!-- bedt alleen dat blok in -->
+![[Note|Weer te geven titel]] <!-- bedt de notitie in; voor een afbeelding is de titel de alt-tekst -->
+![[image.png]] <!-- standaard afbeelding inbedden (elke afbeeldingsextensie) -->
 ```
 
-Recursie is begrensd op 3 niveaus — een inbeddingscyclus laat de preview niet ontploffen.
+Een inbedding kan hoogstens 3 niveaus diep genest zijn — een notitie die zichzelf inbedt stopt daar, en de voorbeeldweergave toont een waarschuwing. Een `[[Note]]`-koppeling en een `![[Note]]`-inbedding zijn ook [backlinks](backlinks-and-graph.md) van `Note`.
 
 ### Blokverwijzingen (`^block-id`)
 
@@ -334,25 +339,25 @@ Naar deze alinea kan worden verwezen. ^my-block
 - Een lijstitem ook. ^another-block
 ```
 
-Verwijs ernaar van overal in de workspace:
+Verwijs ernaar van overal in de werkruimte:
 
 ```markdown
 Zie [[Note^my-block]] of bed het in: ![[Note^my-block]]
 ```
 
-Het commando `Markdown Preview Enhanced: Copy Block Reference` (commandopalet) genereert een `^id` voor de alinea bij de cursor (of hergebruikt de bestaande) en kopieert een kant-en-klare `[[Note#^id]]` link naar je klembord.
+De opdracht `Markdown Preview Enhanced: Copy Block Reference` (Command Palette) genereert een `^id` voor de alinea bij de cursor (of hergebruikt de bestaande) en kopieert een kant-en-klare `[[Note#^id]]` link naar uw klembord.
 
 ### Tags
 
-`#tag-name` syntax in tekst:
+`#tag-name`-syntax in de hoofdtekst:
 
 ```markdown
 Deze gedachte heeft de tags #important en #project/q1.
 ```
 
 - **Geneste tags** via `/`: `#parent/child`, en dieper (`#a/b/c`).
-- Tags worden niet geactiveerd als een regel alleen uit `#` bestaat (dus `# Kop`, `## Kop` etc. blijven werken).
-- Klik op een tag in de preview om een Quick Pick te openen met alle notities die de tag noemen.
+- Tags worden niet geactiveerd als een regel met alleen `#`s begint (dus `# Heading`, `## Heading` etc. blijven werken).
+- Klik op een tag in de voorbeeldweergave om een Quick Pick te openen met alle notities die de tag noemen.
 - De instelling `enableTagSyntax` (standaard `true`) schakelt de functie aan/uit.
 
 ## Referenties
@@ -360,4 +365,4 @@ Deze gedachte heeft de tags #important en #project/q1.
 - [Mastering Markdown](https://guides.github.com/features/mastering-markdown/)
 - [Daring Fireball: Markdown Basics](https://daringfireball.net/projects/markdown/basics)
 
-[➔ Wiskunde](math.md)
+[➔ Backlinks en graafweergave](backlinks-and-graph.md)

@@ -12,6 +12,8 @@ Kies vervolgens:
 
 ![screen shot 2017-07-14 at 1 14 28 am](https://user-images.githubusercontent.com/1908863/28200455-d5a12d60-6831-11e7-8572-91d3845ce8cf.png)
 
+Het bestand `<name>.html` wordt naast het Markdown-bestand geschreven. `HTML (offline)` stopt de scripts en de stijlen in het bestand; MathJax wordt ook dan van een CDN geladen.
+
 ## Configuratie
 
 Standaardwaarden:
@@ -23,6 +25,7 @@ html:
   embed_svg: true
   offline: false
   toc: undefined
+  export_color_scheme: theme
 
 print_background: false
 ---
@@ -31,9 +34,13 @@ print_background: false
 
 Als `embed_local_images` is ingesteld op `true`, worden alle lokale afbeeldingen ingesloten als `base64`-formaat.
 
-Om een zijbalk-TOC te genereren, moet u [enableScriptExecution](https://shd101wyy.github.io/markdown-preview-enhanced/#/code-chunk?id=code-chunk) inschakelen in de MPE-instellingen van vscode of atom.
+Om een zijbalk-TOC te genereren, moet u [enableScriptExecution](settings.md) instellen in de instellingen van de extensie.
 
 Als `toc` is ingesteld op `false`, wordt de zijbalk-TOC uitgeschakeld. Als `toc` is ingesteld op `true`, wordt de zijbalk-TOC ingeschakeld en weergegeven. Als `toc` niet is opgegeven, wordt de zijbalk-TOC ingeschakeld, maar niet weergegeven.
+
+`export_color_scheme` is `theme` of `auto`, zoals de instelling [exportColorScheme](settings.md). `auto` laat het bestand meegaan met het kleurenschema van het systeem van de lezer.
+
+De export is niet beschikbaar in VS Code for the Web.
 
 ## Exporteren bij opslaan
 
