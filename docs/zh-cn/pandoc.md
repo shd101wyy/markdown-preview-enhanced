@@ -9,12 +9,12 @@ Pandoc 的安装说明可以参考 [这里](https://pandoc.org/installing.html)�
 
 ## Pandoc Parser
 
-默认情况下， **Markdown Preview Enhanced** 使用 [markdown-it](https://github.com/markdown-it/markdown-it) 来转换 markdown。  
+默认情况下，**Markdown Preview Enhanced** 使用 [markdown-it](https://github.com/markdown-it/markdown-it) 来转换 markdown。  
 你也可以通过设置 `markdownParser` 改用 `pandoc` 解析器。`pandoc` 解析器在 VS Code for the Web 中不可用。
 
 ![Screen Shot 2017-03-07 at 10:05.25 PM](https://i.imgur.com/NdCJBgR.png)
 
-你还可以为单独的文件设置 pandoc 的参数通过编写 front-matter：
+你还可以通过编写 front-matter 为单独的文件设置 pandoc 的参数：
 
 ```markdown
 ---
@@ -24,13 +24,13 @@ pandoc_args: ["--toc", "--toc-depth=2"]
 
 只有设置 `enableScriptExecution` 开启时，笔记的 `pandoc_args` 才会被使用，因为它们让笔记可以选择 pandoc 运行哪些程序。设置 `pandocArguments` 则总是会被使用。
 
-请注意，如果在你的 front-matter 中写有 `references` 或者 `bibliography`，那么 `--citeproc` 将会被自动添加 。
+请注意，如果在你的 front-matter 中写有 `references` 或者 `bibliography`，那么 `--citeproc` 会被自动添加。
 
-**请注意**：这一特性依旧是实验性质的。请随意发表你的看法以及建议。  
-**已知的问题 & 局限**:
+**注意**：这一特性仍处于实验阶段。欢迎提出问题和建议。  
+**已知问题与局限**：
 
 1. `ebook` 导出有问题。
-2. `Code Chunk` 有时候有问题。
+2. `Code Chunk` 有时会出问题。
 
 ## Front-Matter
 

@@ -28,7 +28,7 @@
 });
 ```
 
-例如，你想在每个标题前添加 `😀` ，那么你需要编辑 `onWillParseMarkdown` 如下：
+例如，如果你想在每个标题前添加 `😀`，只需像下面这样编辑 `onWillParseMarkdown`：
 
 ```javascript
   onWillParseMarkdown: async function(markdown) {
@@ -38,7 +38,7 @@
 
 ![screen shot 2017-07-14 at 1 04 19 am](https://user-images.githubusercontent.com/1908863/28200243-78e1a10a-6830-11e7-836b-2defc528ee07.png)
 
-再例如，你想要使用 `<div class="mermaid"></div>` 的写法来渲染 mermaid 图形。
+再例如，你想用 `<div class="mermaid"></div>` 来绘制 mermaid 图形。
 
 ```javascript
   onWillParseMarkdown: async function(markdown) {

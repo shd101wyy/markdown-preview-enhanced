@@ -2,7 +2,7 @@
 
 ## 概览
 
-创建 PDF 文档，你需要在 markdown 文件中的 front-matter 里声明 `pdf_document` 的输出类型：
+要创建 PDF 文档，你需要在文档的 front-matter 中声明 `pdf_document` 输出格式：
 
 ```yaml
 ---
@@ -80,7 +80,7 @@ output:
 
 ## LaTeX 选项
 
-你可以用 YAML metadata 来定义你的 LaTeX 模版（注意这些选项不是出现在 `output` 部分下的，但是出现在最上层）。例如
+用于创建 PDF 文档的 LaTeX 模版的许多部分都可以通过顶层 YAML metadata 来自定义（注意这些选项不出现在 `output` 部分下，而是与 title、author 等一起出现在顶层）。例如：
 
 ```yaml
 ---
@@ -94,18 +94,18 @@ geometry: margin=1in
 
 支持的 metadata 变量包括：
 
-| 变量                           | 描述                                                                                      |
-| ------------------------------ | ----------------------------------------------------------------------------------------- |
-| papersize                      | 纸张大小，e.g. `letter`, `A4`                                                             |
-| lang                           | Document language code                                                                    |
-| fontsize                       | 字体大小 (e.g. 10pt, 11pt, 12pt)                                                          |
-| documentclass                  | LaTeX document class (e.g. article)                                                       |
-| classoption                    | Option for documentclass (e.g. oneside); may be repeated                                  |
-| geometry                       | Options for geometry class (e.g. margin=1in); may be repeated                             |
-| linkcolor, urlcolor, citecolor | Color for internal, external, and citation links (red, green, magenta, cyan, blue, black) |
-| thanks                         | specifies contents of acknowledgments footnote after document title.                      |
+| 变量                           | 描述                                                                 |
+| ------------------------------ | -------------------------------------------------------------------- |
+| papersize                      | 纸张大小，例如 `letter`、`A4`                                        |
+| lang                           | 文档语言代码                                                         |
+| fontsize                       | 字体大小（例如 10pt、11pt、12pt）                                    |
+| documentclass                  | LaTeX 文档类（例如 article）                                         |
+| classoption                    | documentclass 的选项（例如 oneside）；可以重复                       |
+| geometry                       | geometry 类的选项（例如 margin=1in）；可以重复                       |
+| linkcolor, urlcolor, citecolor | 内部、外部和引用链接的颜色（red、green、magenta、cyan、blue、black） |
+| thanks                         | 指定文档标题之后致谢脚注的内容。                                     |
 
-更多的可用变量请查看 [这里](https://pandoc.org/MANUAL.html#variables-for-latex).
+更多可用变量请查看[这里](https://pandoc.org/MANUAL.html#variables-for-latex)。
 
 ### 用于引用的 LaTeX 包
 
@@ -155,7 +155,7 @@ output:
 
 ### 自定义模版
 
-你可以替代 pandoc 的基础模版通过 `template` 选项：
+你也可以通过 `template` 选项替换 pandoc 的底层模版：
 
 ```yaml
 ---
@@ -167,7 +167,7 @@ output:
 
 ```
 
-请参考 [pandoc 模版](https://pandoc.org/README.html#templates) 文档了解更多关于模版的信息。你还可以学习 [default LaTeX template](https://github.com/jgm/pandoc-templates/blob/master/default.latex) 作为一个例子。
+请参阅 [pandoc 模版](https://pandoc.org/README.html#templates) 文档，了解关于模版的更多细节。你还可以研究 [默认 LaTeX 模版](https://github.com/jgm/pandoc-templates/blob/master/default.latex) 作为示例。
 
 ### Pandoc 参数
 

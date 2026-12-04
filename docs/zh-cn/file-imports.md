@@ -25,25 +25,25 @@
 
 ## 刷新按钮
 
-刷新按钮可以在你的预览右上角找到。
-点击它将会清空文件缓存并且刷新预览。
-这个功能将会十分有用如果你想要清除图片缓存 [#144](https://github.com/shd101wyy/markdown-preview-enhanced/issues/144) [#249](https://github.com/shd101wyy/markdown-preview-enhanced/issues/249)。
+预览的右上角现在有一个刷新按钮。
+点击它会清空文件缓存并刷新预览。
+如果你想清除图片缓存，它会很有用。[#144](https://github.com/shd101wyy/markdown-preview-enhanced/issues/144) [#249](https://github.com/shd101wyy/markdown-preview-enhanced/issues/249)
 
 ![screen shot 2017-02-07 at 5 48 52 pm](https://cloud.githubusercontent.com/assets/1908863/22716917/c7088ae0-ed5d-11e6-8db9-e1ab035a3a2b.png)
 
 ## 支持的文件类型
 
-- `.jpeg(.jpg), .gif, .png, .apng, .svg, .bmp, .webp, .avif` 文件将会直接被当作 markdown 图片被引用。
+- `.jpeg(.jpg), .gif, .png, .apng, .svg, .bmp, .webp, .avif` 文件会被当作 markdown 图片处理。
 - `.csv` 文件将会被转换成 markdown 表格。
 - `.mermaid` 和 `.pele` 文件将会被 mermaid 和 [pele](zh-cn/diagrams.md?id=pele) 渲染。
 - `.dot` 文件将会被 viz.js (graphviz) 渲染。
 - `.plantuml(.puml)` 文件将会被 PlantUML 渲染。
-- `.html` 将会直接被引入。
+- `.html` 文件会被直接嵌入。
 - `.js` 将会被引用为 `<script src="your_js"></script>`。这需要设置 `enableScriptExecution`；在预览中还需要设置 `enablePreviewScripts`。
 - `.less` 和 `.css` 将会被引用为 style。目前 `less` 只支持本地文件。`.css` 文件将会被引用为 `<link rel="stylesheet" href="your_css">`。
-- `.pdf` 文件将会被 `pdf2svg` 转换为 `svg` 然后被引用。
-- `markdown` 将会被分析处理然后被引用。
-- 其他所有的文件都将被视为代码块。
+- `.pdf` 文件会由 `pdf2svg` 转换为 `svg` 文件，然后被嵌入。
+- `markdown` 文件会被解析并直接嵌入。
+- 所有其他文件都会被渲染为代码块。
 
 ## 设置图片
 
@@ -67,8 +67,7 @@
 
 如果你要引用 PDF 文件，你需要事先安装好 [pdf2svg](zh-cn/extra.md)。
 Markdown Preview Enhanced 支持引用本地或者在线的 PDF 文件。
-但是，引用大的 PDF 文件是不推荐的。
-
+但是，不推荐引用大的 PDF 文件。
 例如：
 
 ```markdown
@@ -78,9 +77,9 @@ Markdown Preview Enhanced 支持引用本地或者在线的 PDF 文件。
 ### PDF 设置
 
 - **page_no**
-  显示第 `nth` 页。例如 `{page_no=1}` 将会只显示 PDF 文件的第 1 页。
+  显示 PDF 的第 `nth` 页，页码从 1 开始。例如 `{page_no=1}` 将显示 PDF 文件的第 1 页。
 - **page_begin**, **page_end**
-  包含的。例如 `{page_begin=2 page_end=4}` 将会显示第 2，3，4 页。
+  包含边界。例如 `{page_begin=2 page_end=4}` 将会显示第 2、3、4 页。
 
 ## 强制渲染为代码块
 

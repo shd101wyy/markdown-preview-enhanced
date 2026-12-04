@@ -6,9 +6,9 @@
 接着选择：
 
 - `HTML (offline)`
-  选择这个选项如果你要离线使用这个 html 文件。
+  如果你只在本地使用这个 html 文件，请选择这个选项。
 - `HTML (cdn hosted)`
-  选择这个选项如果你要远程或在服务器上使用这个 html 文件。
+  如果你想远程部署这个 html 文件，请选择这个选项。
 
 ![screen shot 2017-07-14 at 1 14 28 am](https://user-images.githubusercontent.com/1908863/28200455-d5a12d60-6831-11e7-8572-91d3845ce8cf.png)
 
@@ -36,7 +36,7 @@ print_background: false
 
 要生成边栏目录，你需要在扩展的设置中开启 [enableScriptExecution](zh-cn/settings.md)。
 
-如果 `toc` 被设置为 `false`，那么边栏目录将会被隐藏。如果 `toc` 被设置为 `true`，那么边栏目录将会被缺省启动并显示。如果 `toc` 没有被设置，那么缺省边栏目录将会被启动，但是并不显示。
+如果 `toc` 被设置为 `false`，那么边栏目录将被禁用。如果 `toc` 被设置为 `true`，那么边栏目录将被启用并显示。如果没有指定 `toc`，那么边栏目录将被启用，但不显示。
 
 `export_color_scheme` 是 `theme` 或 `auto`，如同设置 [exportColorScheme](zh-cn/settings.md)。`auto` 让文件跟随读者系统的配色。
 

@@ -4,7 +4,7 @@
 
 你需要预先安装好 [Chrome 浏览器](https://www.google.com/chrome/)。
 
-> 这里有一个叫做 `chromePath`的插件设置允许你自定义 chrome 的运行路径。默认条件下你无需修改它。MPE 插件会自动寻找 chrome 的运行路径。
+> 有一个名为 `chromePath` 的扩展设置，可以让你指定 Chrome 可执行文件的路径。默认情况下你不需要修改它。MPE 扩展会自动寻找这个路径。
 
 在 VS Code for the Web 中无法使用这个导出。
 
@@ -16,7 +16,7 @@
 
 ## 设置 Puppeteer
 
-你可以通过 front-matter 来设置 [PDF](https://pptr.dev/api/puppeteer.pdfoptions) 和 [Screenshot](https://pptr.dev/api/puppeteer.screenshotoptions) 的文件导出。例如：
+你可以在 front-matter 中编写 [PDF](https://pptr.dev/api/puppeteer.pdfoptions) 和 [Screenshot](https://pptr.dev/api/puppeteer.screenshotoptions) 的导出配置。例如：
 
 ```yaml
 ---
@@ -28,9 +28,9 @@ puppeteer:
 
 ```
 
-默认情况下，PDF 的每一边都有 `1cm` 的页边距，而 PNG 或 JPEG 文件则会写入整个页面。
+默认情况下，PDF 的每一边都有 `1cm` 的页边距，而 PNG 或 JPEG 文件会写入整个页面。
 
-设置 `chromePath`、`puppeteerArgs` 和 `puppeteerWaitForTimeout` 记录在[设置](zh-cn/settings.md)中。只有 `printBackground` 开启时，PDF 才会打印它的背景。
+设置 `chromePath`、`puppeteerArgs` 和 `puppeteerWaitForTimeout` 在[设置](zh-cn/settings.md)中有说明。只有在 `printBackground` 开启时，PDF 才会打印背景。
 
 ## 保存时自动导出
 

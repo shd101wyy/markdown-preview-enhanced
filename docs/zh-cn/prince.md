@@ -1,11 +1,11 @@
 # Prince PDF 导出
 
-**Markdown Preview Enhanced** 支持 [prince](https://www.princexml.com/) pdf 文档导出。
+**Markdown Preview Enhanced** 支持用 [prince](https://www.princexml.com/) 导出 PDF 文档。
 
 ## 安装
 
 你需要事先安装好 [prince](https://www.princexml.com/)。  
-对于 `macOS`，打开 terminal 终端然后运行一下命令：
+对于 `macOS`，打开终端然后运行以下命令：
 
 ```sh
 brew install --cask prince
@@ -29,7 +29,7 @@ brew install --cask prince
 }
 ```
 
-例如，改变纸张大小到 `A4 landscape`:
+例如，把纸张大小改为 `A4 landscape`：
 
 ```less
 .markdown-preview.markdown-preview {
@@ -56,9 +56,9 @@ export_on_save:
 
 ```
 
-这样每次当你保存你的 markdown 文件时，Prince 将会自动运行生成 PDF 文件。
+这样每次保存你的 markdown 源文件时，都会自动生成 PDF 文件。
 
 ## 已知问题
 
-- `KaTeX` 和 `MathJax` 无法工作。
+- 与 `KaTeX` 和 `MathJax` 不兼容。
 - [幻灯片](zh-cn/presentation.md)无法被 Prince 打印。请使用 [Chrome (Puppeteer) 导出](zh-cn/puppeteer.md)。

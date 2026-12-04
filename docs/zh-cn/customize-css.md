@@ -2,9 +2,9 @@
 
 ## style.less
 
-要自定义 Markdown 文件的 CSS，请按<kbd>cmd-shift-p</kbd>，然后运行`Markdown Preview Enhanced: Customize CSS (Global)`或`Markdown Preview Enhanced: Customize CSS (Workspace)`命令。
+要自定义 Markdown 文件的 CSS，请按 <kbd>cmd-shift-p</kbd>，然后运行 `Markdown Preview Enhanced: Customize CSS (Global)` 或 `Markdown Preview Enhanced: Customize CSS (Workspace)` 命令。
 
-`style.less` 文件将会被打开，然后你就可以开始编写样式了：
+`style.less` 文件会被打开，你可以像这样覆盖已有的样式：
 
 ```less
 .markdown-preview.markdown-preview {
@@ -25,9 +25,8 @@
     // 修改所有幻灯片
   }
 
-  // 自定义 presentation 样式
   .slides > section:nth-child(1) {
-    // 修改 `第 1 个幻灯片`
+    // 这会修改 `第 1 个幻灯片`
   }
 }
 
@@ -38,9 +37,9 @@
 
 ## 本地样式
 
-Markdown Preview Enhanced 允许你对于不同的 markdown 文件定义不同的样式。
+Markdown Preview Enhanced 还允许你为不同的 markdown 文件定义不同的样式。
 你可以在 front-matter 设置 markdown 文档的 `id` 和 `class`。
-你可以在你的 markdown 文件中非常简单地 [引用](zh-cn/file-imports.md) `less` 或者 `css` 文件。
+你可以很轻松地在 markdown 文件中[引用](zh-cn/file-imports.md) `less` 或 `css` 文件：
 
 ```markdown
 ---
@@ -53,7 +52,7 @@ class: "my-class1 my-class2"
 # Heading1
 ```
 
-`my-style.less` 如下：
+`my-style.less` 可以是这样：
 
 ```less
 #my-id {
@@ -71,13 +70,13 @@ class: "my-class1 my-class2"
 }
 ```
 
-每一次你更新了你的 `less` 文件，你都需要点击 刷新按钮 来重新编译 less 到 css。
+每一次你修改了 `less` 文件，都可以点击预览右上角的刷新按钮，把 less 重新编译为 css。
 
 ![](https://cloud.githubusercontent.com/assets/1908863/22716917/c7088ae0-ed5d-11e6-8db9-e1ab035a3a2b.png)
 
 ## 改变字体
 
-要改变你的预览的字体，你需要首先下载字体文件 `(.ttf)`，然后编辑 `style.less` 如下：
+要改变预览的字体，你首先需要下载字体文件 `(.ttf)`，然后像下面这样修改 `style.less`：
 
 ```less
 @font-face {
@@ -101,6 +100,6 @@ class: "my-class1 my-class2"
 }
 ```
 
-> 推荐使用在线的字体，例如从 google fonts 获得。
+> 不过，推荐使用 Google Fonts 之类的在线字体。
 
 [➔ 扩展 Markdown Parser](zh-cn/extend-parser.md)

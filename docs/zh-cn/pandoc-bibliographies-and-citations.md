@@ -4,7 +4,7 @@
 
 ### 定义一个 Bibliography
 
-[Pandoc](https://pandoc.org/MANUAL.html#citations) 可以自动生成不同样式的引用。为了使用这一特性，你需要通过在 YAML metadata 部分中的 `bibliography` 定义里面制定一个 bibliography 文件。例如：
+[Pandoc](https://pandoc.org/MANUAL.html#citations) 可以自动生成多种样式的引用和参考文献。为了使用这一特性，你需要在 YAML metadata 部分中用 `bibliography` 元数据字段指定一个 bibliography 文件。例如：
 
 ```yaml
 ---
@@ -42,7 +42,7 @@ bibliography 文件可以有以下类型：
 
 ### 行内引用
 
-你还可以直接在 YAML metadata 里使用 `references` 项。这个应该包含了一数组的 YAML-encoded 引用，例如：
+你还可以直接在文档的 YAML metadata 中使用 `references` 字段。它应包含一个由 YAML 编码的引用组成的数组，例如：
 
 ```yaml
 ---
@@ -69,7 +69,7 @@ references:
 
 ### Bibliography 放置
 
-Bibliographies 将会被放在文档的最后面。通常情况下爱，你会想要在文档的最后添上一个合适的标题：
+Bibliography 会被放在文档的末尾。通常情况下，你会希望用一个合适的标题来结束文档：
 
 ```markdown
 last paragraph...
@@ -77,13 +77,13 @@ last paragraph...
 # References
 ```
 
-Bibliography 将会被插入在这个标题之后。
+Bibliography 会被插入到这个标题之后。
 
 ## Citations
 
 ### Citation 语法
 
-引用写在方括号之内，并以分号分隔。每一个引用都必须有一个 key，由 ‘@’ 加上数据库中的引用标识符组成，还可以可选地带有一个前缀、一个定位符（locator）和一个后缀。这里有一些例子：
+引用写在方括号之内，并以分号分隔。每一个引用都必须有一个 key，由 ‘@’ 加上数据库中的引用标识符组成，并且可以带有一个前缀、一个定位符（locator）和一个后缀（这些都是可选的）。这里有一些例子：
 
 ```
 Blah blah [see @doe99, pp. 33-35; also @smith04, ch. 1].

@@ -1,10 +1,10 @@
 # Markdown 基本要素
 
-这篇文件意在简要介绍 [GitHub Flavored Markdown 写作](https://guides.github.com/features/mastering-markdown/)。
+这篇文章简要介绍 [GitHub Flavored Markdown 写作](https://guides.github.com/features/mastering-markdown/)。
 
 ## 什么是 Markdown?
 
-`Markdown` 是一种文本格式。你可以用它来控制文档的显示。使用 markdown，你可以创建粗体的文字，斜体的文字，添加图片，并且创建列表 等等。基本上来讲，Markdown 就是普通的文字加上 `#` 或者 `*` 等符号。
+`Markdown` 是一种在网页上为文本设置样式的方式。你可以控制文档的显示：把文字设为粗体或斜体、添加图片、创建列表，这些只是 Markdown 能做的一小部分。大体上，Markdown 就是普通文本加上 `#`、`*` 之类的一些非字母字符。
 
 ## 语法说明
 
@@ -32,7 +32,7 @@
 # 这个标题有 2 个 classes {.class1 .class2}
 ```
 
-> 这是一个 MPE 扩展的特性。
+> 这是 MPE 扩展的特性。
 
 ### 强调
 
@@ -126,11 +126,11 @@ https://github.com - 自动生成！
 
 ### 代码块
 
-你可以在你的代码上面和下面添加 <code>\`\`\`</code> 来表示代码块。
+你可以在代码块的前后各放置三个反引号 <code>\`\`\`</code> 来创建围栏代码块。
 
 #### 语法高亮
 
-你可以给你的代码块添加任何一种语言的语法高亮
+你可以在围栏代码块中添加一个可选的语言标识符来启用语法高亮。
 
 例如，给 ruby 代码添加语法高亮：
 
@@ -139,8 +139,6 @@ https://github.com - 自动生成！
     markdown = Redcarpet.new("Hello World!")
     puts markdown.to_html
     ```
-
-会得到下面的效果：
 
 ```ruby
 require 'redcarpet'
@@ -152,7 +150,7 @@ puts markdown.to_html
 
 你可以给你的代码块设置 `class`。
 
-例如，添加 `class1 class2` 到一个 代码块：
+例如，给一个代码块添加 `class1 class2`：
 
     ```javascript {.class1 .class}
     function add(x, y) {
@@ -162,7 +160,7 @@ puts markdown.to_html
 
 ##### 代码行数
 
-如果你想要你的代码块显示代码行数，只要添加 `line-numbers` class 就可以了。
+给代码块添加 `line-numbers` class 即可为它启用行号。
 
 例如：
 
@@ -174,13 +172,11 @@ function add(x, y) {
 ```
 ````
 
-将会得到下面的显示效果：
-
 ![screen shot 2017-07-14 at 1 20 27 am](https://user-images.githubusercontent.com/1908863/28200587-a8582b0a-6832-11e7-83a7-6c3bb011322f.png)
 
 ##### 高亮代码行数
 
-你可以通过添加 `highlight` 属性的方式来高亮代码行数：
+你可以通过添加 `highlight` 属性来高亮某些行：
 
 ````markdown
 ```javascript {highlight=10}
@@ -204,7 +200,7 @@ function add(x, y) {
 
 ### 表格
 
-你可以通过组装一个单词列表，并用连字符 `-` 分隔它们（作为第一行），然后用竖线 `|` 分隔每一列，来创建表格：
+你可以把一组词组合起来、用连字符 `-` 分隔（作为第一行），再用竖线 `|` 分隔每一列，从而创建表格：
 
 <!-- prettier-ignore -->
 ```markdown
@@ -218,14 +214,14 @@ Content in the first column | Content in the second column
 
 ### 表格
 
-> 需要在插件设置中打开 `enableExtendedTableSyntax` 选项来使其工作。
+> 需要在扩展设置中开启 `enableExtendedTableSyntax` 选项才能使用它。
 
 ![screen shot 2017-07-15 at 8 16 45 pm](https://user-images.githubusercontent.com/1908863/28243710-945e3004-699a-11e7-9a5f-d74f6c944c3b.png)
 
 ### Emoji & Font-Awesome
 
-> 只适用于 `markdown-it parser` 而不适用于 `pandoc parser`。  
-> 缺省下是启用的。你可以在插件设置里禁用此功能。
+> 这只对 `markdown-it parser` 有效，对 `pandoc parser` 无效。  
+> 默认启用。你可以在扩展设置中禁用它。
 
 ```
 :smile:
@@ -269,10 +265,10 @@ is maintained by the W3C.
 
 ### CriticMarkup
 
-CriticMarkup 缺省是禁用的，你可以通过插件设置来启动它。  
-有关 CriticMarkup 的更多信息，请查看 [CriticMarkup 用户指南](https://criticmarkup.com/users-guide.php).
+CriticMarkup 默认是禁用的，你可以在扩展设置中启用它。  
+有关 CriticMarkup 的更多信息，请查看 [CriticMarkup 用户指南](https://criticmarkup.com/users-guide.php)。
 
-这里有 5 种基本语法：
+Critic 标记共有五种：
 
 - 添加 `{++ ++}`
 - 删除 `{-- --}`
@@ -289,7 +285,7 @@ CriticMarkup 缺省是禁用的，你可以通过插件设置来启动它。
     This is the admonition body
 ```
 
-> 请在 https://squidfunk.github.io/mkdocs-material/reference/admonitions/ 查看更多信息
+> 更多信息请参见 https://squidfunk.github.io/mkdocs-material/reference/admonitions/
 
 ### Wiki 链接（Wikilinks）
 
@@ -361,8 +357,8 @@ CriticMarkup 缺省是禁用的，你可以通过插件设置来启动它。
 
 - 通过 `/` 实现**嵌套标签**：`#parent/child`，可以更深（`#a/b/c`）。
 - 行首仅有 `#` 时不会触发标签（所以 `# Heading`、`## Heading` 等正常工作）。
-- 在预览中点击某个标签，会打开 Quick Pick 列出所有提及该标签的笔记。
-- 通过 `enableTagSyntax` 设置（默认 `true`）开关此功能。
+- 在预览中点击某个标签，会打开快速选择（Quick Pick），列出所有提及该标签的笔记。
+- 设置 `enableTagSyntax`（默认 `true`）可开启或关闭这一功能。
 
 ## 参考
 
