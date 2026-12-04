@@ -1,6 +1,6 @@
 # PDF 出力
 
-> [Chrome(Puppeteer) を使用した PDF 出力](ja-jp/puppeteer.md) を使用することをお勧めします。
+> [Chrome (Puppeteer) を使用した PDF 出力](ja-jp/puppeteer.md) を使用することをお勧めします。
 
 ## 使い方
 

@@ -6,10 +6,22 @@
 
 ```javascript
 ({
+  /**
+   * Markdown を解析する前に Markdown コードを変更するフック。
+   *
+   * @param {String} markdown 元の Markdown コード。
+   * @returns {String} 変更後の Markdown コード。
+   */
   onWillParseMarkdown: async function(markdown) {
     return markdown;
   },
 
+  /**
+   * パーサーの HTML 出力を変更するフック。
+   *
+   * @param {String} html パーサーが返した HTML コード。
+   * @returns {String} 変更後の HTML コード。
+   */
   onDidParseMarkdown: async function(html) {
     return html;
   },

@@ -45,7 +45,7 @@ Markdown Preview Enhanced は、[University of Illinois/NCSA Open Source License
 
 ## Crossnote-このプロジェクトの中心
 
-[Crossnote](https://github.com/shd101wyy/crossnote) によって VS Code 版の両方の Markdown Preview Enhanced が動作しています。
+[Crossnote](https://github.com/shd101wyy/crossnote) が、Markdown Preview Enhanced の VS Code 版を支えています。
 
 ## 翻訳のお手伝い
 

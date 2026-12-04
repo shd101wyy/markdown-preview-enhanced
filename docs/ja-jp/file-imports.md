@@ -27,7 +27,7 @@
 
 プレビューの右隅に更新ボタンが追加されました。
 クリックすると、ファイルキャッシュがクリアされ、プレビューが更新されます。
-画像キャッシュをクリアしたい場合に便利です。[＃144](https://github.com/shd101wyy/markdown-preview-enhanced/issues/144) [＃249](https://github.com/shd101wyy/markdown-preview-enhanced/issues/249)
+画像キャッシュをクリアしたい場合に便利です。[#144](https://github.com/shd101wyy/markdown-preview-enhanced/issues/144) [#249](https://github.com/shd101wyy/markdown-preview-enhanced/issues/249)
 
 ![screen shot 2017-02-07 at 5 48 52 pm](https://cloud.githubusercontent.com/assets/1908863/22716917/c7088ae0-ed5d-11e6-8db9-e1ab035a3a2b.png)
 
@@ -65,7 +65,7 @@
 
 ## PDF ファイルの Import
 
-PDF ファイルを Import するには、[pdf2svg](extra.md) がインストールされている必要があります。
+PDF ファイルを Import するには、[pdf2svg](ja-jp/extra.md) がインストールされている必要があります。
 Markdown Preview Enhanced は、ローカルとオンラインの両方の PDF ファイルの Import をサポートしています。
 ただし、大きな PDF ファイルをインポートすることはお勧めしません。
 例:
@@ -77,7 +77,7 @@ Markdown Preview Enhanced は、ローカルとオンラインの両方の PDF �
 ### PDF の設定
 
 - **page_no**
-  PDF の `n番目` のページを表示します。 ページ数は 1 から数えます。たとえば、`{page_no=1}` は PDF の最初のページを表示します。
+  PDF の `nth` 番目のページを表示します。 ページ数は 1 から数えます。たとえば、`{page_no=1}` は PDF の最初のページを表示します。
 - **page_begin**, **page_end**
   範囲指定。たとえば、`{page_begin=2 page_end=4}`は、2、3、4 ページを表示します。
 

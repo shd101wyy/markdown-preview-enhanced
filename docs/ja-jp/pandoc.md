@@ -9,7 +9,7 @@ pandoc のインストール手順は[こちら](https://pandoc.org/installing.h
 
 ## Pandoc パーサー
 
-既定では、**Markdown Preview Enhanced**は [markdown-it](https://github.com/markdown-it/markdown-it) を使用して markdown を解析します。
+既定では、**Markdown Preview Enhanced** は [markdown-it](https://github.com/markdown-it/markdown-it) を使用して markdown を解析します。
 設定 `markdownParser` から `pandoc` パーサーに設定することもできます。`pandoc` パーサーは、VS Code for the Web では利用できません。
 
 ![Screen Shot 2017-03-07 at 10:05.25 PM](https://i.imgur.com/NdCJBgR.png)

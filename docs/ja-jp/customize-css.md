@@ -38,7 +38,7 @@ Markdown ファイルの CSS をカスタマイズするには、<kbd>cmd-shift-
 ## Local style
 
 Markdown Preview Enhanced では markdown ファイル毎に style を定義することができます。
-`id` と `class` をファイルのフロント マターに設定することができます。
+`id` と `class` をファイルのフロントマターに設定することができます。
 あとは単に markdown ファイルに `less` か `css` ファイルを [import](ja-jp/file-imports.md) することができます:
 
 ```markdown

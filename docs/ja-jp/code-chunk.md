@@ -26,7 +26,7 @@
 >
 > 設定が無効の間、コード チャンクの `run` ボタンは何もせず、チャンクは出力を表示しません。
 
-## コマンドとキーボードショットカット
+## コマンドとキーボードショートカット
 
 - `Markdown Preview Enhanced: Run Code Chunk` または <kbd>shift-enter</kbd>
   カーソルがあるコード チャンクを実行します。
@@ -38,7 +38,7 @@
 コード チャンクのオプションは、<code>\`\`\`lang {cmd=your_cmd opt1=value1 opt2=value2 ...}</code>の形式で設定することができます。
 属性の値が `true` の場合は、省略することができます (例: `{cmd hide}` は `{cmd=true hide=true}` と同じです)。
 
-**言語名**
+**lang**
 コード ブロックの言語名は一番最初に記載してください。
 
 ## 基本的なオプション
@@ -53,7 +53,7 @@
     print("This will run python3 program")
     ```
 
-**出力**
+**output**
 `html`, `markdown`, `text`, `png`, `none`
 
 どのような形式で出力結果を描画するかを設定します。
@@ -77,7 +77,7 @@
 
 ![screen shot 2017-07-28 at 7 14 24 am](https://user-images.githubusercontent.com/1908863/28716734-66142a5e-7364-11e7-83dc-a66df61971dc.png)
 
-**引数**
+**args**
 args が引数としてコマンドに渡されます。
 例:
 
@@ -89,7 +89,7 @@ args が引数としてコマンドに渡されます。
       # output svg format and append as html result.
     ```
 
-**標準入力**
+**stdin**
 `stdin` が true に設定されている場合、コードはファイルではなく標準入力として渡されます。
 
 **hide**
@@ -126,7 +126,7 @@ args が引数としてコマンドに渡されます。
 - `line-numbers` と `numberLines` のクラスが設定されているコード チャンクには行番号が表示されます。
 
 **element**
-エレメントを追加したい場合は下記の **Plotly** の例を参照してください。
+後に追加する要素。下記の **Plotly** の例を参照してください。
 
 **run_on_save** `boolean`
 markdown ファイルが保存されるときにコード チャンクを実行します。既定値: `false`
@@ -166,7 +166,7 @@ markdown ファイルにコード チャンクの出力結果を直接挿入し�
 
 Markdown Preview Enhanced は `LaTeX` のコンパイルもサポートします。
 この機能を利用する前に、[pdf2svg](ja-jp/extra.md?id=pdf2svg-のインストール) と [LaTeX engine](ja-jp/extra.md?id=latex-ディストリビューションのインストール) をインストールする必要があります。
-LaTex コード チャンクは以下のように書くことができます:
+LaTeX コード チャンクは以下のように書くことができます:
 
     ```latex {cmd=true}
     \documentclass{standalone}

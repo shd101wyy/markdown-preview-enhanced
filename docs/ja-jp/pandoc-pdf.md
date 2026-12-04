@@ -45,7 +45,7 @@ output:
 
 ```
 
-目次の深さが明示的に指定されていない場合、デフォルトで 3 になります（つまり、すべてのレベル 1、2、3 の見出しが目次に含まれます）。
+目次の深さが明示的に指定されていない場合、既定で 3 になります（つまり、すべてのレベル 1、2、3 の見出しが目次に含まれます）。
 
 _注意:_ この目次は、**Markdown Preview Enhanced** によって生成される `<!-- toc -->` とは異なります。
 
@@ -64,7 +64,7 @@ output:
 
 ## シンタックス ハイライト
 
-`highlight` オプションはシンタックス ハイライト スタイルを指定します。サポートされているスタイルには、“default”, “tango”, “pygments”, “kate”, “monochrome”, “espresso”, “zenburn”と“haddock”です(シンタックス ハイライトを行わない場合は null を指定します)。
+`highlight` オプションはシンタックス ハイライト スタイルを指定します。サポートされているスタイルには、“default”、“tango”、“pygments”、“kate”、“monochrome”、“espresso”、“zenburn”、“haddock” があります(シンタックス ハイライトを行わない場合は null を指定します)。
 
 例えば：
 
@@ -99,7 +99,7 @@ geometry: margin=1in
 | papersize                      | 用紙サイズ。例: `letter`, `A4`                                                      |
 | lang                           | 文書の言語コード                                                                    |
 | fontsize                       | フォント サイズ (例: 10pt, 11pt, 12pt)                                              |
-| documentclass                  | LaTeX ドキュメント クラス (例: jarticle)                                            |
+| documentclass                  | LaTeX ドキュメント クラス (例: article)                                             |
 | classoption                    | ドキュメント クラスのオプション (例: oneside); 複数指定可能                         |
 | geometry                       | ジオメトリ クラスのオプション (例: margin=1in); 複数指定可能                        |
 | linkcolor, urlcolor, citecolor | 内部リンク・外部リンク・引用リンクの文字色 (red, green, magenta, cyan, blue, black) |
@@ -109,7 +109,7 @@ geometry: margin=1in
 
 ### 引用の LaTeX パッケージ
 
-既定では、引用は pandoc 自身（`--citeproc`）によって処理され、すべての出力形式で機能します。PDF 出力の場合、`natbib` や `biblatex` などの引用を処理するには LaTeX パッケージを使用する方がよい場合があります。引用に特定の LaTex パッケージを使用するには、オプション `citation_package` を`natbib` または `biblatex` に設定します。たとえば、
+既定では、引用は pandoc 自身（`--citeproc`）によって処理され、すべての出力形式で機能します。PDF 出力の場合、`natbib` や `biblatex` などの引用を処理するには LaTeX パッケージを使用する方がよい場合があります。引用に特定の LaTeX パッケージを使用するには、オプション `citation_package` を`natbib` または `biblatex` に設定します。たとえば、
 
 ```yaml
 ---
@@ -124,7 +124,7 @@ output:
 
 ### LaTeX エンジン
 
-既定では、PDF ドキュメントは `pdflatex` を使用してレンダリングされます。`latex_engine` オプションを使用して使用する LaTex エンジンを指定できます。利用可能なエンジンは、pdflatex、xelatex、および lualatex です。例えば：
+既定では、PDF ドキュメントは `pdflatex` を使用してレンダリングされます。`latex_engine` オプションを使用して使用する LaTeX エンジンを指定できます。利用可能なエンジンは、“pdflatex”、“xelatex”、および“lualatex”です。例えば：
 
 ```yaml
 ---
@@ -138,7 +138,7 @@ output:
 
 ### Include
 
-LaTeX ディレクティブや LaTex コンテンツの追加、または、core pandoc テンプレートを完全に置き換えることにより、PDF 出力のより高度なカスタマイズを行うことができます。ドキュメントヘッダーまたはドキュメント本文の前後にコンテンツを含めるには、次のように `includes`オプションを使用します。
+LaTeX ディレクティブや LaTeX コンテンツの追加、または、コアの pandoc テンプレートを完全に置き換えることにより、PDF 出力のより高度なカスタマイズを行うことができます。ドキュメントヘッダーまたはドキュメント本文の前後にコンテンツを含めるには、次のように `includes` オプションを使用します。
 
 ```yaml
 ---
