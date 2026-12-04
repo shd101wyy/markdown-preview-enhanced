@@ -17,7 +17,7 @@
 - **자동 스크롤 동기화**
 - **[위키링크, 백링크와 그래프 뷰](ko-kr/backlinks-and-graph.md)**
 - 미리보기의 **[AI 번역](ko-kr/ai-translation.md)**
-- **[외부파일 가져오기](ko-kr/file-imports.md)**
+- **[외부 파일 가져오기](ko-kr/file-imports.md)**
 - **[Code Chunk](ko-kr/code-chunk.md)**
 - **[Pandoc](ko-kr/pandoc.md)**
 - **[Prince](ko-kr/prince.md)**
@@ -25,7 +25,7 @@
 - **[프레젠테이션](ko-kr/presentation.md)**
 - **[Markdown parser 확장](ko-kr/extend-parser.md)**
 - **[LaTeX 수식 입력](ko-kr/math.md)**
-- [Puppeteer](ko-kr/puppeteer.md) 로 **PDF**, **PNG**, and **JPEG**로 내보내기
+- [Puppeteer](ko-kr/puppeteer.md) 로 **PDF**, **PNG**, **JPEG** 내보내기
 - **HTML** 로 내보내기(모바일 환경 지원)
 - [GitHub Flavored Markdown으로 컴파일하기](ko-kr/markdown.md)
 - **[crossnote 서버와 스탠드얼론 위키](ko-kr/serve-and-wiki.md)**
@@ -36,12 +36,12 @@
 - 작업 목록 _(Github Flavored)_
 - [Image Helper](ko-kr/image-helper.md)
 - VS Code와 **VS Code for the Web**에서 실행된다
-- Footnotes, [Front Matter](ko-kr/markdown-basics.md), 그리고 다양한 [설정](ko-kr/settings.md)
+- 각주, [Front Matter](ko-kr/markdown-basics.md), 그리고 다양한 [설정](ko-kr/settings.md)
 - 기타 등등...
 
 ## 프로젝트 지원
 
-Markdown Preview Enhanced 는 [University of Illinois/NCSA Open Source License](LICENSE.md)에 따라 출시된 오픈소스 프로젝트이다. 멋진 [후원자](backers.md)의 지원 덕분에 개발이 가능했다. [supporting us on GitHub Sponsors](https://github.com/sponsors/shd101wyy), [PayPal](https://shd101wyy.github.io/markdown-preview-enhanced/#/paypal), 그리고 [微信支付 Wechat Pay](https://shd101wyy.github.io/markdown-preview-enhanced/#/wechat) 을 통해 이 프로젝트를 지원할 수 있다.
+Markdown Preview Enhanced 는 [University of Illinois/NCSA Open Source License](LICENSE.md)에 따라 출시된 오픈소스 프로젝트이다. 멋진 [후원자](ko-kr/backers.md)의 지원 덕분에 개발이 가능했다. [GitHub Sponsors](https://github.com/sponsors/shd101wyy), [PayPal](https://shd101wyy.github.io/markdown-preview-enhanced/#/paypal), 또는 [微信支付 Wechat Pay](https://shd101wyy.github.io/markdown-preview-enhanced/#/wechat) 로 이 프로젝트를 지원하여 더 나은 프로젝트로 만드는 데 도움을 줄 수 있다. 감사합니다!
 
 ## Crossnote - 이 프로젝트의 핵심
 

@@ -1,6 +1,6 @@
 # Image Helper
 
-Image helper는 이미지를 빠르게 복사하고 업로드할 수 있도록 도와준다.
+Image Helper는 이미지를 빠르게 복사하고 업로드할 수 있도록 도와준다.
 
 ## 사용 방법
 
@@ -14,7 +14,7 @@ Image Helper를 열려면 `Markdown Preview Enhanced: Image Helper` 명령을 �
 
 `Markdown Preview Enhanced: Show Uploaded Images` 명령은 [전역 설정 폴더](ko-kr/config.md)의 `image_history.md` 파일을 연다.
 
-> 편집기에 이미지를 붙여넣거나, 편집기 위로 이미지 파일을 드래그해 놓는 것은 VS Code에서 지원되지 않는다. 그럴 때는 image helper를 사용한다.
+> 편집기에 이미지를 붙여넣거나, 편집기 위로 이미지 파일을 드래그해 놓는 것은 VS Code에서 지원되지 않는다. 그럴 때는 Image Helper를 사용한다.
 
 설정은 [설정](ko-kr/settings.md)에 설명되어 있다.
 

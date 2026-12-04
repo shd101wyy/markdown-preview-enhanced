@@ -6,9 +6,9 @@
 
 `Markdown Preview Enhanced: Start Crossnote Server` 를 실행하면 워크스페이스의 노트를 브라우저 탭에서 열람하고 편집할 수 있다. VS Code는 `Open in browser` 버튼과 함께 `crossnote server is running at http://127.0.0.1:3000` 메시지를 표시한다.
 
-그 페이지는 이 확장의 미리보기와 같은 미리보기로, 워크스페이스의 [설정](ko-kr/config.md)을 갖추고, 자체 편집기를 갖는다:
+그 페이지는 이 확장의 미리보기와 같은 미리보기이며, 워크스페이스의 [설정](ko-kr/config.md)을 따르고, 자체 편집기를 갖는다:
 
-- <kbd>ctrl-p</kbd>(macOS에서는 <kbd>cmd-p</kbd>)로 파일을 고르고, 탭으로 열고, 페이지를 창으로 나누고, 젠 모드로 전환한다.
+- <kbd>ctrl-p</kbd>(macOS에서는 <kbd>cmd-p</kbd>)로 파일을 고르고, 탭으로 열고, 페이지를 분할 창으로 나누고, 젠 모드로 전환한다.
 - 미리보기는 파일을 따라간다: 어떤 프로그램이 바꾸었든, 디스크에서 파일이 바뀌면 다시 렌더링된다.
 - 미리보기 안의 편집기에서 노트를 편집한다. 파일은 곧바로 쓰인다. 작업 목록의 상자를 클릭해도 파일이 쓰인다.
 - [Code Chunk](ko-kr/code-chunk.md) 를 실행할 수 있고, 컨텍스트 메뉴의 [내보내기](ko-kr/html.md)가 동작하며, 워크스페이스 전체의 [그래프 뷰](ko-kr/backlinks-and-graph.md)가 있다.
@@ -22,7 +22,7 @@
 `Markdown Preview Enhanced: Build standalone Wiki (HTML)` 을 실행하거나, 미리보기의 컨텍스트 메뉴에서 `Export` → `Wiki` 를 골라서, 워크스페이스의 노트를 **하나의 HTML 파일**로 묶는다. 그 파일은 어떤 브라우저에서도 열린다: 서버도, 확장도 필요 없다.
 
 - 워크스페이스 폴더들의 모든 Markdown 파일(`.md`, `.markdown`, `.mdx`)이, 각각 미리 렌더링되어 담긴다. `node_modules`, `.git`, 점으로 시작하는 폴더는 빠지고, `.gitignore` 가 제외하는 것도 빠진다.
-- crossnote 서버와 같은 편집기로 열린다: 탭, 창 나누기, <kbd>ctrl-p</kbd>(<kbd>cmd-p</kbd>)의 파일 선택기, 젠 모드.
+- crossnote 서버와 같은 편집기로 열린다: 탭, 분할 창, <kbd>ctrl-p</kbd>(<kbd>cmd-p</kbd>)의 파일 선택기, 젠 모드.
 - 노트 사이의 링크, [위키링크](ko-kr/markdown-basics.md?id=위키링크wikilinks), 다이어그램, 수식, 옆의 목차, 확대/축소, 그래프 뷰, 백링크가 동작한다. 미리보기, 코드 블록, 프레젠테이션의 테마는 컨텍스트 메뉴에서 바꿀 수 있다.
 - 로컬 이미지는 파일 안에 포함된다. 웹의 이미지도 한 번 내려받아 포함된다(각각 최대 8 MB). 가져올 수 없는 이미지는 주소를 그대로 둔다.
 - 위키는 읽기 전용이다: 노트를 편집할 수 없고, Code Chunk를 실행할 수 없으며, 내보내기도 없다.

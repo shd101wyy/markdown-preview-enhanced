@@ -28,7 +28,7 @@
 });
 ```
 
-예를 들어, 당신이 `😀`를 모든 헤더에 넣고 싶다면, 아래와 같이 `onWillParseMarkdown` 을 수정하면 된다.
+예를 들어, 모든 헤더 앞에 `😀` 를 넣고 싶다면, 아래와 같이 `onWillParseMarkdown` 을 수정하면 된다.
 
 ```javascript
   onWillParseMarkdown: async function(markdown) {
@@ -38,7 +38,7 @@
 
 ![screen shot 2017-07-14 at 1 04 19 am](https://user-images.githubusercontent.com/1908863/28200243-78e1a10a-6830-11e7-836b-2defc528ee07.png)
 
-당신이 mermaid 그래프를 표현하고자 `<div class="mermaid"></div>`을 사용하고 싶다면, 아래와 같이 수정하면 된다.
+예를 들어, mermaid 그래프에 `<div class="mermaid"></div>` 를 사용하고 싶다면 아래와 같이 한다.
 
 ```javascript
   onWillParseMarkdown: async function(markdown) {

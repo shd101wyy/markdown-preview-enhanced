@@ -29,8 +29,8 @@ pandoc_args: ["--toc", "--toc-depth=2"]
 **주의**: 위 기능은 아직 실험 단계이므로 자유롭게 issue나 제안을 올려주세요.  
 **알려진 문제점 및 제한**:
 
-1. `ebook` 내보내기 문제.
-2. `Code Chunk`에 간헐적인 버그.
+1. `ebook` 내보내기에 문제가 있다.
+2. `Code Chunk`에 간헐적인 버그가 있다.
 
 ## Front-Matter
 
@@ -41,7 +41,7 @@ pandoc_args: ["--toc", "--toc-depth=2"]
 
 앞서 언급한 `Pandoc Parser`를 사용하여 파일을 내보낼 필요는 없다.
 
-현재 지원되는 형식은 다음과 같다. **향후 더 많은 형식이 지원된다.**  
+현재 지원되는 형식은 다음과 같다. **향후 더 많은 형식이 지원될 것이다.**  
 (몇 가지 예는 [RStudio Markdown](https://rmarkdown.rstudio.com/formats.html) 를 참고하였다.)  
 특정 내보내기 문서 형식은 아래 링크에서 확인할 수 있다.
 
@@ -56,7 +56,7 @@ pandoc_args: ["--toc", "--toc-depth=2"]
 
 ## 저장 시 내보내기
 
-아래와 같이 프론트 구성을 추가:
+아래와 같이 front-matter를 추가한다:
 
 ```yaml
 ---
@@ -70,7 +70,7 @@ export_on_save:
 
 ## 글
 
-- [참고 문헌 및 인용문](pandoc-bibliographies-and-citations.md)
+- [참고 문헌 및 인용문](ko-kr/pandoc-bibliographies-and-citations.md)
 
 ## 주의
 

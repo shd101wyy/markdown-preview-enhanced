@@ -39,15 +39,15 @@
 
   - [VS Code 설정](ko-kr/settings.md)
   - [설정](ko-kr/config.md)
-  - [사용자정의 CSS](ko-kr/customize-css.md)
+  - [사용자 정의 CSS](ko-kr/customize-css.md)
   - [Markdown Parser 확장](ko-kr/extend-parser.md)
   - [Image Helper](ko-kr/image-helper.md)
   - [AI 번역](ko-kr/ai-translation.md)
   - [개발자에게](ko-kr/developer.md)
 
 - 크레딧
-  - [후원자](backers.md)
-  - [감사](thanks.md)
+  - [후원자](ko-kr/backers.md)
+  - [감사](ko-kr/thanks.md)
 - [추가기능](ko-kr/extra.md)
 - [FAQ](ko-kr/faq.md)
 - 변경이력

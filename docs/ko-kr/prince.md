@@ -19,7 +19,7 @@ brew install --cask prince
 
 ## CSS 사용자 정의
 
-<kbd>cmd-shift-p</kbd> 누른 다음 `Markdown Preview Enhanced: Customize CSS (Global)` 커맨드를 실행하여 `style.less` 파일을 열고 다음 행을 추가하고 수정한다:
+<kbd>cmd-shift-p</kbd> 를 누른 다음 `Markdown Preview Enhanced: Customize CSS (Global)` 명령을 실행하여 `style.less` 파일을 열고 다음 줄들을 추가하고 수정한다:
 
 ```less
 .markdown-preview.markdown-preview {
@@ -42,11 +42,11 @@ brew install --cask prince
 ```
 
 자세한 내용은 [prince 사용자 가이드](https://www.princexml.com/doc/) 에서 확인할 수 있다.
-특히 [page styles](https://www.princexml.com/doc/paged/#page-styles) 에서 확인할 수 있다.
+특히 [page styles](https://www.princexml.com/doc/paged/#page-styles) 를 참고한다.
 
 ## 저장 시 내보내기
 
-front-matter에 다음과 같이 추가시켜준다.
+다음과 같이 front-matter를 추가한다.
 
 ```yaml
 ---

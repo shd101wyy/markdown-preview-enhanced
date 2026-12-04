@@ -2,9 +2,9 @@
 
 ## 설치
 
-[Chrome 브라우저](https://www.google.com/chrome/) 가 설치되어 있어야한다.
+[Chrome 브라우저](https://www.google.com/chrome/) 가 설치되어 있어야 한다.
 
-> chrome 실행 파일의 경로를 지정할 수 있는 `chromePath` 라는 확장 프로그램 설정이 있다. 기본적으로 수정할 필요가 없다. MPE 확장은 자동으로 경로를 찾는다.
+> chrome 실행 파일의 경로를 지정할 수 있는 `chromePath` 라는 확장 프로그램 설정이 있다. 기본적으로 수정할 필요가 없다. MPE 확장이 경로를 자동으로 찾는다.
 
 이 내보내기는 웹용 VS Code에서는 사용할 수 없다.
 
@@ -23,12 +23,12 @@ front-matter 내에서 [PDF](https://pptr.dev/api/puppeteer.pdfoptions) 및 [Scr
 puppeteer:
   landscape: true
   format: "A4"
-  timeout: 3000 # <= Special config, which means waitFor 3000 ms
+  timeout: 3000 # <= 특수 설정, 3000 ms 동안 waitFor 하라는 뜻
 ---
 
 ```
 
-기본값으로 PDF는 모든 면에 `1cm` 여백을 가지며, PNG나 JPEG 파일에는 페이지 전체가 쓰인다.
+기본적으로 PDF는 모든 면에 `1cm` 여백을 가지며, PNG나 JPEG 파일에는 페이지 전체가 쓰인다.
 
 `chromePath`, `puppeteerArgs`, `puppeteerWaitForTimeout` 설정은 [설정](ko-kr/settings.md)에 설명되어 있다. PDF는 `printBackground` 가 켜져 있을 때만 배경을 인쇄한다.
 
@@ -37,16 +37,16 @@ puppeteer:
 ```yaml
 ---
 export_on_save:
-  puppeteer: true # exports a PDF on save
-  # puppeteer: "png" # exports a PNG file on save
-  # puppeteer: ["pdf", "png"] # exports both on save
+  puppeteer: true # 저장할 때 PDF를 내보낸다
+  # puppeteer: "png" # 저장할 때 PNG 파일을 내보낸다
+  # puppeteer: ["pdf", "png"] # 저장할 때 둘 다 내보낸다
 ---
 
 ```
 
 ## CSS 사용자 정의
 
-<kbd>cmd-shift-p</kbd> 누른 다음 `Markdown Preview Enhanced: Customize CSS (Global)` 커맨드를 실행하여 `style.less` 파일을 열고 다음 행을 추가하고 수정한다:
+<kbd>cmd-shift-p</kbd> 를 누른 다음 `Markdown Preview Enhanced: Customize CSS (Global)` 명령을 실행하여 `style.less` 파일을 열고 다음 줄들을 추가하고 수정한다:
 
 ```less
 .markdown-preview.markdown-preview {

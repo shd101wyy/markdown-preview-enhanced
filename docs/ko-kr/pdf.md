@@ -1,6 +1,6 @@
 # PDF 내보내기
 
-> [Chrome (Puppeteer) 를 사용하여 PDF 내보내기](ko-kr/puppeteer.md) 를 사용하는 것이 좋다.
+> PDF 내보내기에는 [Chrome (Puppeteer)](ko-kr/puppeteer.md) 를 사용하는 것이 좋다.
 
 ## 사용법
 
@@ -10,7 +10,7 @@
 
 ## CSS 사용자 정의
 
-<kbd>cmd-shift-p</kbd> 을 누른 다음 `Markdown Preview Enhanced: Customize CSS (Global)` 명령을 실행하여 `style.less` 파일을 열고 다음 행을 추가하고 수정한다:
+<kbd>cmd-shift-p</kbd> 를 누른 다음 `Markdown Preview Enhanced: Customize CSS (Global)` 명령을 실행하여 `style.less` 파일을 열고 다음 줄들을 추가하고 수정한다:
 
 ```less
 .markdown-preview.markdown-preview {
@@ -22,4 +22,4 @@
 
 ---
 
-[puppeteer](ko-kr/puppeteer.md) 나 [prince](ko-kr/prince.md)로, 또는 [pandoc](ko-kr/pandoc-pdf.md)를 통해 PDF 파일을 생성할 수도 있다
+[puppeteer](ko-kr/puppeteer.md) 나 [prince](ko-kr/prince.md)로, 또는 [pandoc](ko-kr/pandoc-pdf.md)을 통해 PDF 파일을 생성할 수도 있다.

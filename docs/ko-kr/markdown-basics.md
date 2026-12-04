@@ -195,8 +195,8 @@ function add(x, y) {
 ```markdown
 - [x] @mentions, #refs, [links](), **formatting**, 및 <del>tags</del> 지원
 - [x] 목록 구문 필요 (정렬되거나 정렬되지 않은 목록 둘 다 지원됨)
-- [x] 완료된 품목
-- [ ] 완료되지 않은 품목
+- [x] 완료된 항목
+- [ ] 완료되지 않은 항목
 ```
 
 ### 테이블(Tables)
@@ -282,8 +282,8 @@ Critic 표시의 5가지 유형:
 ### 훈계(Admonition)
 
 ```
-!!! 참고. Admonition 제목
-    Admonition 내용
+!!! note 이것은 훈계의 제목이다
+    이것은 훈계의 본문이다
 ```
 
 > 자세한 내용은 [Admonition](https://squidfunk.github.io/mkdocs-material/reference/admonitions/) 에서 확인할 수 있다.
