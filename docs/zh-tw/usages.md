@@ -1,6 +1,6 @@
 # 使用
 
-打開 **Command Palette** 命令面板（<kbd>ctrl-shift-p</kbd>，macOS 上為 <kbd>cmd-shift-p</kbd>），然後輸入 `Markdown Preview Enhanced`，即可列出擴充功能的命令。在以其他語言執行的 VS Code 中，這些命令的名字已被翻譯，並以 `MPE:` 開頭。
+打開命令面板 **Command Palette**（<kbd>ctrl-shift-p</kbd>，macOS 上為 <kbd>cmd-shift-p</kbd>），然後輸入 `Markdown Preview Enhanced`，即可列出擴充功能的命令。在以其他語言執行的 VS Code 中，這些命令的名字已被翻譯，並以 `MPE:` 開頭。
 
 > 本頁面介紹的是 VS Code 擴充功能。Atom 套件已[不再維護](zh-tw/installation.md)。
 
@@ -126,10 +126,10 @@
 - **Markdown Preview Enhanced: Show Original Translation**  
   使用你選擇的 AI 供應商把預覽翻譯成中文。[文檔在這裡](zh-tw/ai-translation.md)。
 
-### 提供與導出 wiki
+### 服務與導出 wiki
 
 - **Markdown Preview Enhanced: Start Crossnote Server**、**Stop Crossnote Server**  
-  在瀏覽器中瀏覽工作區的筆記。
+  在瀏覽器中檢視工作區的筆記。
 
 - **Markdown Preview Enhanced: Build standalone Wiki (HTML)**  
   把工作區的筆記打包成一個 HTML 檔案。[文檔在這裡](zh-tw/serve-and-wiki.md)。
@@ -181,7 +181,7 @@
 
 ![package settings](https://user-images.githubusercontent.com/1908863/28199551-2719acb8-682c-11e7-8163-e064ad8fe41c.png)
 
-所有設定都記錄在[設定](zh-tw/settings.md)中。
+所有設定都在[設定](zh-tw/settings.md)中說明。
 
 ### Atom
 

@@ -6,13 +6,13 @@
 
 ## 預覽
 
-| 設定 | 預設值 | 描述 |
-| --- | --- | --- |
+| 設定                                            | 預設值                                                                | 描述                                                                                                                                                                 |
+| ----------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `previewMode`                                   | `Single Preview`                                                      | `Single Preview`：所有編輯器共用一個預覽。`Multiple Previews`：每個檔案一個預覽。`Previews Only`：以預覽的方式打開 Markdown 檔案。更改後請重新啟動 VS Code。         |
 | `showPreviewTabTitlePrefix`                     | `true`                                                                | 在預覽分頁的標題中顯示 `Preview` 前綴。                                                                                                                              |
 | `automaticallyShowPreviewOfMarkdownBeingEdited` | `false`                                                               | 當 Markdown 檔案成為使用中的檔案時，若它還沒有預覽，就在旁邊打開一個；若已經有預覽，則顯示它。                                                                       |
 | `automaticallyShowPreviewInSidePanel`           | `false`                                                               | 在側邊面板中顯示你打開的每個 Markdown 檔案的預覽。                                                                                                                   |
-| `disableAutoPreviewForUriSchemes`               | `["vscode-notebook-cell"]`                                            | 具有這些 URI scheme 之一的文件不會觸發自動預覽。                                                                                                                     |
+| `disableAutoPreviewForUriSchemes`               | `["vscode-notebook-cell"]`                                            | 具有這些 URI scheme 之一的檔案不會觸發自動預覽。                                                                                                                     |
 | `disableAutoPreviewForFilePatterns`             | `[]`                                                                  | 不會觸發自動預覽的檔案名稱（`*` 為萬用字元）。                                                                                                                       |
 | `scrollSync`                                    | `true`                                                                | 讓預覽跟隨編輯器捲動，編輯器也跟隨預覽捲動。                                                                                                                         |
 | `clickPreviewToRevealSource`                    | `false`                                                               | 在預覽中點擊會把編輯器捲動到該文字並把游標移到那裡；在預覽中選取文字也會在編輯器中選取它。更改後請重新打開預覽。                                                     |
@@ -35,8 +35,8 @@
 
 ## Markdown
 
-| 設定 | 預設值 | 描述 |
-| --- | --- | --- |
+| 設定                         | 預設值                                                 | 描述                                                                                                                                                                            |
+| ---------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `markdownParser`             | `markdown-it`                                          | `markdown-it`：內建的解析器。`pandoc`：使用 [pandoc](zh-tw/pandoc.md?id=pandoc-parser) 渲染，需要另行安裝；在 VS Code for the Web 中不可用。`markdown-yo`：實驗性的快速渲染器。 |
 | `breakOnSingleNewLine`       | `true`                                                 | 像 GitHub 一樣，單一換行符號即換行。關閉時，單一換行不會斷行。                                                                                                                  |
 | `enableLinkify`              | `true`                                                 | 把文字中寫出的網址變成連結。                                                                                                                                                    |
@@ -54,19 +54,19 @@
 
 ## Wiki 連結與標籤
 
-| 設定 | 預設值 | 描述 |
-| --- | --- | --- |
+| 設定                               | 預設值     | 描述                                                                                                                                           |
+| ---------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | `enableWikiLinkSyntax`             | `true`     | `[[Note]]` 連結。關閉時，`[[...]]` 保持原樣；`![[Note]]` 嵌入仍然有效。請參見[Wiki 連結](zh-tw/markdown-basics.md?id=wiki-連結（wikilinks）)。 |
 | `useGitHubStylePipedLink`          | `false`    | 預設為 `[[Note|Text]]`。開啟後為 GitHub 的順序 `[[Text|Note]]`。                                                                               |
 | `wikiLinkResolution`               | `relative` | `relative`：在目前筆記旁邊尋找。`shortest`：在工作區的任何地方以最短路徑尋找。`absolute`：從工作區的根目錄尋找。                               |
-| `wikiLinkTargetFileExtension`      | `.md`      | wikilink 沒有指定副檔名時所取得的副檔名。                                                                                                          |
+| `wikiLinkTargetFileExtension`      | `.md`      | wikilink 沒有指定副檔名時所取得的副檔名。                                                                                                      |
 | `wikiLinkTargetFileNameChangeCase` | `none`     | 改變 wikilink 所指檔案名稱的大小寫形式，例如 `kebabCase`。                                                                                     |
 | `enableTagSyntax`                  | `true`     | 文字中的 `#tag`。請參見[標籤](zh-tw/markdown-basics.md?id=標籤（tags）)。                                                                      |
 
 ## 數學
 
-| 設定 | 預設值 | 描述 |
-| --- | --- | --- |
+| 設定                         | 預設值                                                    | 描述                                                                          |
+| ---------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | `mathRenderingOption`        | `KaTeX`                                                   | `KaTeX`、`MathJax`，或 `None` 表示關閉數學渲染。請參見[數學](zh-tw/math.md)。 |
 | `mathInlineDelimiters`       | `$...$` 與 `\(...\)`                                      | 一行文字之內的數學表達式的分隔符。                                            |
 | `mathBlockDelimiters`        | `$$...$$` 與 `\[...\]`                                    | 獨立成行的數學表達式的分隔符。                                                |
@@ -77,8 +77,8 @@
 
 ## 圖表
 
-| 設定 | 預設值 | 描述 |
-| --- | --- | --- |
+| 設定                        | 預設值                                | 描述                                                                                        |
+| --------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------- |
 | `mermaidTheme`              | `default`                             | Mermaid 圖表的主題：`default`、`dark`、`forest`、`neutral` 或 `null`。                      |
 | `plantumlServer`            | _empty_                               | 在伺服器上渲染 PlantUML，例如 `https://kroki.io/plantuml/svg/`，而不是使用 `plantuml.jar`。 |
 | `plantumlJarPath`           | _empty_                               | `plantuml.jar` 的路徑。需要安裝 Java。                                                      |
@@ -88,22 +88,22 @@
 | `d2Theme`                   | `0`                                   | D2 的主題（以編號表示）。                                                                   |
 | `d2Sketch`                  | `false`                               | 以手繪風格繪製 D2 圖表。                                                                    |
 | `webSequenceDiagramsServer` | `https://www.websequencediagrams.com` | WebSequenceDiagrams 伺服器。                                                                |
-| `webSequenceDiagramsApiKey` | _empty_                               | WebSequenceDiagrams 的 API 金鑰，繪製寬圖時需要。                                           |
+| `webSequenceDiagramsApiKey` | _empty_                               | WebSequenceDiagrams 的 API 金鑰，繪製較寬的圖表時需要。                                     |
 
 請參見[圖表](zh-tw/diagrams.md)。
 
 ## 幻燈片
 
-| 設定 | 預設值 | 描述 |
-| --- | --- | --- |
+| 設定            | 預設值      | 描述                                                                       |
+| --------------- | ----------- | -------------------------------------------------------------------------- |
 | `revealjsTheme` | `white.css` | 幻燈片的主題，例如 `white.css`、`black.css`、`dracula.css` 或 `none.css`。 |
 
 請參見[幻燈片制作](zh-tw/presentation.md)。
 
 ## 圖片
 
-| 設定 | 預設值 | 描述 |
-| --- | --- | --- |
+| 設定              | 預設值    | 描述                                                                              |
+| ----------------- | --------- | --------------------------------------------------------------------------------- |
 | `imageFolderPath` | `/assets` | 圖片助手複製圖片到的位置。以 `/` 開頭表示工作區的根目錄；否則是筆記所在的資料夾。 |
 | `imageUploader`   | `imgur`   | 圖片助手上傳到的服務：`imgur`、`sm.ms` 或 `qiniu`。                               |
 | `qiniuAccessKey`  | _empty_   | Qiniu 的 Access Key。                                                             |
@@ -115,8 +115,8 @@
 
 ## 導出
 
-| 設定 | 預設值 | 描述 |
-| --- | --- | --- |
+| 設定                      | 預設值                                       | 描述                                                                                                                                                                                                                            |
+| ------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `printBackground`         | `false`                                      | 列印 PDF 的背景色彩和圖片。關閉時，PDF 以 `github-light` 主題列印。front matter 的 `print_background` 可以針對單一檔案設定。                                                                                                    |
 | `exportColorScheme`       | `theme`                                      | 對 HTML 和瀏覽器導出：`theme` 保持所選的主題。`auto` 會同時嵌入它們的淺色與深色版本，並跟隨讀者系統的色彩配置。Chrome 或 Prince 列印的 PDF 不受影響。front matter 的 `html: {export_color_scheme: auto}` 可以針對單一檔案設定。 |
 | `chromePath`              | _empty_                                      | [Chrome (Puppeteer) 導出](zh-tw/puppeteer.md)所用的 Chrome 程式。留空時會自動尋找。                                                                                                                                             |
@@ -130,8 +130,8 @@
 
 ## 腳本與安全
 
-| 設定 | 預設值 | 描述 |
-| --- | --- | --- |
+| 設定                    | 預設值                                               | 描述                                                                                                                                                                                              |
+| ----------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `enableScriptExecution` | `false`                                              | 允許筆記執行程式：[code chunk](zh-tw/code-chunk.md)、筆記的 `pandoc_args`、它引入的 JavaScript 檔案。只對你信任的檔案開啟它。                                                                     |
 | `enablePreviewScripts`  | `false`                                              | 執行 `head.html` 的 `<script>` 標籤和筆記引入的 `.js` 檔案。只會載入工作區內或全域 `config.js` 旁邊的檔案；行內腳本和遠端位址一律不執行。只能在使用者設定中設定，並且在不受信任的工作區中被忽略。 |
 | `protocolsWhiteList`    | `http://, https://, atom://, file://, mailto:, tel:` | 連結可以使用的通訊協定。                                                                                                                                                                          |
@@ -141,8 +141,8 @@
 
 ## AI 翻譯
 
-| 設定 | 預設值 | 描述 |
-| --- | --- | --- |
+| 設定                      | 預設值  | 描述                                                     |
+| ------------------------- | ------- | -------------------------------------------------------- |
 | `aiTranslationProvider`   | _empty_ | 翻譯的供應商，例如 `openai`、`anthropic` 或 `deepseek`。 |
 | `aiTranslationModel`      | _empty_ | 該供應商的模型，例如 `gpt-4o-mini`。                     |
 | `aiTranslationAutoUpdate` | `false` | 在你停止輸入 3 秒後，翻譯有更改的區塊。                  |
@@ -151,8 +151,8 @@
 
 ## 工具
 
-| 設定 | 預設值 | 描述 |
-| --- | --- | --- |
+| 設定                   | 預設值  | 描述                                                                                                                                                                 |
+| ---------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `crossnoteServePort`   | `3000`  | [crossnote 伺服器](zh-tw/serve-and-wiki.md)的連接埠。預設連接埠被占用時，會使用下一個可用的。                                                                        |
 | `configPath`           | _empty_ | 全域配置檔案的資料夾。Windows 上預設為 `%USERPROFILE%\.crossnote`，其他系統為 `$XDG_CONFIG_HOME/crossnote` 或 `~/.local/state/crossnote`。更改後請重新啟動 VS Code。 |
 | `markdownYoBinaryPath` | _empty_ | `markdown-yo` 解析器的原生執行檔，用來取代擴充功能內附的 WebAssembly 模組。                                                                                          |

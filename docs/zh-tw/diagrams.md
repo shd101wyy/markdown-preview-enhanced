@@ -91,7 +91,7 @@ Markdown Preview Enhanced 使用 [PlantUML](https://plantuml.com/) 來建立多�
 
 ![screen shot 2017-06-05 at 8 05 55 pm](https://cloud.githubusercontent.com/assets/1908863/26809436/65414084-4a2a-11e7-91ee-7b03b0496513.png)
 
-如果程式碼中 `@start...` 沒有被找到，那麼 `@startuml ... @enduml` 將會被自動添加。
+如果程式碼中 `@start...` 沒有被找到，那麼 `@startuml ... @enduml` 會被自動插入。
 
 ## WaveDrom
 
@@ -105,7 +105,7 @@ Markdown Preview Enhanced 使用 [WaveDrom](https://wavedrom.com/) 來建立數�
 
 ## GraphViz
 
-Markdown Preview Enhanced 使用 [Viz.js](https://github.com/mdaines/viz.js) 來渲染 [dot 語言](https://tinyurl.com/kjoouup) 圖表。
+Markdown Preview Enhanced 使用 [Viz.js](https://github.com/mdaines/viz.js) 來渲染 [dot 語言](https://tinyurl.com/kjoouup)圖表。
 
 - `viz` 或者 `dot` 程式碼區塊中的內容將會被 [Viz.js](https://github.com/mdaines/viz.js) 渲染。
 - 你可以透過 `{engine="..."}` 來選擇不同的引擎。支援的引擎有 `circo`、`dot`、`neato`、`osage` 或 `twopi`。預設引擎為 `dot`。
@@ -146,11 +146,11 @@ Markdown Preview Enhanced 支援透過 `tikz` 圍欄程式碼區塊渲染 [TikZ]
 
 - 在 Node.js（桌面版 VS Code）中：使用 [node-tikzjax](https://github.com/prinsss/node-tikzjax) 在伺服端將 TikZ 渲染為 SVG，並帶有快取。
 - 在 Web（VS Code Web 擴充功能）和 HTML 導出中：回退到透過 [tikzjax.com](https://tikzjax.com) 進行客戶端渲染。
-- 如果程式碼中沒有 `\begin{document}...\end{document}`，將自動新增。
+- 如果程式碼中沒有 `\begin{document}...\end{document}`，會自動用它包住程式碼。
 - 自動載入基礎 TeX 套件：`amsmath`、`amssymb`、`amsfonts`、`amstext`、`array`。
 - 自動偵測並載入專用套件：`tikz-cd`（用於 `\begin{tikzcd}`）、`pgfplots`（用於 `\begin{axis}`）、`circuitikz`（用於 `\begin{circuitikz}`）、`chemfig`（用於 `\chemfig`）、`tikz-3dplot`（用於 `\tdplotsetmaincoords`）。
 
-圍欄資訊字串中支援的每個區塊選項：
+圍欄資訊字串中支援的各個區塊選項：
 
 | 選項                                | 描述                          | 可接受的值       |
 | ----------------------------------- | ----------------------------- | ---------------- |
@@ -169,7 +169,7 @@ Markdown Preview Enhanced 支援透過 `wsd` 圍欄程式碼區塊渲染 [WebSeq
 
 - `wsd` 程式碼區塊中的內容將會被 [WebSequenceDiagrams](https://www.websequencediagrams.com/) 渲染。
 - 屬性 `style` 選擇圖表的外觀：`default`、`modern-blue` 或 `napkin`，例如 `wsd {style="napkin"}`。
-- 設定 `webSequenceDiagramsApiKey` 和 `webSequenceDiagramsServer` 可以在[插件設置](zh-tw/usages.md?id=插件設置)中找到。繪製寬圖時需要 API 金鑰。
+- 設定 `webSequenceDiagramsApiKey` 和 `webSequenceDiagramsServer` 位於[插件設置](zh-tw/usages.md?id=插件設置)中。繪製較寬的圖表時需要 API 金鑰。
 
 > **注意：** WebSequenceDiagrams 渲染需要網路存取 websequencediagrams.com。
 
@@ -226,7 +226,7 @@ blockdiag {
 
 ## CSV
 
-`csv` 表示法的程式碼區塊會渲染為表格。第一行是表頭。
+`csv` 表示法的程式碼區塊會被渲染為表格。第一行是表頭。
 
 ````markdown
 ```csv
@@ -267,7 +267,7 @@ Sara,Karachi,42
     a->b
     ```
 
-將會把 puml 的圖表放在中間。
+將會把 puml 的圖表放在預覽的中間。
 
 ## 導出中的圖表
 

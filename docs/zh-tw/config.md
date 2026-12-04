@@ -59,7 +59,7 @@ pandocArguments, latexEngine, d2Path, plantumlJarPath, puppeteerArgs, mathjaxScr
 jsdelivrCdnHost
 ```
 
-- 對於 `mathjaxConfig`，只有選擇數學如何繪製的條目會被讀取。MathJax 的載入來源來自設定 `mathjaxScriptSrc`。
+- 對於 `mathjaxConfig`，只有選擇數學如何繪製的條目會被讀取。MathJax 的載入來源由設定 `mathjaxScriptSrc` 決定。
 - 預覽的主題來自設定 `previewTheme`。
 - 設定 `enableScriptExecution` 是唯一能讓筆記執行程式的開關：[code chunk](zh-tw/code-chunk.md)、筆記的 `pandoc_args`、它引入的 JavaScript 檔案。只對你信任的檔案開啟它。
 
